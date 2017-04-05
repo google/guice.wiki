@@ -1,7 +1,7 @@
-_3rd party Guice addons_
-###Third Party Modules
+# Third Party Guice addons
 
-#### Infrastructure
+## Infrastructure
+
   * **[Automatic-Injection](http://github.com/manzke/guice-automatic-injection)** - classpath scanning for automatic bindings.
   * **[Peaberry](http://code.google.com/p/peaberry/)** - OSGi
   * **[Concurrent Singletons](http://tembrel.blogspot.com/2009/11/concurrently-initialized-singletons-in.html)**
@@ -14,18 +14,22 @@ _3rd party Guice addons_
   * **[Gabriel](http://gabriel.codehaus.org/)** - permission-based security
   * **[Rocoto](http://www.99soft.org/projects/rocoto/3.2/)** - expanded properties file parsing
 
-#### Mobile
+## Mobile
+
   * **[RoboGuice](http://code.google.com/p/roboguice/)** - Guice for Android.
 
-#### Testing
+## Testing
+
   * **[GuiceBerry](http://code.google.com/p/guiceberry/)** - JUnit and integration testing.
   * **[AtUnit](http://code.google.com/p/atunit/)** - JUnit and mocking frameworks (JMock, EasyMock)
 
-#### Persistence
+## Persistence
+
   * **[Warp-Persist](http://www.wideplay.com/guicewebextensions2)** and **[Dynamic Finders](http://www.wideplay.com/dynamicfinders)** - Hibernate, JPA, db4o and [neodatis](http://code.google.com/p/warp-persist-neodatis/). Supports `@Transactional` and query automation.
   * **[Guice-BlazeDs](http://code.google.com/p/guice-blazeds/)** - warp-persist and BlazeDs for Flex
 
-#### Web frameworks
+## Web frameworks
+
   * **[GIN](http://code.google.com/p/google-gin/)** - [GWT](http://code.google.com/webtoolkit/)
   * **[DWR-Guice Integration](http://dev.priorartisans.com/tim/dwr-guice/index.html)** - [Tim Peierls integrated](http://tembrel.blogspot.com/2007/04/guice-support-in-dwr.html) [DWR](http://getahead.org/dwr) (Direct Web Remoting).
   * **[Wicket](http://herebebeasties.com/2007-06-20/wicket-gets-guicy)** - a simple Java web framework
@@ -36,7 +40,8 @@ _3rd party Guice addons_
   * **[JRest4Guice](http://code.google.com/p/jrest4guice/)** - a restful web framework
   * **[Restlet](http://tembrel.blogspot.com/2008/07/resource-dependency-injection-in.html)**
 
-#### Other Languages
+## Other Languages
+
   * **[Groovy-Guice](http://code.google.com/p/groovy-guice/)** - Groovy
   * **[Ninject](http://ninject.org/)** - .NET
   * **[Snake Guice](http://code.google.com/p/snake-guice/)** - Python
