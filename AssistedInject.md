@@ -1,10 +1,13 @@
 _an easier way to get Guice to build auto-wired factories._
-### AssistedInject
+
+# AssistedInject
 
 Factories are a well established pattern for creating value objects, model/domain objects (entities), or objects that combine parameterization and dependencies.  Factories can be brittle and contain a lot of boilerplate.  Guice can eliminate a lot of that boilerplate by auto-generating Factory implementations from simple interfaces.  This process is (possibly misleadingly) known as assisted injection.
 
-##### Factories by Hand
+## Factories by Hand
+
 Sometimes a class gets some of its constructor parameters from the Guice Injector and others from the caller:
+
 ```java
 public class RealPayment implements Payment {
   public RealPayment(
@@ -16,12 +19,15 @@ public class RealPayment implements Payment {
   ...
 }
 ```
+
 The standard solution to this problem is to write a factory that helps Guice build the objects:
+
 ```java
 public interface PaymentFactory {
   public Payment create(Date startDate, Money amount);
 }
 ```
+
 ```java
 public class RealPaymentFactory implements PaymentFactory {
   private final Provider<CreditService> creditServiceProvider;
@@ -41,14 +47,17 @@ public class RealPaymentFactory implements PaymentFactory {
 }
 ```
 ...and a corresponding binding in the module:
+
 ```java
    bind(PaymentFactory.class).to(RealPaymentFactory.class);
 ```
+
 It's annoying to write the boilerplate factory class each time this situation arises. It's also annoying to update the factories when the implementation class' dependencies change. 
 
+## Factories by AssistedInject
 
-##### Factories by AssistedInject
 AssistedInject generates an implementation of the factory class automatically. To use it, annotate the implementation class' constructor and the fields that aren't known by the injector:
+
 ```java
 public class RealPayment implements Payment {
   @Inject
@@ -61,22 +70,26 @@ public class RealPayment implements Payment {
   ...
 }
 ```
+
 Then bind a `Provider<Factory>` in the Guice module:
-##### AssistedInject in Guice 2.0
+
+### AssistedInject in Guice 2.0
 ```java
 bind(PaymentFactory.class).toProvider(
     FactoryProvider.newFactory(PaymentFactory.class, RealPayment.class));
 ```
 
-##### AssistedInject in Guice 3.0
-Guice 3.0 improves AssistedInject by offering the ability to allow different factory methods to return different types or different constructors from one type.  See the [FactoryModuleBuilder javadoc](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/assistedinject/FactoryModuleBuilder.html) for complete details.
+### AssistedInject in Guice 3.0
+
+Guice 3.0 improves AssistedInject by offering the ability to allow different factory methods to return different types or different constructors from one type.  See the [`FactoryModuleBuilder` javadoc](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/assistedinject/FactoryModuleBuilder.html) for complete details.
+
 ```java
 install(new FactoryModuleBuilder()
      .implement(Payment.class, RealPayment.class)
      .build(PaymentFactory.class));
 ```
 
-##### How & Why
+## How & Why
 
 AssistedInject maps the `create()` method's parameters to the corresponding `@Assisted` parameters in the implementation class' constructor. For the other constructor arguments, it asks the regular Injector to provide values. 
 
@@ -85,7 +98,7 @@ With AssistedInject, it's easier to create classes that need extra arguments at 
   2. Create a factory interface with a `create()` method that takes only the assisted parameters. Make sure they're in the same order as in the constructor
   3. Bind that factory to a provider created by AssistedInject.
 
-##### Inspecting AssistedInject Bindings _(new in Guice 3.0)_
+### Inspecting AssistedInject Bindings _(new in Guice 3.0)_
 
 Visiting an assisted inject binding is useful for tests or debugging.  AssistedInject uses the [[extensions SPI|ExtensionSPI]] to let you learn more about the factory binding.  You can visit bindings with an [AssistedInjectTargetVisitor](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/assistedinject/AssistedInjectTargetVisitor.html) to see details about the binding.
 
