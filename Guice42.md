@@ -44,7 +44,7 @@ Extensions:
 #### Docs
 
   * [API documentation](https://google.github.io/guice/api-docs/4.2/javadoc/index.html)
-  * [API Changes from 4.0 to 4.1, by JDiff](http://google.github.io/guice/api-docs/4.2/api-diffs/changes.html)
+  * [API Changes from 4.1 to 4.2, by JDiff](http://google.github.io/guice/api-docs/4.2/api-diffs/changes.html)
 
 #### Changes since Guice 4.2
 
