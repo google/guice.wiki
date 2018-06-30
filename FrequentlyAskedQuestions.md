@@ -69,6 +69,7 @@ public class Example {
 See [[AssistedInject]], which can be used to remove the factory boilerplate.
 
 <a name="RobotLegs"/>
+
 ##### How do I build two similar but slightly different trees of objects?
 This is commonly called the "robot legs" problem: How to create a robot with a two `Leg` objects, the left one injected with a `LeftFoot`, and the right one with a `RightFoot`. But only one `Leg` class that's reused in both contexts.
 
