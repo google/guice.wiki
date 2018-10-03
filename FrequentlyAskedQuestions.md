@@ -107,7 +107,7 @@ class LegModule extends PrivateModule {
         });
   }
 ```
-See also [Alen Vrecko's more complete example](http://pastie.org/368348).
+See also [Alen Vrecko's more complete example](https://github.com/google/guice/issues/1045#issuecomment-255610231).
 
 ##### How can I inject an inner class?
 Guice doesn't support this.  However, you can inject a _nested_ class (sometimes called a "static inner class"):
