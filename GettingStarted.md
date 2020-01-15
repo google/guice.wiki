@@ -1,10 +1,20 @@
 _How to start doing dependency injection with Guice._
+
 ### Getting Started
-With dependency injection, objects accept dependencies in their constructors. To construct an object, you first build its dependencies. But to build each dependency, you need _its_ dependencies, and so on. So when you build an object, you really need to build an *object graph*. 
 
-Building object graphs by hand is labour intensive, error prone, and makes testing difficult. Instead, Guice can build the object graph for you. But first, Guice needs to be configured to build the graph exactly as you want it. 
+With dependency injection, objects accept dependencies in their constructors. To
+construct an object, you first build its dependencies. But to build each
+dependency, you need _its_ dependencies, and so on. So when you build an object,
+you really need to build an *object graph*.
 
-To illustrate, we'll start the `BillingService` class that accepts its dependent interfaces `CreditCardProcessor` and `TransactionLog` in its constructor. To make it explicit that the `BillingService` constructor is invoked by Guice, we add the `@Inject` annotation:
+Building object graphs by hand is labour intensive, error prone, and makes
+testing difficult. Instead, Guice can build the object graph for you. But first,
+Guice needs to be configured to build the graph exactly as you want it.
+
+To illustrate, we'll start the `BillingService` class that accepts its dependent
+interfaces `CreditCardProcessor` and `TransactionLog` in its constructor. To
+make it explicit that the `BillingService` constructor is invoked by Guice, we
+add the `@Inject` annotation:
 
 ```java
 class BillingService {
@@ -12,7 +22,7 @@ class BillingService {
   private final TransactionLog transactionLog;
 
   @Inject
-  BillingService(CreditCardProcessor processor, 
+  BillingService(CreditCardProcessor processor,
       TransactionLog transactionLog) {
     this.processor = processor;
     this.transactionLog = transactionLog;
@@ -23,11 +33,15 @@ class BillingService {
   }
 }
 ```
-We want to build a `BillingService` using `PaypalCreditCardProcessor` and `DatabaseTransactionLog`. Guice uses *bindings* to map types to their implementations. A *module* is a collection of bindings specified using fluent, English-like method calls:
+
+We want to build a `BillingService` using `PaypalCreditCardProcessor` and
+`DatabaseTransactionLog`. Guice uses *bindings* to map types to their
+implementations. A *module* is a collection of bindings specified using fluent,
+English-like method calls:
 
 ```java
 public class BillingModule extends AbstractModule {
-  @Override 
+  @Override
   protected void configure() {
 
      /*
@@ -44,7 +58,10 @@ public class BillingModule extends AbstractModule {
   }
 }
 ```
-The modules are the building blocks of an *injector*, which is Guice's object-graph builder. First we create the injector, and then we can use that to build the `BillingService`:
+
+The modules are the building blocks of an *injector*, which is Guice's
+object-graph builder. First we create the injector, and then we can use that to
+build the `BillingService`:
 
 ```java
  public static void main(String[] args) {
@@ -62,4 +79,7 @@ The modules are the building blocks of an *injector*, which is Guice's object-gr
     ...
   }
 ```
-By building the billingService, we've constructed a small object graph using Guice. The graph contains the billing service and its dependent credit card processor and transaction log.
+
+By building the billingService, we've constructed a small object graph using
+Guice. The graph contains the billing service and its dependent credit card
+processor and transaction log.

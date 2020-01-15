@@ -1,7 +1,9 @@
 ### Frequently Asked Questions
 
 ##### How do I inject configuration parameters?
-You need a binding annotation to identify your parameter. Create an annotation class that defines the parameter:
+
+You need a binding annotation to identify your parameter. Create an annotation
+class that defines the parameter:
 
 ```java
 /**
@@ -12,6 +14,7 @@ You need a binding annotation to identify your parameter. Create an annotation c
 @BindingAnnotation
 public @interface FooServerAddress {}
 ```
+
 Bind the annotation to its value in your module:
 
 ```java
@@ -31,6 +34,7 @@ public class FooModule extends AbstractModule {
   }
 }
 ```
+
 Finally, inject it into your class:
 
 ```java
@@ -41,13 +45,20 @@ public class FooClient {
     ...
   }
 ```
-You may save some keystrokes by using Guice's built-in `@Named` binding annotation rather than creating your own.
+
+You may save some keystrokes by using Guice's built-in `@Named` binding
+annotation rather than creating your own.
 
 ##### How do I load configuration properties?
-Use [Names.bindProperties()](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/name/Names.html#bindProperties(com.google.inject.Binder,%20java.util.Properties)) to create bindings for each of the properties in a configuration file.
+
+Use
+[Names.bindProperties()](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/name/Names.html#bindProperties\(com.google.inject.Binder,%20java.util.Properties\))
+to create bindings for each of the properties in a configuration file.
 
 ##### How do I pass a parameter when creating an object via Guice?
-You can't directly pass a parameter into an injected value. But you can use Guice to create a `Factory`, and use that factory to create your object.
+
+You can't directly pass a parameter into an injected value. But you can use
+Guice to create a `Factory`, and use that factory to create your object.
 
 ```java
 public class Thing {
@@ -70,14 +81,23 @@ public class Example {
   public Example(Thing.Factory factory) { ... }
 }
 ```
-See [AssistedInject](AssistedInject.md), which can be used to remove the factory boilerplate.
+
+See [AssistedInject](AssistedInject.md), which can be used to remove the factory
+boilerplate.
 
 <a name="RobotLegs"/>
 
 ##### How do I build two similar but slightly different trees of objects?
-This is commonly called the "robot legs" problem: How to create a robot with a two `Leg` objects, the left one injected with a `LeftFoot`, and the right one with a `RightFoot`. But only one `Leg` class that's reused in both contexts.
 
-There's a [PrivateModules solution](http://docs.google.com/Doc?id=dhfm3hw2_51d2tmv6pc). It uses two separate private modules, a `@Left` one and an `@Right` one. Each has a binding for the unannotated `Foot.class` and `Leg.class`, and exposes a binding for the annotated `Leg.class`:
+This is commonly called the "robot legs" problem: How to create a robot with a
+two `Leg` objects, the left one injected with a `LeftFoot`, and the right one
+with a `RightFoot`. But only one `Leg` class that's reused in both contexts.
+
+There's a
+[PrivateModules solution](http://docs.google.com/Doc?id=dhfm3hw2_51d2tmv6pc). It
+uses two separate private modules, a `@Left` one and an `@Right` one. Each has a
+binding for the unannotated `Foot.class` and `Leg.class`, and exposes a binding
+for the annotated `Leg.class`:
 
 ```java
 class LegModule extends PrivateModule {
@@ -113,10 +133,14 @@ class LegModule extends PrivateModule {
         });
   }
 ```
-See also [Alen Vrecko's more complete example](https://github.com/google/guice/issues/1045#issuecomment-255610231).
+
+See also
+[Alen Vrecko's more complete example](https://github.com/google/guice/issues/1045#issuecomment-255610231).
 
 ##### How can I inject an inner class?
-Guice doesn't support this.  However, you can inject a _nested_ class (sometimes called a "static inner class"):
+
+Guice doesn't support this. However, you can inject a _nested_ class (sometimes
+called a "static inner class"):
 
 ```java
 class Outer {
@@ -127,6 +151,7 @@ class Outer {
 ```
 
 ##### How to inject class with generic type?
+
 You may need to inject a class with a parameterized type, like `List<String>`:
 
 ```java
@@ -137,7 +162,11 @@ class Example {
   }
 }
 ```
-You can use a [TypeLiteral](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/TypeLiteral.html) to create the binding. `TypeLiteral` is a special class that allows you to specify a full parameterized type.
+
+You can use a
+[TypeLiteral](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/TypeLiteral.html)
+to create the binding. `TypeLiteral` is a special class that allows you to
+specify a full parameterized type.
 
 ```java
   @Override public void configure() {
@@ -154,7 +183,9 @@ Alternately, you can use an @Provides method.
 ```
 
 ##### How can I inject optional parameters into a constructor?
-Neither constructors nor `@Provides` methods support optional injection. To work-around this, you can create an inner class that holds the optional value:
+
+Neither constructors nor `@Provides` methods support optional injection. To
+work-around this, you can create an inner class that holds the optional value:
 
 ```java
 class Car {
@@ -172,10 +203,13 @@ class Car {
   }
 }
 ```
+
 This also allows for a default value for the optional parameter.
 
 ##### How do I inject a method interceptor?
-In order to inject dependencies in an AOP `MethodInterceptor`, use `requestInjection()` alongside the standard `bindInterceptor()` call.
+
+In order to inject dependencies in an AOP `MethodInterceptor`, use
+`requestInjection()` alongside the standard `bindInterceptor()` call.
 
 ```java
 public class NotOnWeekendsModule extends AbstractModule {
@@ -187,7 +221,8 @@ public class NotOnWeekendsModule extends AbstractModule {
 }
 ```
 
-Another option is to use Binder.getProvider and pass the dependency in the constructor of the interceptor.
+Another option is to use Binder.getProvider and pass the dependency in the
+constructor of the interceptor.
 
 ```java
 public class NotOnWeekendsModule extends AbstractModule {
@@ -200,4 +235,6 @@ public class NotOnWeekendsModule extends AbstractModule {
 ```
 
 ##### How can I get other questions answered?
-Please post to the [google-guice](http://groups.google.com/group/google-guice) discussion group.
+
+Please post to the [google-guice](http://groups.google.com/group/google-guice)
+discussion group.

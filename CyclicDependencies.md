@@ -1,7 +1,9 @@
-_Resolving cyclic dependencies_              
-### Resolving Cyclic Dependencies 
+_Resolving cyclic dependencies_
 
-Say that your application has a few classes including a Store, a Boss, and a Clerk.
+### Resolving Cyclic Dependencies
+
+Say that your application has a few classes including a Store, a Boss, and a
+Clerk.
 
 ```java
 public class Store {
@@ -29,7 +31,10 @@ public class Clerk {
 }
 ```
 
-Right now, the dependency chain is all good: constructing a Store results in constructing a Boss, which results in constructing a Clerk. However, to get the Clerk to get a Customer to do his selling, he'll need a reference to the Store to get those customer
+Right now, the dependency chain is all good: constructing a Store results in
+constructing a Boss, which results in constructing a Clerk. However, to get the
+Clerk to get a Customer to do his selling, he'll need a reference to the Store
+to get those customer
 
 ```java
 public class Store {
@@ -64,16 +69,20 @@ public class Clerk {
 }
 ```
 
-which leads to a cycle: Clerk -> Store -> Boss -> Clerk. In trying to construct a Clerk, an Store will be constructed, which needs a Boss, which needs a Clerk again! 
+which leads to a cycle: Clerk -> Store -> Boss -> Clerk. In trying to construct
+a Clerk, an Store will be constructed, which needs a Boss, which needs a Clerk
+again!
 
 There are a few ways to resolve this cycle:
 
+### Eliminate the cycle (Recommended)
 
-### Eliminate the cycle (Recommended) 
+Cycles often reflect insufficiently granular decomposition. To eliminate such
+cycles, extract the Dependency Case into a separate class.
 
-Cycles often reflect insufficiently granular decomposition.  To eliminate such cycles, extract the Dependency Case into a separate class.
-
-In this example, the work of managing the incoming customers can be extracted into another class, say `CustomerLine`, and that can be injected into the Clerk and Store.
+In this example, the work of managing the incoming customers can be extracted
+into another class, say `CustomerLine`, and that can be injected into the Clerk
+and Store.
 
 ```java
 public class Store {
@@ -82,7 +91,7 @@ public class Store {
   //...
 
   @Inject public Store(Boss boss, CustomerLine line) {
-     this.boss = boss; 
+     this.boss = boss;
      this.line = line;
      //...
   }
@@ -104,10 +113,17 @@ public class Clerk {
 }
 ```
 
-While both Store and Clerk dependend on the CustomerLine, there's no cycle in the dependency graph (although you may want to make sure that the Store and Clerk both use the same CustomerLine instance). This also means that your Clerk will be able to sell cars when your shop has a big tent sale: just inject a different CustomerLine.
+While both Store and Clerk dependend on the CustomerLine, there's no cycle in
+the dependency graph (although you may want to make sure that the Store and
+Clerk both use the same CustomerLine instance). This also means that your Clerk
+will be able to sell cars when your shop has a big tent sale: just inject a
+different CustomerLine.
 
-### Break the cycle with a Provider 
-[Injecting a Guice provider](InjectingProviders.md) will allow you to add a _seam_ in the dependency graph. The Clerk will still depend on the Store, but the Clerk doesn't look at the Store until he needs one.
+### Break the cycle with a Provider
+
+[Injecting a Guice provider](InjectingProviders.md) will allow you to add a
+_seam_ in the dependency graph. The Clerk will still depend on the Store, but
+the Clerk doesn't look at the Store until he needs one.
 
 ```java
 public class Clerk {
@@ -123,12 +139,15 @@ public class Clerk {
 }
 ```
 
-Note here, that unless Store is bound as a Singleton or in some other scope to be reused, the `shopProvider.get()` call will end up constructing a new Store, which will construct a new Boss, which will construct a new Clerk again!
+Note here, that unless Store is bound as a Singleton or in some other scope to
+be reused, the `shopProvider.get()` call will end up constructing a new Store,
+which will construct a new Boss, which will construct a new Clerk again!
 
 #### Factory Methods to tie two objects together
 
-When your dependencies are tied together a bit closer, untangling them with the above methods don't work. Situations like this come up when using something like a View/Presenter paradigm:
-
+When your dependencies are tied together a bit closer, untangling them with the
+above methods don't work. Situations like this come up when using something like
+a View/Presenter paradigm:
 
 ```java
 public class FooPresenter {
@@ -153,8 +172,8 @@ public class FooView {
 }
 ```
 
-Each of those objects needs the other object. Here, you can use [AssistedInject](AssistedInject.md) to get around it:
-
+Each of those objects needs the other object. Here, you can use
+[AssistedInject](AssistedInject.md) to get around it:
 
 ```java
 public class FooPresenter {
@@ -182,4 +201,7 @@ public class FooView {
 }
 ```
 
-Such situations also come up when attempting to use Guice to manifest business object models, which may have cycles that reflect different types of relationships.  [AssistedInject](AssistedInject.md) is also quite good for such cases.
+Such situations also come up when attempting to use Guice to manifest business
+object models, which may have cycles that reflect different types of
+relationships. [AssistedInject](AssistedInject.md) is also quite good for such
+cases.
