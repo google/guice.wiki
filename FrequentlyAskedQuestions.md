@@ -3,7 +3,6 @@
 ##### How do I inject configuration parameters?
 You need a binding annotation to identify your parameter. Create an annotation class that defines the parameter:
 
-
 ```java
 /**
  * Annotates the URL of the foo server.
@@ -14,7 +13,6 @@ You need a binding annotation to identify your parameter. Create an annotation c
 public @interface FooServerAddress {}
 ```
 Bind the annotation to its value in your module:
-
 
 ```java
 public class FooModule extends AbstractModule {
@@ -34,7 +32,6 @@ public class FooModule extends AbstractModule {
 }
 ```
 Finally, inject it into your class:
-
 
 ```java
 public class FooClient {
@@ -67,7 +64,6 @@ public class Thing {
 }
 ```
 
-
 ```java
 public class Example {
   @Inject
@@ -82,7 +78,6 @@ See [AssistedInject](AssistedInject.md), which can be used to remove the factory
 This is commonly called the "robot legs" problem: How to create a robot with a two `Leg` objects, the left one injected with a `LeftFoot`, and the right one with a `RightFoot`. But only one `Leg` class that's reused in both contexts.
 
 There's a [PrivateModules solution](http://docs.google.com/Doc?id=dhfm3hw2_51d2tmv6pc). It uses two separate private modules, a `@Left` one and an `@Right` one. Each has a binding for the unannotated `Foot.class` and `Leg.class`, and exposes a binding for the annotated `Leg.class`:
-
 
 ```java
 class LegModule extends PrivateModule {
@@ -123,7 +118,6 @@ See also [Alen Vrecko's more complete example](https://github.com/google/guice/i
 ##### How can I inject an inner class?
 Guice doesn't support this.  However, you can inject a _nested_ class (sometimes called a "static inner class"):
 
-
 ```java
 class Outer {
   static class Nested {
@@ -134,7 +128,6 @@ class Outer {
 
 ##### How to inject class with generic type?
 You may need to inject a class with a parameterized type, like `List<String>`:
-
 
 ```java
 class Example {
@@ -162,7 +155,6 @@ Alternately, you can use an @Provides method.
 
 ##### How can I inject optional parameters into a constructor?
 Neither constructors nor `@Provides` methods support optional injection. To work-around this, you can create an inner class that holds the optional value:
-
 
 ```java
 class Car {

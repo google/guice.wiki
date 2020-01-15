@@ -1,7 +1,6 @@
 ### Motivation
 Wiring everything together is a tedious part of application development. There are several approaches to connect data, service, and presentation classes to one another. To contrast these approaches, we'll write the billing code for a pizza ordering website:
 
-
 ```java
 public interface BillingService {
 
@@ -20,7 +19,6 @@ Along with the implementation, we'll write unit tests for our code. In the tests
 
 ### Direct constructor calls
 Here's what the code looks like when we just `new` up the credit card processor and transaction logger:
-
 
 ```java
 public class RealBillingService implements BillingService {
@@ -47,7 +45,6 @@ This code poses problems for modularity and testability. The direct, compile-tim
 ### Factories
 A factory class decouples the client and implementing class. A simple factory uses static methods to get and set mock implementations for interfaces. A factory is implemented with some boilerplate code:
 
-
 ```java
 public class CreditCardProcessorFactory {
   
@@ -67,7 +64,6 @@ public class CreditCardProcessorFactory {
 }
 ```
 In our client code, we just replace the `new` calls with factory lookups:
-
 
 ```java
 public class RealBillingService implements BillingService {
@@ -90,7 +86,6 @@ public class RealBillingService implements BillingService {
 }
 ```
 The factory makes it possible to write a proper unit test:
-
 
 ```java
 public class RealBillingServiceTest extends TestCase {
@@ -132,7 +127,6 @@ Quality problems will be caught by QA or acceptance tests. That may be sufficien
 ### Dependency Injection
 Like the factory, dependency injection is just a design pattern. The core principle is to *separate behaviour from dependency resolution*. In our example, the `RealBillingService` is not responsible for looking up the `TransactionLog` and `CreditCardProcessor`. Instead, they're passed in as constructor parameters:
 
-
 ```java
 public class RealBillingService implements BillingService {
   private final CreditCardProcessor processor;
@@ -161,7 +155,6 @@ public class RealBillingService implements BillingService {
 ```
 We don't need any factories, and we can simplify the testcase by removing the `setUp` and `tearDown` boilerplate:
 
-
 ```java
 public class RealBillingServiceTest extends TestCase {
 
@@ -188,7 +181,6 @@ Now, whenever we add or remove dependencies, the compiler will remind us what te
 
 Unfortunately, now the clients of `BillingService` need to lookup its dependencies. We can fix some of these by applying the pattern again! Classes that depend on it can accept a `BillingService` in their constructor. For top-level classes, it's useful to have a framework. Otherwise you'll need to construct dependencies recursively when you need to use a service:
 
-
 ```java
   public static void main(String[] args) {
     CreditCardProcessor processor = new PaypalCreditCardProcessor();
@@ -201,7 +193,6 @@ Unfortunately, now the clients of `BillingService` need to lookup its dependenci
 
 ### Dependency Injection with Guice
 The dependency injection pattern leads to code that's modular and testable, and Guice makes it easy to write. To use Guice in our billing example, we first need to tell it how to map our interfaces to their implementations. This configuration is done in a Guice module, which is any Java class that implements the `Module` interface:
-
 
 ```java
 public class BillingModule extends AbstractModule {

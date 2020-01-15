@@ -6,7 +6,6 @@ Released April 28, 2015
 
 Guice:
 
-
 ```xml
 <dependency>
   <groupId>com.google.inject</groupId>
@@ -16,7 +15,6 @@ Guice:
 ```
 
 Guice (No AOP):
-
 
 ```xml
 <dependency>
@@ -28,7 +26,6 @@ Guice (No AOP):
 ```
 
 Extensions:
-
 
 ```xml
 <dependency>

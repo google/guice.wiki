@@ -25,7 +25,6 @@ Released May 19, 2009
 ###### Provider Methods
 Creating custom providers without all of the boilerplate. In any module, annotate a method with `@Provides` to define logic that will be used to provide that type:
 
-
 ```java
 class PaymentsModule extends AbstractModule {
   public void configure() {
@@ -44,7 +43,6 @@ Parameters to the @Provides method will be injected. It can optionally be annota
 
 ###### Binding Overrides
 [Override](http://publicobject.com/2008/05/overriding-bindings-in-guice.html) the bindings from one module with another:
-
 
 ```java
 Module functionalTestModule 
@@ -123,7 +121,6 @@ Guice doesn't support injecting into abstract types. The messaging around this h
 
 ###### Inner Classes
 Guice used to support constructor injection of nonstatic inner classes. So this used to work, but it won't anymore:
-
 
 ```java
 public class FooTest extends TestCase {

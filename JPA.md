@@ -9,13 +9,11 @@ JPA is a standard released as part of JSR-220 (or EJB3). It is roughly an analog
 To enable persistence support, simply install the JPA module:
 
 
-
 ```java
 Injector injector = Guice.createInjector(..., new JpaPersistModule("myFirstJpaUnit"));
 ```
  
 In JPA, you specify your configuration in a *persistence.xml* file in the `META-INF` folder of that is available on the classpath (if inside a jar, then at the root for example). In this file you declare several _Persistence Units_ that are roughly different profiles (for example, backed by different databases). Here is an example of a simple JPA configuration:
-
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
@@ -42,13 +40,11 @@ In JPA, you specify your configuration in a *persistence.xml* file in the `META-
 To tell Guice Persist which persistence unit you wish you use, you specify its name when creating your module:
 
 
-
 ```java
 Injector injector = Guice.createInjector(..., new JpaPersistModule("myFirstJpaUnit"));
 ```
 
 Finally, you must decide when the persistence service is to be started by invoking `start()` on `PersistService`. I typically use a simple initializer class that I can trigger at a time of my choosing:
-
 
 
 ```java
@@ -69,14 +65,12 @@ However, in the case of web applications, you do not need to do anything if you 
 
 This is a popular strategy, where a JPA `EntityManager` is created and destroyed around each database transaction. Set the transaction-type attribute on your persistence unit's configuration:
 
-
 ```xml
  <persistence-unit name="myFirstJpaUnit" transaction-type="RESOURCE_LOCAL">
 ```
 
 ##### Using the EntityManager inside transactions
 Once you have the injector created, you can freely inject and use an `EntityManager` in your transactional services:
-
 
 
 ```java
@@ -100,7 +94,6 @@ Note that if you make `MyService` a `@Singleton`, then you should inject `Provid
 ##### Web Environments (session-per-http-request)
 
 So far, we've seen the session-per-transaction strategy. In web environments this is atypical, and generally a _session-per-http-request_ is preferred (sometimes also called _open-session-in-view_). To enable this strategy, you first need to add a filter to your `ServletModule`:
-
 
 
 ```java

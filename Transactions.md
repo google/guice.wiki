@@ -4,7 +4,6 @@ _Transactions with Guice Persist_
 
 By default, any method marked with `@Transactional` will have a transaction started before, and committed after it is called. 
 
-
 ```java
   @Transactional
   public void myMethod() { ... }
@@ -19,7 +18,6 @@ If a transactional method encounters an unchecked exception (any kind of `Runtim
 To change this behavior, you can specify your own exceptions (checked or unchecked) on a per-method basis:
 
 
-
 ```java
   @Transactional(rollbackOn = IOException.class)
   public void myMethod() throws IOException { ... }
@@ -28,13 +26,11 @@ To change this behavior, you can specify your own exceptions (checked or uncheck
 Once you specify a `rollbackOn` clause, only the given exceptions and their subclasses will be considered for rollback. Everything else will be committed. Note that you can specify any combination of exceptions using array literal syntax:
 
 
-
 ```java
   @Transactional(rollbackOn = { IOException.class, RuntimeException.class, ... })
 ```
  
 It is sometimes necessary to have some general exception types you want to rollback but particular subtypes that are still allowed. This is also possible using the `ignore` clause:
-
 
 
 ```java
@@ -62,7 +58,6 @@ Sometimes you need to define a custom unit-of-work that doesn't fit into either 
 http://warp-persist.googlecode.com/svn/wiki/custom_unitofwork.png
 
 To start and end a unit of work arbitrarily, inject the `UnitOfWork` interface:
-
 
 
 ```java

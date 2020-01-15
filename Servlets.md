@@ -20,7 +20,6 @@ Before you begin, you will require the latest version of the *guice-servlet* jar
 
 Start by placing `GuiceFilter` at the top of your `.web.xml` file:
 
-
 ```xml
   <filter>
     <filter-name>guiceFilter</filter-name>

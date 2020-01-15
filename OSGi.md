@@ -23,7 +23,6 @@ To support AOP in OSGi without requiring clients to know about AOP internals, or
 
 This is only possible when the types involved are *not package-private* (because by definition package-private types are not visible from other classloaders). If you attempt to use AOP on package-private types while running inside an OSGi container you will see the following exception:
 
-
 ```java
  ClassNotFoundException: com.google.inject.internal.cglib.core.ReflectUtils
 ```

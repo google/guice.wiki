@@ -31,7 +31,6 @@ The [Extensions SPI](ExtensionSPI.md) page has more information about writing ex
 
 Log a warning for each static injection in your Modules:
 
-
 ```java
   public void warnOfStaticInjections(Module... modules) { 
     for (Element element : Elements.getElements(modules)) { 

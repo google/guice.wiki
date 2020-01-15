@@ -53,7 +53,6 @@ public class Grapher {
 #### The .dot file
 Executing the code above produces a `.dot` file that specifies a graph. Each entry in the file represents either a node or an edge in the graph. Here's a sample `.dot` file:
 
-
 ```
 digraph injector {
   graph [rankdir=TB];

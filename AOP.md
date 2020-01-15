@@ -13,13 +13,11 @@ To illustrate how method interceptors work with Guice, we'll forbid calls to our
 
 To mark select methods as weekdays-only, we define an annotation:
 
-
 ```java
 @Retention(RetentionPolicy.RUNTIME) @Target(ElementType.METHOD)
 @interface NotOnWeekends {}
 ```
 ...and apply it to the methods that need to be intercepted:
-
 
 ```java
 public class RealBillingService implements BillingService {
@@ -31,7 +29,6 @@ public class RealBillingService implements BillingService {
 }
 ```
 Next, we define the interceptor by implementing the `org.aopalliance.intercept.MethodInterceptor` interface. When we need to call through to the underlying method, we do so by calling `invocation.proceed()`:
-
 
 ```java
 public class WeekendBlocker implements MethodInterceptor {
@@ -47,7 +44,6 @@ public class WeekendBlocker implements MethodInterceptor {
 ```
 Finally, we configure everything. This is where we create matchers for the classes and methods to be intercepted. In this case we match any class, but only the methods with our `@NotOnWeekends` annotation:
 
-
 ```java
 public class NotOnWeekendsModule extends AbstractModule {
   protected void configure() {
@@ -57,7 +53,6 @@ public class NotOnWeekendsModule extends AbstractModule {
 }
 ```
 Putting it all together, (and waiting until Saturday), we see the method is intercepted and our order is rejected:
-
 
 ```java
 Exception in thread "main" java.lang.IllegalStateException: chargeOrder not allowed on weekends!

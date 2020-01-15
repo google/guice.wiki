@@ -1,7 +1,6 @@
 ### Minimize mutability
 Wherever possible, use constructor injection to create immutable objects. Immutable objects are simple, shareable, and can be composed. Follow this pattern to define your injectable types:
 
-
 ```java
 public class RealPaymentService implements PaymentService { 
 

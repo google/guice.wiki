@@ -9,7 +9,6 @@ But the full power of the Java language comes at a cost: it's easy to do _too mu
 
 Rather than doing work in the module itself, define an interface that can do the work at the proper level of abstraction. In our applications we use this interface:
 
-
 ```java
 public interface Service {
   /**

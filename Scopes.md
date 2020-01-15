@@ -13,12 +13,10 @@ public class InMemoryTransactionLog implements TransactionLog {
 ```
 Scopes can also be configured in `bind` statements:
 
-
 ```java
   bind(TransactionLog.class).to(InMemoryTransactionLog.class).in(Singleton.class);
 ```
 And by annotating `@Provides` methods:
-
 
 ```java
   @Provides @Singleton
@@ -30,13 +28,11 @@ If there's conflicting scopes on a type and in a `bind()` statement, the `bind()
 
 In linked bindings, scopes apply to the binding source, not the binding target. Suppose we have a class `Applebees` that implements both `Bar` and `Grill` interfaces. These bindings allow for *two* instances of that type, one for `Bar`s and another for `Grill`s:
 
-
 ```java
   bind(Bar.class).to(Applebees.class).in(Singleton.class);
   bind(Grill.class).to(Applebees.class).in(Singleton.class);
 ```
 This is because the scopes apply to the bound type (`Bar`, `Grill`), not the type that satisfies that binding (`Applebees`). To allow only a single instance to be created, use a `@Singleton` annotation on the declaration for that class. Or add another binding:
-
 
 ```java
   bind(Applebees.class).in(Singleton.class);
@@ -44,7 +40,6 @@ This is because the scopes apply to the bound type (`Bar`, `Grill`), not the typ
 This binding makes the other two `.in(Singleton.class)` clauses above unnecessary.
 
 The `in()` clause accepts either a scoping annotation like `RequestScoped.class` and also `Scope` instances like `ServletScopes.REQUEST`:
-
 
 ```java
   bind(UserPreferences.class)
@@ -56,7 +51,6 @@ The annotation is preferred because it allows the module to be reused in differe
 
 ### Eager Singletons
 Guice has special syntax to define singletons that can be constructed eagerly:
-
 
 ```java
   bind(TransactionLog.class).to(InMemoryTransactionLog.class).asEagerSingleton();

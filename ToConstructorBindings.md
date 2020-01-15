@@ -5,7 +5,6 @@ Occasionally it's necessary to bind a type to an arbitrary constructor. This com
 
 To address this, Guice has `toConstructor()` bindings. They require you to reflectively select your target constructor and handle the exception if that constructor cannot be found:
 
-
 ```java
 public class BillingModule extends AbstractModule {
   @Override 

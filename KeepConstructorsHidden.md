@@ -1,7 +1,6 @@
 ### Keep constructors on Guice-instantiated classes as hidden as possible.
 Consider this simple interface:
 
-
 ```java
 public interface DataReader {
  
@@ -10,7 +9,6 @@ public interface DataReader {
 ```
 
 It's a common reflex to implement this interface with a public class:
-
 
 ```java
 public class DatabaseDataReader implements DataReader {

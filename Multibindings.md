@@ -21,7 +21,6 @@ interface UriSummarizer {
 
 Next, we'll get our plugin authors to implement the interface. Here's an implementation that shortens Flickr photo URLs:
 
-
 ```java
 class FlickrPhotoSummarizer implements UriSummarizer {
   private static final Pattern PHOTO_PATTERN
@@ -54,7 +53,6 @@ public class FlickrPluginModule extends AbstractModule {
 ```
 
 Now we can consume the services exposed by our plugins. In this case, we're summarizing tweets:
-
 
 ```java
 public class TweetPrettifier {
@@ -92,7 +90,6 @@ _**Note:** The method `Multibinder.newSetBinder(binder, type)` can be confusing.
 
 Finally we must register the plugins themselves. The simplest mechanism to do so is to list them programatically:
 
-
 ```java
 public class PrettyTweets {
   public static void main(String[] args) {
@@ -116,7 +113,6 @@ When you use PrivateModules with multibindings, all of the elements must be boun
 
 #### Inspecting Multibindings or MapBindings _(new in Guice 3.0)_
 Sometimes you need to inspect the elements that make up a Multibinder or MapBinder.  For example, you may need a test that strips all elements of a MapBinder out of a series of modules.  You can visit a binding with a [MultibindingsTargetVisitor](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/multibindings/MultibindingsTargetVisitor.html) to get details about Multibindings or MapBindings.  After you have an instance of a [MapBinderBinding](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/multibindings/MapBinderBinding.html) or a [MultibinderBinding](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/multibindings/MultibinderBinding.html) you can learn more.
-
 
 ```java
    // Find the MapBinderBinding and use it to remove elements within it.

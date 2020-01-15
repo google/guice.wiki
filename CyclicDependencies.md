@@ -3,7 +3,6 @@ _Resolving cyclic dependencies_
 
 Say that your application has a few classes including a Store, a Boss, and a Clerk.
 
-
 ```java
 public class Store {
   private final Boss boss;
@@ -31,7 +30,6 @@ public class Clerk {
 ```
 
 Right now, the dependency chain is all good: constructing a Store results in constructing a Boss, which results in constructing a Clerk. However, to get the Clerk to get a Customer to do his selling, he'll need a reference to the Store to get those customer
-
 
 ```java
 public class Store {
@@ -76,7 +74,6 @@ There are a few ways to resolve this cycle:
 Cycles often reflect insufficiently granular decomposition.  To eliminate such cycles, extract the Dependency Case into a separate class.
 
 In this example, the work of managing the incoming customers can be extracted into another class, say `CustomerLine`, and that can be injected into the Clerk and Store.
-
 
 ```java
 public class Store {
@@ -133,7 +130,6 @@ Note here, that unless Store is bound as a Singleton or in some other scope to b
 When your dependencies are tied together a bit closer, untangling them with the above methods don't work. Situations like this come up when using something like a View/Presenter paradigm:
 
 
-
 ```java
 public class FooPresenter {
   @Inject public FooPresenter(FooView view) {
@@ -158,7 +154,6 @@ public class FooView {
 ```
 
 Each of those objects needs the other object. Here, you can use [AssistedInject](AssistedInject.md) to get around it:
-
 
 
 ```java

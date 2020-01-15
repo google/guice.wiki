@@ -10,7 +10,6 @@ Google App Engine support requires Guice 2 (with or without AOP), plus the guice
 ##### Servlet and Filter Registration
 [Configure servlets and filters](ServletModule.md) by subclassing `ServletModule`:
 
-
 ```java
 package com.mycompany.myproject;
 
@@ -74,7 +73,6 @@ You must register both the [GuiceFilter](Servlets.md) and your subclass of [Guic
 
 ##### WAR Layout
 Ensure the AOP alliance, Guice, and Guice servlet jars are in the `WEB-INF/lib` directory of your `.war` file (or `www` directory):
-
 
 ```xml
   www/

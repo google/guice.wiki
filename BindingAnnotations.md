@@ -25,7 +25,6 @@ You don't need to understand all of these meta-annotations, but if you're curiou
 
 To depend on the annotated binding, apply the annotation to the injected parameter:
 
-
 ```java
 public class RealBillingService implements BillingService {
 
@@ -37,7 +36,6 @@ public class RealBillingService implements BillingService {
 ```
 Lastly we create a binding that uses the annotation. This uses the optional `annotatedWith` clause in the `bind()` statement:
 
-
 ```java
     bind(CreditCardProcessor.class)
         .annotatedWith(PayPal.class)
@@ -47,7 +45,6 @@ Lastly we create a binding that uses the annotation. This uses the optional `ann
 
 ### @Named
 Guice comes with a built-in binding annotation `@Named` that takes a string:
-
 
 ```java
 public class RealBillingService implements BillingService {
@@ -59,7 +56,6 @@ public class RealBillingService implements BillingService {
   }
 ```
 To bind a specific name, use `Names.named()` to create an instance to pass to `annotatedWith`:
-
 
 ```java
     bind(CreditCardProcessor.class)

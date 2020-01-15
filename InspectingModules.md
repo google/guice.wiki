@@ -9,7 +9,6 @@ Examining Elements
 
 The [Elements](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/Elements.html) class provides access to each [Element](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/Element.html) within a Module.  You can use this class to get individual elements from a module and take action upon them.  Each Element has an acceptVisitor method that takes an [ElementVisitor](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/ElementVisitor.html).  You can use [DefaultElementVisitor](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/DefaultElementVisitor.html) to simplify writing a visitor.
 
-
 ```java
   void warnAboutStaticInjections(Module... modules) {
     for(Element element : Elements.getElements(modules)) {
@@ -25,7 +24,6 @@ The [Elements](http://google.github.io/guice/api-docs/latest/javadoc/com/google/
 #### Manipulating Modules
 
 You can use the SPI to do anything from stripping out elements to rewriting elements to adding new elements.  When you've finished wiring your elements, you can turn them back into a module.
-
 
 ```java
   Module stripStaticInjections(Module... modules) {

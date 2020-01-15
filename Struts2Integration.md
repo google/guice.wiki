@@ -7,7 +7,6 @@ Guice will inject all of your Struts 2 objects including actions and interceptor
 #### A Counting Example
 Say for example that we want to count the number of requests in a session. Define a `Counter` object which will live on the session:
 
-
 ```java
 @SessionScoped
 public class Counter {
@@ -21,7 +20,6 @@ public class Counter {
 }
 ```
 Next, we can inject our counter into an action:
-
 
 ```java
 public class Count {
@@ -45,7 +43,6 @@ public class Count {
 
 Then create a mapping for our action in our struts.xml file:
 
-
 ```xml
 <action name="Count"
     class="mypackage.Count">
@@ -53,7 +50,6 @@ Then create a mapping for our action in our struts.xml file:
 </action>     
 ```
 And a JSP to render the result:
-
 
 ```jsp
 <%@ taglib prefix="s" uri="/struts-tags" %>
@@ -73,7 +69,6 @@ We actually made this example more complicated than necessary in an attempt to i
 In Guice 1.0, the struts2 extension supports struts 2.0.6 or later, and is included using the `guice-struts2-plugin-1.0.jar`.  The struts2 extension included in Guice 2.0 did not work properly.
 
 You must select Guice as your ObjectFactory implementation in your `struts.xml` file:
-
 
 ```xml
 <constant name="struts.objectFactory" value="guice" />

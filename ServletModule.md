@@ -4,7 +4,6 @@ _Using Guice Servlet and Binding Language_
 
 Once you have [GuiceFilter](Servlets.md) up and running, Guice Servlet is set up. However, you will need to install an instance of `ServletModule` in order to get real use out of Guice Servlet:
 
-
 ```java
    Guice.createInjector(new ServletModule());
 ```
@@ -12,7 +11,6 @@ Once you have [GuiceFilter](Servlets.md) up and running, Guice Servlet is set up
 This module sets up the request and session scopes, and provides a place to configure your filters and servlets from. While you are free to create the injector from any place of your choice, a logical place to do it in is a `ServletContextListener`. 
 
 A `ServletContextListener` is a Java servlet component that is triggered as soon as a web application is deployed, and before any requests begin to arrive. Guice Servlet provides a convenience utility that you can subclass in order to register your own `ServletContextListener`s:
-
 
 
 ```java
@@ -27,7 +25,6 @@ public class MyGuiceServletConfig extends GuiceServletContextListener {
 
 Next, add the following to `web.xml` so the servlet container triggers this class when the app is deployed:
 
-
 ```xml
 <listener>
   <listener-class>com.example.MyGuiceServletConfig</listener-class>
@@ -39,7 +36,6 @@ You can now use Guice Servlet as per your needs. Note that it is not necessary t
 ### The Binding Language
 
 Think of the `ServletModule` as an in-code replacement for the `web.xml` deployment descriptor. Filters and servlets are configured here using normal Java method calls. Here is a typical example of registering a servlet when creating your Guice injector:
-
 
 
 ```java
@@ -54,7 +50,6 @@ Think of the `ServletModule` as an in-code replacement for the `web.xml` deploym
  
 This registers a servlet (subclass of `HttpServlet`) called `MyServlet` to serve any web requests ending in `.html`. You can also use a path-style syntax to register servlets as you would in `web.xml`:
 
-
 ```java
        serve("/my/*").with(MyServlet.class);
 ```
@@ -62,7 +57,6 @@ This registers a servlet (subclass of `HttpServlet`) called `MyServlet` to serve
 == Filter Mapping ==
 
 You may also map Servlet Filters using a very similar syntax:
-
 
 ```java
       filter("/*").through(MyFilter.class);
@@ -77,7 +71,6 @@ Guice Servlet does not support the deprecated `SingleThreadModel`._
 ### Available Injections
 
 Installing the servlet module automatically gives you access to several classes from the servlet framework. These are useful for working with the servlet programming model and are injectable in *any* Guice injected object by default, when you install the ServletModule:
-
 
 
 ```java
@@ -95,7 +88,6 @@ class SomeNonServletPojo {
 The request and response are scoped to the current http request. Similarly the http session object is scoped to the current user session. In addition to this you may also inject the current `ServletContext` and a map of the request parameters using the binding annotation `@RequestParameters` as follows:
 
 
-
 ```java
 @Inject @RequestParameters Map<String, String[]> params;
 ```
@@ -105,7 +97,6 @@ This must be a map of strings to arrays of strings because http allows multiple 
 ### Dispatch Order
 
 You are free to register as many servlets and filters as you like this way. They will be compared and dispatched in the order in which the rules appear in your `ServletModule`:
-
 
 
 ```java
@@ -126,13 +117,11 @@ You are free to register as many servlets and filters as you like this way. They
  
 This will traverse down the list of rules in lexical order. For example, a url `/my/file.js` will first be compared against the servlet mapping:
 
-
 ```java
        serve("*.html").with(MyServlet.class);
 ```
  
 And failing that, it will descend to the next servlet mapping:
-
 
 ```java
        serve("/my/*").with(MyServlet.class);
@@ -143,7 +132,6 @@ Since this rule matches, Guice Servlet will dispatch the request to `MyServlet` 
 ### Varargs Mapping
 
 The two mapping rules above can also be written in more compact form using varargs syntax:
-
 
 ```java
        serve("*.html", "/my/*").with(MyServlet.class);
@@ -171,7 +159,6 @@ For example, assume we want to scope the context path of each request as a `Stri
 The `Filter` to do this might look like this:
 
 
-
 ```java
    protected Filter createUserIdScopingFilter() {
      return new Filter() {
@@ -196,7 +183,6 @@ The `Filter` to do this might look like this:
 
 And the binding might look like this:
 
-
 ```java
   public class YourServletModule extends ServletModule {
      @Override protected void configureServlets() {
@@ -211,7 +197,6 @@ And the binding might look like this:
 ```
 
 And the servlet to use this might look like this:
-
 
 ```java
 @Singleton

@@ -1,7 +1,6 @@
 If you provide [`Closable`](https://docs.oracle.com/javase/7/docs/api/java/io/Closeable.html) resources through dependency injection, it can be difficult to effectively manage the lifecycle of the Closable:
 
 
-
 ```java
 class MyModule extends AbstractModule() {
   @Provides
@@ -35,7 +34,6 @@ There are a number of issues with this approach as it relates to resource manage
 The preferred solution is to not inject closable resources, but instead, objects that can expose short-lived closable resources that are used as necessary. The following example uses Guava's [CharSource](https://github.com/google/guava/wiki/IOExplained#sources-and-sinks) as the resource manager object:
 
 
-
 ```java
 class MyModule extends AbstractModule() {
   @Provides
@@ -58,7 +56,6 @@ class Client {
 ```
 
 If there's not a similar non-closable resource, you can write a simple wrapper:
-
 
 
 ```java

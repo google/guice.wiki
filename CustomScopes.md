@@ -11,7 +11,6 @@ Creating custom scopes is a multistep process:
 #### Defining a scoping annotation
 The scoping annotation identifies your scope. You'll use it to annotate Guice-constructed types, `@Provides` methods, and in the `in()` clause of a bind statement. Copy-and-customize this code to define your scoping annotation:
 
-
 ```java
 import static java.lang.annotation.ElementType.METHOD;
 import static java.lang.annotation.ElementType.TYPE;
