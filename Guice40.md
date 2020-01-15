@@ -6,6 +6,7 @@ Released April 28, 2015
 
 Guice:
 
+
 ```xml
 <dependency>
   <groupId>com.google.inject</groupId>
@@ -15,6 +16,7 @@ Guice:
 ```
 
 Guice (No AOP):
+
 
 ```xml
 <dependency>
@@ -26,6 +28,7 @@ Guice (No AOP):
 ```
 
 Extensions:
+
 
 ```xml
 <dependency>
@@ -48,6 +51,7 @@ Extensions:
 
 #### Changes since Guice 3.0
 ##### Some highlights:
+
    * Java8 runtime compatibility for Guice core & all extensions.
    * Added [testlib extension](http://search.maven.org/#artifactdetails%7Ccom.google.inject.extensions%7Cguice-testlib%7C4.0%7Cjar), initially with support for easily [binding fields in tests] (https://github.com/google/guice/wiki/BoundFields) using [BoundFieldModule](https://google.github.io/guice/api-docs/4.0/javadoc/com/google/inject/testing/fieldbinder/BoundFieldModule.html).
    * Added [dagger-adapter extension](http://search.maven.org/#artifactdetails%7Ccom.google.inject.extensions%7Cguice-dagger-adapter%7C4.0%7Cjar) to allow using dagger2 modules with Guice (using [DaggerAdapter](https://google.github.io/guice/api-docs/4.0/javadoc/com/google/inject/daggeradapter/DaggerAdapter.html)).
@@ -62,6 +66,7 @@ Extensions:
 
 ##### Details, per core + extension...
 ###### Guice Core:
+
   * Changed validation on @Provides methods -- it is now forbidden to override them.
   * Changed validation on null being passed into @Provides method parameters.  Parameters must now be @Nullable to allow null (the same as injecting methods or constructors).
   * Changed the way Singletons are initialized -- there is no system-wide lock anymore.  Singletons can now be instantiated concurrently.

@@ -25,6 +25,7 @@ In Guice 2.0 and later, AOP is optional. If your platform doesn't support byteco
 
 #### Building Guice without AOP
 Guice has an ant task that creates a modified copy of the Guice source-tree. The copy uses the [munge](http://publicobject.com/2009/02/preprocessing-java-with-munge.html) preprocessor to remove all bytecode-dependent APIs. Use the following commands to build Guice without AOP support:
+
 ```bash
 ant no_aop
 cd build/no_aop/

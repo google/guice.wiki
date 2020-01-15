@@ -1,6 +1,8 @@
 _How the Injector resolves injection requests_
 ### Binding Resolution
 The injector's process of resolving an injection request depends on the bindings and the annotations of the types involved.  Here's how an injection request is resolved:
+
+
   1. **Use explicit bindings.**
     * If the binding links to another, follow this resolution algorithm for that.
     * If the binding specifies an instance, return that.

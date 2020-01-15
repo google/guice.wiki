@@ -6,6 +6,8 @@ So far we've seen how to use Guice Persist and JPA with a single persistence uni
 
 This means that you must be careful to install all JPA modules only in individual private modules:
 
+
+
 ```java
 Module one = new PrivateModule() {
   protected void configure() {

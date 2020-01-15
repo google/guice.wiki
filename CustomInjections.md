@@ -8,6 +8,8 @@ In addition to the standard `@Inject`-driven injections, Guice includes hooks fo
 
 #### Example: Injecting a Log4J Logger
 Guice includes built-in support for injecting `java.util.Logger` instances that are named using the type of the injected instance. With the type listener API, you can inject a `org.apache.log4j.Logger` with the same high-fidelity naming. We'll be injecting fields of this format:
+
+
 ```java
 import org.apache.log4j.Logger;
 import com.publicobject.log4j.InjectLogger;
@@ -19,12 +21,16 @@ public class PaymentService {
 }
 ```
 We start by registering our custom type listener `Log4JTypeListener` in a module. We use a matcher to select which types we listen for:
+
+
 ```java
   @Override protected void configure() {
     bindListener(Matchers.any(), new Log4JTypeListener());
   }
 ```
 You can implement the [TypeListener](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/TypeListener.html) to scan through a type's fields, looking for Log4J loggers. For each logger field that's encountered, we register a `Log4JMembersInjector` on the passed-in [TypeEncounter](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/TypeEncounter.html):
+
+
 ```java
   class Log4JTypeListener implements TypeListener {
     public <T> void hear(TypeLiteral<T> typeLiteral, TypeEncounter<T> typeEncounter) {
@@ -42,6 +48,7 @@ You can implement the [TypeListener](http://google.github.io/guice/api-docs/late
   }
 ```
 Finally, we implement the `Log4JMembersInjector` to set the logger. In this example, we always set the field to the same instance. In your application you may need to compute a value or request one from a provider.
+
 ```java
   class Log4JMembersInjector<T> implements MembersInjector<T> {
     private final Field field;

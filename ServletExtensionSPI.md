@@ -4,11 +4,12 @@ _Using the servlet module SPI_
 
 _New in Guice 3.0_
 
-Sometimes you want to examine your Modules and/or Bindings to inspect which URLs are serving which servlets or filters.  This is useful for tests or to assert preconditions in your code.  The !ServletModule extension SPI, built on the [[core extension SPI|ExtensionSPI]], lets you do this the same way you would inspect a binding using the normal [[elements SPI|InspectingModules]].
+Sometimes you want to examine your Modules and/or Bindings to inspect which URLs are serving which servlets or filters.  This is useful for tests or to assert preconditions in your code.  The !ServletModule extension SPI, built on the [core extension SPI](ExtensionSPI.md), lets you do this the same way you would inspect a binding using the normal [elements SPI](InspectingModules.md).
 
 #### Inspecting Servlet Bindings
 
 [ServletModuleTargetVisitor](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/servlet/ServletModuleTargetVisitor.html) is an extension to the core [BindingTargetVisitor](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/BindingTargetVisitor.html).  You can implement this interface and call `binding.acceptTargetVisitor(myVisitor)` to learn details about servlet bindings.
+
 
 ```java
   boolean isBindingForUri(Binding<?> binding, String uri) {

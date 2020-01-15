@@ -1,5 +1,7 @@
 ### Avoid conditional logic in modules
 It’s tempting to create modules that have moving parts and can be configured to operate differently for different environments:
+
+
 ```java
 public class FooModule extends AbstractModule {
   private final String fooServer;

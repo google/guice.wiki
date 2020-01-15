@@ -6,6 +6,8 @@ Test code which uses Guice frequently follows the pattern whereby you create sev
 
 #### Binding Fields Manually
 Frequently in order to test classes which are injected, you need to inject mocks or dummy values for the tested class's dependencies. In order to do this, a common pattern is the following:
+
+
 ```java
 public class TestFoo {
   private Bar barMock;
@@ -35,6 +37,8 @@ This class creates a field for the tested class's dependencies, places in that f
 
 #### Binding Fields Using `BoundFieldModule`
 `BoundFieldModule` scans a given object for fields annotated with `@Bind` and binds those fields automatically. Using this, we can simplify our `TestFoo` class to:
+
+
 ```java
 public class TestFoo {
   // bind(Bar.class).toInstance(barMock);
@@ -55,6 +59,7 @@ public class TestFoo {
 ```
 
 This binding occurrs under the following rules:
+
 
  * For each `@Bind` annotated field of an object and its superclasses, this module will bind that field's type to that field's value at injector creation time. This includes both instance and static fields.
  * If `@Bind(to = ...)` is specified, the field's value will be bound to the class specified by `to` instead of the field's actual type.

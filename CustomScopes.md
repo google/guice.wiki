@@ -2,6 +2,7 @@
 It is generally recommended that users **do not** write their own custom scopes — the built-in scopes should be sufficient for most applications. If you're writing a web application, the `ServletModule` provides simple, well tested scope implementations for HTTP requests and HTTP sessions. 
 
 Creating custom scopes is a multistep process:
+
   1. Define a scoping annotation
   2. Implementing the `Scope` interface
   3. Attaching the scope annotation to the implementation
@@ -9,6 +10,8 @@ Creating custom scopes is a multistep process:
 
 #### Defining a scoping annotation
 The scoping annotation identifies your scope. You'll use it to annotate Guice-constructed types, `@Provides` methods, and in the `in()` clause of a bind statement. Copy-and-customize this code to define your scoping annotation:
+
+
 ```java
 import static java.lang.annotation.ElementType.METHOD;
 import static java.lang.annotation.ElementType.TYPE;
@@ -23,6 +26,7 @@ public @interface BatchScoped {}
 
 #### Implementing Scope
 The scope interface ensures there's at most one type instance for each scope instance. `SimpleScope` is a decent starting point for a per-thread implementation. Copy this class into your project and tweak it to suit your needs.
+
 ```java
 import static com.google.common.base.Preconditions.checkState;
 import com.google.common.collect.Maps;
@@ -52,6 +56,7 @@ import java.util.Map;
  * scope, representing a Request Scope, and seed HttpServletRequest and
  * HttpServletResponse.  For each key inserted with seed(), you must include a
  * corresponding binding:
+
  *  <pre><code>
  *   bind(key)
  *       .toProvider(SimpleScope.&lt;KeyClass&gt;seededKeyProvider())
@@ -143,6 +148,7 @@ public class SimpleScope implements Scope {
 
 #### Binding the annotation to the implementation
 You must attach your scoping annotation to the corresponding scope implementation. Just like bindings, you can configure this in your module's `configure()` method. Usually you'll also bind the scope itself, so interceptors or filters can use it.
+
 ```java
 public class BatchScopeModule extends AbstractModule {
   public void configure() {
@@ -161,6 +167,7 @@ public class BatchScopeModule extends AbstractModule {
 
 #### Triggering the Scope
 `SimpleScope` requires that you manually enter and exit the scope. Usually this lives in some low-level infrastructure code, like a filter or interceptor. Be sure to call `exit()` in a `finally` clause, otherwise the scope will be left open when an exception is thrown.
+
 ```java
   @Inject @Named("batchScope") SimpleScope scope;
 

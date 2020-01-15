@@ -12,11 +12,15 @@ Most developers won't write method interceptors directly; but they may see their
 To illustrate how method interceptors work with Guice, we'll forbid calls to our pizza billing system on weekends. The delivery guys only work Monday thru Friday so we'll prevent pizza from being ordered when it can't be delivered! This example is structurally similar to use of AOP for authorization.
 
 To mark select methods as weekdays-only, we define an annotation:
+
+
 ```java
 @Retention(RetentionPolicy.RUNTIME) @Target(ElementType.METHOD)
 @interface NotOnWeekends {}
 ```
 ...and apply it to the methods that need to be intercepted:
+
+
 ```java
 public class RealBillingService implements BillingService {
 
@@ -27,6 +31,8 @@ public class RealBillingService implements BillingService {
 }
 ```
 Next, we define the interceptor by implementing the `org.aopalliance.intercept.MethodInterceptor` interface. When we need to call through to the underlying method, we do so by calling `invocation.proceed()`:
+
+
 ```java
 public class WeekendBlocker implements MethodInterceptor {
   public Object invoke(MethodInvocation invocation) throws Throwable {
@@ -40,6 +46,8 @@ public class WeekendBlocker implements MethodInterceptor {
 }
 ```
 Finally, we configure everything. This is where we create matchers for the classes and methods to be intercepted. In this case we match any class, but only the methods with our `@NotOnWeekends` annotation:
+
+
 ```java
 public class NotOnWeekendsModule extends AbstractModule {
   protected void configure() {
@@ -49,18 +57,21 @@ public class NotOnWeekendsModule extends AbstractModule {
 }
 ```
 Putting it all together, (and waiting until Saturday), we see the method is intercepted and our order is rejected:
+
+
 ```java
 Exception in thread "main" java.lang.IllegalStateException: chargeOrder not allowed on weekends!
-	at com.publicobject.pizza.WeekendBlocker.invoke(WeekendBlocker.java:65)
-	at com.google.inject.internal.InterceptorStackCallback.intercept(...)
-	at com.publicobject.pizza.RealBillingService$$EnhancerByGuice$$49ed77ce.chargeOrder(<generated>)
-	at com.publicobject.pizza.WeekendExample.main(WeekendExample.java:47)
+  at com.publicobject.pizza.WeekendBlocker.invoke(WeekendBlocker.java:65)
+  at com.google.inject.internal.InterceptorStackCallback.intercept(...)
+  at com.publicobject.pizza.RealBillingService$$EnhancerByGuice$$49ed77ce.chargeOrder(<generated>)
+  at com.publicobject.pizza.WeekendExample.main(WeekendExample.java:47)
 ```
 
 ### Limitations
-Behind the scenes, method interception is implemented by generating bytecode at runtime. Guice dynamically creates a subclass that applies interceptors by overriding methods. If you are on a platform that doesn't support bytecode generation (such as Android), you should use [[Guice without AOP support|OptionalAOP]].
+Behind the scenes, method interception is implemented by generating bytecode at runtime. Guice dynamically creates a subclass that applies interceptors by overriding methods. If you are on a platform that doesn't support bytecode generation (such as Android), you should use [Guice without AOP support](OptionalAOP.md).
 
 This approach imposes limits on what classes and methods can be intercepted:
+
   * Classes must be public or package-private.
   * Classes must be non-final
   * Methods must be public, package-private or protected
@@ -70,6 +81,7 @@ It is not possible to use method interception on instances that aren't construct
 
 ### Injecting Interceptors
 If you need to inject dependencies into an interceptor, use the `requestInjection` API.
+
 ```java
 public class NotOnWeekendsModule extends AbstractModule {
   protected void configure() {
@@ -81,6 +93,7 @@ public class NotOnWeekendsModule extends AbstractModule {
 }
 ```
 Another option is to use Binder.getProvider and pass the dependency in the constructor of the interceptor.
+
 ```java
 public class NotOnWeekendsModule extends AbstractModule {
   protected void configure() {

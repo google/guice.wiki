@@ -5,6 +5,8 @@ With dependency injection, objects accept dependencies in their constructors. To
 Building object graphs by hand is labour intensive, error prone, and makes testing difficult. Instead, Guice can build the object graph for you. But first, Guice needs to be configured to build the graph exactly as you want it. 
 
 To illustrate, we'll start the `BillingService` class that accepts its dependent interfaces `CreditCardProcessor` and `TransactionLog` in its constructor. To make it explicit that the `BillingService` constructor is invoked by Guice, we add the `@Inject` annotation:
+
+
 ```java
 class BillingService {
   private final CreditCardProcessor processor;
@@ -23,6 +25,8 @@ class BillingService {
 }
 ```
 We want to build a `BillingService` using `PaypalCreditCardProcessor` and `DatabaseTransactionLog`. Guice uses *bindings* to map types to their implementations. A *module* is a collection of bindings specified using fluent, English-like method calls:
+
+
 ```java
 public class BillingModule extends AbstractModule {
   @Override 
@@ -43,6 +47,8 @@ public class BillingModule extends AbstractModule {
 }
 ```
 The modules are the building blocks of an *injector*, which is Guice's object-graph builder. First we create the injector, and then we can use that to build the `BillingService`:
+
+
 ```java
  public static void main(String[] args) {
     /*

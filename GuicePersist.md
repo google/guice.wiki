@@ -12,6 +12,7 @@ It also follows the Guice idioms of using simple, expressive configuration and t
 ##### Support
 
 We currently support the following persistence providers:
+
   * JPA (Java Persistence API) - with any compliant vendor implementation.
 
 And a simple mechanism to extend to other persistence providers.

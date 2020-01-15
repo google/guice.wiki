@@ -24,6 +24,8 @@ Released May 19, 2009
 
 ###### Provider Methods
 Creating custom providers without all of the boilerplate. In any module, annotate a method with `@Provides` to define logic that will be used to provide that type:
+
+
 ```java
 class PaymentsModule extends AbstractModule {
   public void configure() {
@@ -42,6 +44,8 @@ Parameters to the @Provides method will be injected. It can optionally be annota
 
 ###### Binding Overrides
 [Override](http://publicobject.com/2008/05/overriding-bindings-in-guice.html) the bindings from one module with another:
+
+
 ```java
 Module functionalTestModule 
         = Modules.override(new ProductionModule()).with(new OverridesModule());
@@ -49,6 +53,7 @@ Module functionalTestModule
 
 ###### Multibindings, MapBindings
 Bind elements of [Sets](http://publicobject.com/2008/05/guice-multibindings-extension-checked.html) and [Maps](http://publicobject.com/2008/05/mapbinder-checked-in.html), then inject the full collection. Bindings are aggregated from all modules.
+
 ```java
 public class SnacksModule extends AbstractModule {
   protected void configure() {
@@ -68,6 +73,7 @@ public class SnacksModule extends AbstractModule {
 `ServletModule` now supports programmatic configuration of servlets and filters (get rid of web.xml). 
 
 These servlets may be:
+
   * constructor injected directly
   * support AOP
   * circular references, and all Guice POJO idioms.
@@ -86,13 +92,13 @@ Exceptions in Guice 1.0 tend to include long chains of 'caused by' exceptions. W
 Like `java.lang.reflect`, but for Guice. It lets you rewrite a Module, tweaking bindings programatically. It also lets you inspect a created injector, and examine its bindings. This is intended to enable simpler, more powerful extensions and tools for Guice.
 
 ###### Custom Injections
-[[Type and instance listeners|CustomInjections]] enable Guice to host other frameworks that have their own injection semantics or annotations.
+[Type and instance listeners](CustomInjections.md) enable Guice to host other frameworks that have their own injection semantics or annotations.
 
 ###### Pluggable Type Converters
 Constant String bindings can be converted to arbitrary types (such as dates, URLs, or colours) using pluggable type converters.
 
 ###### Available without AOP
-Guice 2.0 is available [[without AOP|OptionalAOP]] for platforms like [Android](http://code.google.com/android/) that don't support bytecode manipulation.
+Guice 2.0 is available [without AOP](OptionalAOP.md) for platforms like [Android](http://code.google.com/android/) that don't support bytecode manipulation.
 
 ###### OSGi-friendly AOP
 Guice does bytecode generation internally to implement AOP. In version 2.0, generated classes are loaded by a bridge classloader that works in managed environments such as OSGi.
@@ -117,6 +123,8 @@ Guice doesn't support injecting into abstract types. The messaging around this h
 
 ###### Inner Classes
 Guice used to support constructor injection of nonstatic inner classes. So this used to work, but it won't anymore:
+
+
 ```java
 public class FooTest extends TestCase {
   public void testFoo() {

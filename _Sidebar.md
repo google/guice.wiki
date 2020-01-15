@@ -1,74 +1,74 @@
   * User's Guide
-    * [[Motivation|Motivation]]
-    * [[Getting Started|GettingStarted]]
-    * [[Bindings|Bindings]]
-      * [[Linked Bindings|LinkedBindings]]
-      * [[Binding Annotations|BindingAnnotations]]
-      * [[Instance Bindings|InstanceBindings]]
-      * [[@Provides Methods|ProvidesMethods]]
-      * [[Provider Bindings|ProviderBindings]]
-      * [[Untargeted Bindings|UntargettedBindings]]
-      * [[Constructor Bindings|ToConstructorBindings]]
-      * [[Built-in Bindings|BuiltInBindings]]
-      * [[Just-In-Time Bindings|JustInTimeBindings]]
-    * [[Scopes|Scopes]]
-    * [[Injections|Injections]]
-      *  [[Injecting Providers|InjectingProviders]]
-    * [[AOP|AOP]]
+    * [Motivation](Motivation.md)
+    * [Getting Started](GettingStarted.md)
+    * [Bindings](Bindings.md)
+      * [Linked Bindings](LinkedBindings.md)
+      * [Binding Annotations](BindingAnnotations.md)
+      * [Instance Bindings](InstanceBindings.md)
+      * [@Provides Methods](ProvidesMethods.md)
+      * [Provider Bindings](ProviderBindings.md)
+      * [Untargeted Bindings](UntargettedBindings.md)
+      * [Constructor Bindings](ToConstructorBindings.md)
+      * [Built-in Bindings](BuiltInBindings.md)
+      * [Just-In-Time Bindings](JustInTimeBindings.md)
+    * [Scopes](Scopes.md)
+    * [Injections](Injections.md)
+      *  [Injecting Providers](InjectingProviders.md)
+    * [AOP](AOP.md)
   * Best Practices
-    * [[Minimize mutability|MinimizeMutability]]
-    * [[Inject only direct dependencies|InjectOnlyDirectDependencies]]
-    * [[Avoid cyclic dependencies|CyclicDependencies]]
-    * [[Avoid static state|AvoidStaticState]]
-    * [[Use @Nullable|UseNullable]]
-    * [[Modules should be fast and side-effect free|ModulesShouldBeFastAndSideEffectFree]]
-    * [[Be careful about I/O in Providers|BeCarefulAboutIoInProviders]]
-    * [[Avoid conditional logic in modules|AvoidConditionalLogicInModules]]
-    * [[Keep constructors as hidden as possible|KeepConstructorsHidden]]
-    * [[Avoid binding Closable resources|Avoid-Injecting-Closable-Resources]]
-  * [[Frequently Asked Questions|FrequentlyAskedQuestions]]
+    * [Minimize mutability](MinimizeMutability.md)
+    * [Inject only direct dependencies](InjectOnlyDirectDependencies.md)
+    * [Avoid cyclic dependencies](CyclicDependencies.md)
+    * [Avoid static state](AvoidStaticState.md)
+    * [Use @Nullable](UseNullable.md)
+    * [Modules should be fast and side-effect free](ModulesShouldBeFastAndSideEffectFree.md)
+    * [Be careful about I/O in Providers](BeCarefulAboutIoInProviders.md)
+    * [Avoid conditional logic in modules](AvoidConditionalLogicInModules.md)
+    * [Keep constructors as hidden as possible](KeepConstructorsHidden.md)
+    * [Avoid binding Closable resources](Avoid-Injecting-Closable-Resources.md)
+  * [Frequently Asked Questions](FrequentlyAskedQuestions.md)
   * Integration
     * Web and Servlets
-      * [[Getting Started|Servlets]]
-      * [[Configuring Guice Servlet|ServletModule]]
-      * [[Advanced Topics|ServletRegexKeyMapping]]
-      * [[Inspecting Servlet Bindings|ServletExtensionSPI]]
-    * [[Google App Engine|GoogleAppEngine]]
+      * [Getting Started](Servlets.md)
+      * [Configuring Guice Servlet](ServletModule.md)
+      * [Advanced Topics](ServletRegexKeyMapping.md)
+      * [Inspecting Servlet Bindings](ServletExtensionSPI.md)
+    * [Google App Engine](GoogleAppEngine.md)
     * Persistence
-      * [[Getting Started|GuicePersist]]
-      * [[Using JPA|JPA]]
-      * [[Transactions and Units of Work|Transactions]]
-      * [[Multiple persistence modules|GuicePersistMultiModules]]
-    * [[JSR-330|JSR330]]
-    * [[OSGi|OSGi]]
-    * [[Struts 2 Integration|Struts2Integration]]
-    * [[Custom Injections|CustomInjections]]
-    * [[Third Party Modules|3rdPartyModules]]
+      * [Getting Started](GuicePersist.md)
+      * [Using JPA](JPA.md)
+      * [Transactions and Units of Work](Transactions.md)
+      * [Multiple persistence modules](GuicePersistMultiModules.md)
+    * [JSR-330](JSR330.md)
+    * [OSGi](OSGi.md)
+    * [Struts 2 Integration](Struts2Integration.md)
+    * [Custom Injections](CustomInjections.md)
+    * [Third Party Modules](3rdPartyModules.md)
   * Extensions
-    * [[Extending Guice|ExtendingGuice]]
-    * [[Elements SPI|InspectingModules]]
-    * [[Extensions SPI|ExtensionSPI]]
-    * [[AssistedInject|AssistedInject]]
-    * [[Multibindings|Multibindings]]
-    * [[Custom Scopes|CustomScopes]]
-    * [[Throwing Providers|ThrowingProviders]]
-    * [[Graphing Guice Applications|Grapher]]
+    * [Extending Guice](ExtendingGuice.md)
+    * [Elements SPI](InspectingModules.md)
+    * [Extensions SPI](ExtensionSPI.md)
+    * [AssistedInject](AssistedInject.md)
+    * [Multibindings](Multibindings.md)
+    * [Custom Scopes](CustomScopes.md)
+    * [Throwing Providers](ThrowingProviders.md)
+    * [Graphing Guice Applications](Grapher.md)
     * Testing Support
-      * [[Bound Fields|BoundFields]]
+      * [Bound Fields](BoundFields.md)
   * Internals
-    * [[Bootstrap|Bootstrap]]
-    * [[Binding Resolution|BindingResolution]]
-    * [[Injection Points|InjectionPoints]]
-    * [[Class Loading|ClassLoading]]
-    * [[Optional AOP|OptionalAOP]]
-    * [[Spring Comparison|SpringComparison]]
+    * [Bootstrap](Bootstrap.md)
+    * [Binding Resolution](BindingResolution.md)
+    * [Injection Points](InjectionPoints.md)
+    * [Class Loading](ClassLoading.md)
+    * [Optional AOP](OptionalAOP.md)
+    * [Spring Comparison](SpringComparison.md)
   * Releases
-    * [[Guice 4.1|Guice41]]
-    * [[Guice 4.0|Guice40]]
-    * [[Guice 3.0|Guice30]]
-    * [[Guice 2.0|Guice20]]
-    * [[Guice 1.0|Guice10]]
+    * [Guice 4.1](Guice41.md)
+    * [Guice 4.0](Guice40.md)
+    * [Guice 3.0](Guice30.md)
+    * [Guice 2.0](Guice20.md)
+    * [Guice 1.0](Guice10.md)
   * Community
-    * [[External Documentation|ExternalDocumentation]]
-    * [[Apps that use Guice|AppsThatUseGuice]]
-    * [[Discussions|GuiceDiscussions]]
+    * [External Documentation](ExternalDocumentation.md)
+    * [Apps that use Guice](AppsThatUseGuice.md)
+    * [Discussions](GuiceDiscussions.md)

@@ -23,6 +23,7 @@ Spring supports two polar configuration styles: explicit configuration and auto-
 Some critics have tried to find an analog to Spring's XML (or new Java-based configuration) in Guice. Most times, there isn't any, but sometimes you can't use annotations, and you need to manually wire up an object (a 3rd party component for example). When this comes up, you write a custom provider. A custom provider adds one level of indirection to your configuration and is roughly 1:1 with Spring's XML in complexity. The remaining majority of the time, you'll write significantly less code. 
 
 Eric Burke recently [ported a Spring application to Guice](http://stuffthathappens.com/blog/2007/03/09/guicy-good/):
+
 ```
   At the end of the day, I compared my (Guice) modules — written in Java — to my 
   Spring XML files. The modules are significantly smaller and easier to read.

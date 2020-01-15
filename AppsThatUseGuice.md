@@ -6,4 +6,4 @@ _a list of applications that use Guice_
   * [3banana](http://3banana.com/)
   * Apache Shindig
 
-See also [[3rdPartyModules|3rdPartyModules]] for frameworks and libraries that use Guice.
+See also [3rdPartyModules](3rdPartyModules.md) for frameworks and libraries that use Guice.

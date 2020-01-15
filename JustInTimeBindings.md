@@ -4,6 +4,8 @@ When the injector needs an instance of a type, it needs a binding. The bindings 
 
 ### Eligible Constructors
 Guice can create bindings for concrete types by using the type's *injectable constructor*. This is either a non-private, no-arguments constructor, or a constructor with the `@Inject` annotation:
+
+
 ```java
 public class PayPalCreditCardProcessor implements CreditCardProcessor {
   private final String apiKey;
@@ -17,6 +19,7 @@ Guice will not construct nested classes unless they have the `static` modifier. 
 
 ### @ImplementedBy
 Annotate types tell the injector what their default implementation type is. The `@ImplementedBy` annotation acts like a *linked binding*, specifying the subtype to use when building a type.
+
 ```java
 @ImplementedBy(PayPalCreditCardProcessor.class)
 public interface CreditCardProcessor {
@@ -25,6 +28,8 @@ public interface CreditCardProcessor {
 }
 ```
 The above annotation is equivalent to the following `bind()` statement:
+
+
 ```java
     bind(CreditCardProcessor.class).to(PayPalCreditCardProcessor.class);
 ```
@@ -32,6 +37,8 @@ If a type is in both a `bind()` statement (as the first argument) and has the `@
 
 ### @ProvidedBy
 `@ProvidedBy` tells the injector about a `Provider` class that produces instances:
+
+
 ```java
 @ProvidedBy(DatabaseTransactionLogProvider.class)
 public interface TransactionLog {
@@ -40,6 +47,8 @@ public interface TransactionLog {
 }
 ```
 The annotation is equivalent to a `toProvider()` binding:
+
+
 ```java
     bind(TransactionLog.class)
         .toProvider(DatabaseTransactionLogProvider.class);

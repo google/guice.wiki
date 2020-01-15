@@ -5,7 +5,9 @@ When you've written a sophisticated application, Guice's rich introspection API 
 #### Generating a .dot file
 Guice's grapher leans heavily on [GraphViz](http://www.graphviz.org/), an open source graph visualization package. It cleanly separates graph specification from visualization and layout. To produce a graph `.dot` file for an `Injector`, you can use the following code:
 
+
 #### For Guice 3.0 or earlier
+
 ```java
 import com.google.inject.Injector;
 import com.google.inject.grapher.GrapherModule;
@@ -29,6 +31,7 @@ public class Grapher {
 ```
 
 #### For future releases
+
 ```java
 import com.google.inject.Injector;
 import com.google.inject.grapher.graphviz.GraphvizGrapher;
@@ -49,7 +52,9 @@ public class Grapher {
 
 #### The .dot file
 Executing the code above produces a `.dot` file that specifies a graph. Each entry in the file represents either a node or an edge in the graph. Here's a sample `.dot` file:
-```dot
+
+
+```
 digraph injector {
   graph [rankdir=TB];
   k_997fdab [shape=box, label=<<table cellspacing="0" cellpadding="5" cellborder="0" border="0"><tr><td 
@@ -104,14 +109,18 @@ The tool currently has issues with our font tags. We're still working that out.
 
 #### Graph display
 Edges:
+
+
    * **Solid edges** represent dependencies from implementations to the types they depend on.
    * **Dashed edges** represent bindings from types to their implementations.
    * **Double arrows** indicate that the binding or dependency is to a `Provider`.
 
 Nodes:
+
    * Implementation types are given *black backgrounds*.
    * Implementation instances have *gray backgrounds*.
 
 Other behavior:
+
    * If an injection point requests a `Provider<Foo>`, the grapher will elide the `Provider` and just show a dependency to `Foo`.
    * The grapher will use an instance's `toString()` method to render its title if it has overridden `Object`'s default implementation.

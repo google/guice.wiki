@@ -8,7 +8,9 @@ Google App Engine support requires Guice 2 (with or without AOP), plus the guice
 ### Setup
 
 ##### Servlet and Filter Registration
-[[Configure servlets and filters|ServletModule]] by subclassing `ServletModule`:
+[Configure servlets and filters](ServletModule.md) by subclassing `ServletModule`:
+
+
 ```java
 package com.mycompany.myproject;
 
@@ -23,6 +25,7 @@ class MyServletModule extends ServletModule {
 
 ##### Injector Creation
 Construct your Guice injector in the `getInjector()` method of a class that extends GuiceServletContextListener. Be sure to include your application's servlet module in the list of modules.
+
 ```java
 package com.mycompany.myproject;
 
@@ -42,7 +45,8 @@ public class MyGuiceServletContextListener extends GuiceServletContextListener {
 ```
 
 ##### Web.xml Configuration
-You must register both the [[GuiceFilter|Servlets]] and your subclass of [GuiceServletContextListener](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/servlet/GuiceServletContextListener.html) in your application's `web.xml` file. All other servlets and filters may be configured in your servlet module.
+You must register both the [GuiceFilter](Servlets.md) and your subclass of [GuiceServletContextListener](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/servlet/GuiceServletContextListener.html) in your application's `web.xml` file. All other servlets and filters may be configured in your servlet module.
+
 ```xml
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <web-app 
@@ -70,6 +74,8 @@ You must register both the [[GuiceFilter|Servlets]] and your subclass of [GuiceS
 
 ##### WAR Layout
 Ensure the AOP alliance, Guice, and Guice servlet jars are in the `WEB-INF/lib` directory of your `.war` file (or `www` directory):
+
+
 ```xml
   www/
       WEB-INF/

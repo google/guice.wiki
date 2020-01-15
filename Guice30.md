@@ -12,9 +12,9 @@ Released March 24, 2011
   * [API Changes from 2.0 to 3.0, by JDiff](http://google.github.io/guice/api-docs/3.0/api-diffs/changes.html)
 
 #### New Features
-  * [[JSR 330 support|JSR330]]
-  * [[New Persist extension|GuicePersist]]
-  * [[ToConstructor Bindings|ToConstructorBindings]]
+  * [JSR 330 support](JSR330.md)
+  * [New Persist extension](GuicePersist.md)
+  * [ToConstructor Bindings](ToConstructorBindings.md)
   * Better OSGi support (and generally improved support for multiple classloaders)
   * New methods in Binder: `requireExplicitBindings` & `disableCircularProxies`
   * Much simpler stack traces when AOP is involved
@@ -22,27 +22,33 @@ Released March 24, 2011
   * Repackaged cglib, asm & guava classes are now hidden from IDE auto-imports
   * Source can be built with Maven
   * General extension & SPI improvements:
-     * [[Extensions SPI|ExtensionSPI]], with support from the [[Multibindings]], [[ServletModule]] and [[AssistedInject]] extensions.
+
+     * [Extensions SPI](ExtensionSPI.md), with support from the [Multibindings](Multibindings.md), [ServletModule](ServletModule.md) and [AssistedInject](AssistedInject.md) extensions.
      * `@Toolable`, for use by extensions in Stage.TOOL
      * All binding implementations implement `HasDependencies`
   * Scope improvements:
+
      * `Scopes.isSingleton`
      * toInstance bindings are considered eager singletons in the Scope SPI
      * Singleton providers that return null are now scoped properly.
      * Fail when circularly dependent singletons cannot be proxied (previously two instances may have been created)     
   * Provider Method (@Provides) improvements:
+
      * Logger dependencies now use named instead of anonymous loggers
      * Exceptions produce a simpler stack 
   * Private Modules improvements:
+
      * If a single `PrivateModule` is passed to Modules.override, private elements can be overridden.
      * If many modules are passed to Modules.override, exposed keys can be overridden.
   * `Multibinder` & `MapBinder` extension improvements:
+
      * `permitDuplicates` -- allows `MapBinder` to inject a `Map<K, Set<V>>` and a `Map<K, Set<Provider<V>>` and `Multibinder` to silently ignore duplicate entries
      * Expose dependencies in Stage.TOOL, and return a dependency on Injector (instead of null) when working with Elements.
      * Co-exist nicely with Modules.override
      * Work properly with marker (parameterless) annotations
      * Expose details through the new extensions SPI
   * Servlet extension improvements:
+
      * Added `with(instance)` for servlet bindings.
      * Support multiple injectors using ServletModule in the same JVM.
      * Support thread-continuations (allow background threads to process an `HttpRequest`)
@@ -53,7 +59,7 @@ Released March 24, 2011
      * Expose the servlet context (`ServletModule.getServletContext`)
      * Fixed so a single ServletModule instance can be used twice (in, say Element.getElements & creating an Injector)
      * Fix to work with context paths
-  * [[AssistedInject]] extension improvements
+  * [AssistedInject](AssistedInject.md) extension improvements
      * New `FactoryModuleBuilder` for building assisted factories
      * Injection is done through child injectors and can participate in AOP
      * Performance improvements
@@ -61,16 +67,17 @@ Released March 24, 2011
      * Incorrect implementations or factories are detected in Stage.TOOL, and more error-checking with better error messages
      * Work better with parameterized types
      * Expose details through new extensions SPI
-  * [[ThrowingProviders]] extension improvements
+  * [ThrowingProviders](ThrowingProviders.md) extension improvements
      * Added a new CheckedProviders interface that allows more than one exception to be thrown.
      * Added @CheckedProvides allowing @Provides-like syntax for CheckedProviders.
      * Dependencies are checked at Injector-creation time and during Stage.TOOL, so they can fail early
      * Bindings created by ThrowingProviderBinder now return proper dependencies instead of Injector.
-  * [[Struts2|Struts2Integration]]
+  * [Struts2](Struts2Integration.md)
      * The Struts2 extension now works again! (It worked in Guice 1.0 and was somewhat broken in Guice 2.0)
   * Added to Injector: `getAllBindings`, `getExistingBinding`, `getScopeBindings`, `getTypeConverterBindings`.
   * Added to Key: `hasAttributes`, `ofType`, `withoutAttributes`
   * Various bug fixes / improvements:
+
      * Prevent child injectors from rebinding a parent just-in-time binding.
      * Non-intercepted methods in a class with other intercepted methods no longer go through cglib (reducing total stack frames).
      * Allow Guice to work on generated classes.

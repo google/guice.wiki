@@ -15,24 +15,32 @@ The ThrowingProviders extension offers an alternative to Providers that allow a 
 
 #### ThrowingProvider _(new in Guice 2.0)_
 Guice 2.0 offers the ThrowingProvider interface.  It is similar to Provider, but with a generic Exception type:
+
+
 ```java
 public interface ThrowingProvider<T,E extends Exception> {
   T get() throws E;
 }
 ```
 For each application exception, create an interface that extends the ThrowingProvider. For our news widget application, we created the FeedProvider interface that throws a FeedUnavailableException:
+
+
 ```java
 public interface FeedProvider<T> extends ThrowingProvider<T, FeedUnavailableException> { }
 ```
 
 #### CheckedProvider _(new in Guice 3.0)_
 Guice 3.0 offers the CheckedProvider interface.  It improves upon ThrowingProvider by allowing more than one exception type to be thrown:
+
+
 ```java
 public interface CheckedProvider<T> {
   T get() throws Exception;
 }
 ```
 For each object where providing may throw an exception, create an interface that extends the CheckedProvider. For our news widget application, we created the FeedProvider interface that throws a FeedUnavailableException and SecurityException:
+
+
 ```java
 public interface FeedProvider<T> extends CheckedProvider<T> {
   T get() throws FeedUnavailableException, SecurityException;
@@ -42,6 +50,8 @@ public interface FeedProvider<T> extends CheckedProvider<T> {
 
 #### Binding the provider
 After implementing our WorldNewsFeedProvider and SportsFeedProvider, we bind them in our module using ThrowingProviderBinder:
+
+
 ```java
 public static class FeedModule extends AbstractModule {
   protected void configure() {
@@ -62,6 +72,7 @@ public static class FeedModule extends AbstractModule {
 
 #### Using @CheckedProvides _(new in Guice 3.0)_
 You can also bind checked providers use an @Provides-like syntax: @CheckedProvides.  This has all the benefits of [ProvidesMethods @Provides methods], and also allows you to specify exceptions.
+
 ```java
 public static class FeedModule extends AbstractModule {
   protected void configure() {
@@ -88,6 +99,8 @@ public static class FeedModule extends AbstractModule {
   
 #### Injecting the provider
 Finally, we can inject the FeedProviders throughout our application code. Whenever we call get(), the compiler reminds us to handle the FeedUnavailableException and any other exceptions declared in the interface:
+
+
 ```java
 public class BbcNewsWidget {
   private final FeedProvider<BbcFeed> worldNewsFeedProvider;

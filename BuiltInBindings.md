@@ -1,9 +1,10 @@
 _More bindings that you can use_
 ### Built-in Bindings
-Alongside explicit and [[just-in-time bindings|JustInTimeBindings]] additional bindings are automatically included in the injector. Only the injector can create these bindings and attempting to bind them yourself is an error. 
+Alongside explicit and [just-in-time bindings](JustInTimeBindings.md) additional bindings are automatically included in the injector. Only the injector can create these bindings and attempting to bind them yourself is an error. 
 
 ### Loggers
 Guice has a built-in binding for `java.util.logging.Logger`, intended to save some boilerplate. The binding automatically sets the logger's name to the name of the class into which the Logger is being injected..
+
 ```java
 @Singleton
 public class ConsoleTransactionLog implements TransactionLog {
@@ -26,7 +27,7 @@ public class ConsoleTransactionLog implements TransactionLog {
 In framework code, sometimes you don't know the type you need until runtime. In this rare case you should inject the injector. Code that injects the injector does not self-document its dependencies, so this approach should be done sparingly.
 
 ### Providers
-For every type Guice knows about, it can also inject a Provider of that type. [[Injecting Providers|InjectingProviders]] describes this in detail.
+For every type Guice knows about, it can also inject a Provider of that type. [Injecting Providers](InjectingProviders.md) describes this in detail.
 
 ### TypeLiterals
 Guice has complete type information for everything it injects. If you're injecting parameterized types, you can inject a `TypeLiteral<T>` to reflectively tell you the element type.

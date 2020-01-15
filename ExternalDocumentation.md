@@ -44,6 +44,7 @@ Guide for migrating from factories to dependency injection.
 ##### [What's a Hierarchical Injector?](http://publicobject.com/2008/06/whats-hierarchical-injector.html)
   The premise is simple. @Inject anything, even stuff you don't know at injector-creation time. So our DeLorean class would look exactly as it would if EnergySource was constant:
 
+
 ##### [TypeResolver tells you what List.get() returns](http://publicobject.com/2008/07/typeresolver-tells-you-what-listget.html)
 What the new methods on `TypeLiteral` do.
 
@@ -51,6 +52,7 @@ What the new methods on `TypeLiteral` do.
 A brief discussion on contextual APIs.
 
 ##### [Guice AOP Example](http://sarah-a-happy.livejournal.com/145875.html)
+
 ```java
   @Trace("note goes here")
   public void bye() {

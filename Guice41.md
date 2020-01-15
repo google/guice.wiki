@@ -6,6 +6,7 @@ Released June 17, 2016
 
 Guice:
 
+
 ```xml
 <dependency>
   <groupId>com.google.inject</groupId>
@@ -15,6 +16,7 @@ Guice:
 ```
 
 Guice (No AOP):
+
 
 ```xml
 <dependency>
@@ -26,6 +28,7 @@ Guice (No AOP):
 ```
 
 Extensions:
+
 
 ```xml
 <dependency>
@@ -48,6 +51,7 @@ Extensions:
 
 #### Changes since Guice 4.0
 ##### Guice Core:
+
   * `@ProvidedBy` supports javax.inject.Provider ([issue #808](https://github.com/google/guice/issues/808))
   * Reduced the number of lines in error messages.
   * Fix potential rare deadlock when there are multi-threaded cycles in singletons.
@@ -58,22 +62,27 @@ Extensions:
   * TypeListeners no longer get invoked for `Provider` instances that Guice generates for `@Provides` methods.
 
 ##### AssistedInject:
+
   * Skip static methods in interfaces (for Java8 compatibility) ([issue #937](https://github.com/google/guice/issues/937))
 
 ##### Servlet:
+
   * Add Iterable overloads for the varargs methods in ServletModule.
   * Add an AutoCloseable-style API for transferring the request scope.
   * Normalize the path before applying filters.
 
 ##### Multibindings:
+
   * Add more bound types when using MapBinder.  By default, `Set<Map.Entry<K, javax.inject.Provider<V>>` will be bound.  And additionally if `permitDuplicates()` is called, the following are also bound: `Map<K, Set<javax.inject.Provider<V>>>`, `Map<K, Collection<Provider<V>>>`, and `Map<K, Collection<javax.inject.Provider<V>>>`.
 
 ##### Testing Libraries:
+
   * Fix `@Bind` to support javax.inject.Provider.
   * Allow `@Bind` to bind to null if annotated with `@Nullable`.
   * Allow `@Bind(lazy=true)` with Providers.
 
 ##### Dagger Adapter:
+
   * Support the new multibinding declaration style (`@IntoSet`, etc..)
 
 
