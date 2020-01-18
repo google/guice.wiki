@@ -5,7 +5,7 @@ _Interaction between Guice SPI & Extensions_
 _New in Guice 3.0_
 
 In Guice 2.0 we expanded our SPI to
-[expose rich details about modules and injectors](InspectingModules.md). The
+[expose rich details about modules and injectors](InspectingModules). The
 elements API can inspect, extend and even rewrite Guice configuration. It's an
 essential tool used by GIN, Modules.override(), Grapher, Guiceberry's
 controllable injection, and others. In Guice 3.0 we expanded the SPI to include

@@ -4,7 +4,7 @@ By default, Guice returns a new instance each time it supplies a value. This
 behaviour is configurable via *scopes*. Scopes allow you to reuse instances: for
 the lifetime of an application (`@Singleton`), a session (`@SessionScoped`), or
 a request (`@RequestScoped`). Guice includes a servlet extension that defines
-scopes for web apps. [Custom scopes](CustomScopes.md) can be written for other
+scopes for web apps. [Custom scopes](CustomScopes) can be written for other
 types of applications.
 
 ### Applying Scopes
@@ -121,7 +121,7 @@ only requires reading a volatile. Singletons are most useful for:
 
 Classes annotated `@Singleton` and `@SessionScoped` *must be threadsafe*.
 Everything that's injected into these classes must also be threadsafe.
-[Minimize mutability](MinimizeMutability.md) to limit the amount of state that
+[Minimize mutability](MinimizeMutability) to limit the amount of state that
 requires concurrency protection.
 
 `@RequestScoped` objects do not need to be threadsafe. It is usually an error

@@ -102,7 +102,7 @@ public class MyService {
 ```
 
 This is known as the _session-per-transaction_ strategy. For more information on
-transactions and units of work (sessions), see [this page](Transactions.md).
+transactions and units of work (sessions), see [this page](Transactions).
 
 Note that if you make `MyService` a `@Singleton`, then you should inject
 `Provider<EntityManager>` instead.

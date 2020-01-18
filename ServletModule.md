@@ -2,9 +2,9 @@ _Using Guice Servlet and Binding Language_
 
 ### Installing a Servlet Module
 
-Once you have [GuiceFilter](Servlets.md) up and running, Guice Servlet is set
-up. However, you will need to install an instance of `ServletModule` in order to
-get real use out of Guice Servlet:
+Once you have [GuiceFilter](Servlets) up and running, Guice Servlet is set up.
+However, you will need to install an instance of `ServletModule` in order to get
+real use out of Guice Servlet:
 
 ```java
    Guice.createInjector(new ServletModule());

@@ -125,7 +125,7 @@ construction time:
 ### Inspecting AssistedInject Bindings _(new in Guice 3.0)_
 
 Visiting an assisted inject binding is useful for tests or debugging.
-AssistedInject uses the [extensions SPI](ExtensionSPI.md) to let you learn more
+AssistedInject uses the [extensions SPI](ExtensionSPI) to let you learn more
 about the factory binding. You can visit bindings with an
 [AssistedInjectTargetVisitor](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/assistedinject/AssistedInjectTargetVisitor.html)
 to see details about the binding.

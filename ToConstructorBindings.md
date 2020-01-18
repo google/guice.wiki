@@ -6,10 +6,10 @@ Occasionally it's necessary to bind a type to an arbitrary constructor. This
 comes up when the `@Inject` annotation cannot be applied to the target
 constructor: either because it is a third party class, or because _multiple_
 constructors that participate in dependency injection.
-[@Provides methods](ProvidesMethods.md) provide the best solution to this
-problem! By calling your target constructor explicitly, you don't need
-reflection and its associated pitfalls. But there are limitations of that
-approach: manually constructed instances do not participate in [AOP](AOP.md).
+[@Provides methods](ProvidesMethods) provide the best solution to this problem!
+By calling your target constructor explicitly, you don't need reflection and its
+associated pitfalls. But there are limitations of that approach: manually
+constructed instances do not participate in [AOP](AOP).
 
 To address this, Guice has `toConstructor()` bindings. They require you to
 reflectively select your target constructor and handle the exception if that

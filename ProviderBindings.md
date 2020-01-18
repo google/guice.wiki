@@ -51,4 +51,4 @@ interface does not allow for checked exception to be thrown. RuntimeExceptions
 may be wrapped in a `ProvisionException` or `CreationException` and may prevent
 your `Injector` from being created. If you need to throw an exception for some
 reason, you may want to use the
-[ThrowingProviders extension](ThrowingProviders.md).
+[ThrowingProviders extension](ThrowingProviders).

@@ -2,7 +2,7 @@ _More bindings that you can use_
 
 ### Built-in Bindings
 
-Alongside explicit and [just-in-time bindings](JustInTimeBindings.md) additional
+Alongside explicit and [just-in-time bindings](JustInTimeBindings) additional
 bindings are automatically included in the injector. Only the injector can
 create these bindings and attempting to bind them yourself is an error.
 
@@ -39,7 +39,7 @@ sparingly.
 ### Providers
 
 For every type Guice knows about, it can also inject a Provider of that type.
-[Injecting Providers](InjectingProviders.md) describes this in detail.
+[Injecting Providers](InjectingProviders) describes this in detail.
 
 ### TypeLiterals
 

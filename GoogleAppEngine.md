@@ -12,8 +12,7 @@ guice-servlet extension.
 
 ##### Servlet and Filter Registration
 
-[Configure servlets and filters](ServletModule.md) by subclassing
-`ServletModule`:
+[Configure servlets and filters](ServletModule) by subclassing `ServletModule`:
 
 ```java
 package com.mycompany.myproject;
@@ -53,7 +52,7 @@ public class MyGuiceServletContextListener extends GuiceServletContextListener {
 
 ##### Web.xml Configuration
 
-You must register both the [GuiceFilter](Servlets.md) and your subclass of
+You must register both the [GuiceFilter](Servlets) and your subclass of
 [GuiceServletContextListener](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/servlet/GuiceServletContextListener.html)
 in your application's `web.xml` file. All other servlets and filters may be
 configured in your servlet module.

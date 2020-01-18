@@ -82,7 +82,7 @@ public class Example {
 }
 ```
 
-See [AssistedInject](AssistedInject.md), which can be used to remove the factory
+See [AssistedInject](AssistedInject), which can be used to remove the factory
 boilerplate.
 
 <a name="RobotLegs"/>

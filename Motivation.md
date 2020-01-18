@@ -293,4 +293,4 @@ instance of any of the bound classes.
   }
 ```
 
-[Getting started](GettingStarted.md) explains how this all works.
+[Getting started](GettingStarted) explains how this all works.

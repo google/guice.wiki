@@ -61,7 +61,7 @@ Guice injects **static methods** and fields of:
 *   The binding's value is set into the field. Injecting `final` fields is not
     recommended because the injected value may not be visible to other threads.
     If the field injection is `@Inject(optional=true)` and the binding neither
-    exists, nor can be [created](JustInTimeBindings.md), the field injection is
+    exists, nor can be [created](JustInTimeBindings), the field injection is
     skipped.
 
 **To inject a method**, Guice will:
@@ -73,4 +73,4 @@ Guice injects **static methods** and fields of:
     on the types of the bindings.
 *   The method is called, using the bindings' values as arguments. If the method
     injection is optional and a parameter's binding neither exists nor can be
-    [created](JustInTimeBindings.md), the method injection will be skipped.
+    [created](JustInTimeBindings), the method injection will be skipped.

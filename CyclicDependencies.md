@@ -121,9 +121,9 @@ different CustomerLine.
 
 ### Break the cycle with a Provider
 
-[Injecting a Guice provider](InjectingProviders.md) will allow you to add a
-_seam_ in the dependency graph. The Clerk will still depend on the Store, but
-the Clerk doesn't look at the Store until he needs one.
+[Injecting a Guice provider](InjectingProviders) will allow you to add a _seam_
+in the dependency graph. The Clerk will still depend on the Store, but the Clerk
+doesn't look at the Store until he needs one.
 
 ```java
 public class Clerk {
@@ -173,7 +173,7 @@ public class FooView {
 ```
 
 Each of those objects needs the other object. Here, you can use
-[AssistedInject](AssistedInject.md) to get around it:
+[AssistedInject](AssistedInject) to get around it:
 
 ```java
 public class FooPresenter {
@@ -203,5 +203,5 @@ public class FooView {
 
 Such situations also come up when attempting to use Guice to manifest business
 object models, which may have cycles that reflect different types of
-relationships. [AssistedInject](AssistedInject.md) is also quite good for such
+relationships. [AssistedInject](AssistedInject) is also quite good for such
 cases.

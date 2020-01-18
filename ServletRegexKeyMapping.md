@@ -53,7 +53,7 @@ modules) you can bind this filter's implementation:
    bind(Filter.class).annotatedWith(Fave.class).to(MyFilterImpl.class);
 ```
 
-See [Bindings](Bindings.md) for more information on binding and annotations.
+See [Bindings](Bindings) for more information on binding and annotations.
 
 ### Injecting the injector
 

@@ -103,7 +103,7 @@ Behind the scenes, method interception is implemented by generating bytecode at
 runtime. Guice dynamically creates a subclass that applies interceptors by
 overriding methods. If you are on a platform that doesn't support bytecode
 generation (such as Android), you should use
-[Guice without AOP support](OptionalAOP.md).
+[Guice without AOP support](OptionalAOP).
 
 This approach imposes limits on what classes and methods can be intercepted:
 

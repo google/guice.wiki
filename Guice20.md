@@ -135,7 +135,7 @@ extensions and tools for Guice.
 
 ###### Custom Injections
 
-[Type and instance listeners](CustomInjections.md) enable Guice to host other
+[Type and instance listeners](CustomInjections) enable Guice to host other
 frameworks that have their own injection semantics or annotations.
 
 ###### Pluggable Type Converters
@@ -145,7 +145,7 @@ URLs, or colours) using pluggable type converters.
 
 ###### Available without AOP
 
-Guice 2.0 is available [without AOP](OptionalAOP.md) for platforms like
+Guice 2.0 is available [without AOP](OptionalAOP) for platforms like
 [Android](http://code.google.com/android/) that don't support bytecode
 manipulation.
 

@@ -20,9 +20,9 @@ Released March 24, 2011
 
 #### New Features
 
-*   [JSR 330 support](JSR330.md)
-*   [New Persist extension](GuicePersist.md)
-*   [ToConstructor Bindings](ToConstructorBindings.md)
+*   [JSR 330 support](JSR330)
+*   [New Persist extension](GuicePersist)
+*   [ToConstructor Bindings](ToConstructorBindings)
 *   Better OSGi support (and generally improved support for multiple
     classloaders)
 *   New methods in Binder: `requireExplicitBindings` & `disableCircularProxies`
@@ -32,9 +32,9 @@ Released March 24, 2011
 *   Source can be built with Maven
 *   General extension & SPI improvements:
 
-    *   [Extensions SPI](ExtensionSPI.md), with support from the
-        [Multibindings](Multibindings.md), [ServletModule](ServletModule.md) and
-        [AssistedInject](AssistedInject.md) extensions.
+    *   [Extensions SPI](ExtensionSPI), with support from the
+        [Multibindings](Multibindings.md), [ServletModule](ServletModule) and
+        [AssistedInject](AssistedInject) extensions.
     *   `@Toolable`, for use by extensions in Stage.TOOL
     *   All binding implementations implement `HasDependencies`
 
@@ -84,7 +84,7 @@ Released March 24, 2011
         Element.getElements & creating an Injector)
     *   Fix to work with context paths
 
-*   [AssistedInject](AssistedInject.md) extension improvements
+*   [AssistedInject](AssistedInject) extension improvements
 
     *   New `FactoryModuleBuilder` for building assisted factories
     *   Injection is done through child injectors and can participate in AOP
@@ -95,7 +95,7 @@ Released March 24, 2011
     *   Work better with parameterized types
     *   Expose details through new extensions SPI
 
-*   [ThrowingProviders](ThrowingProviders.md) extension improvements
+*   [ThrowingProviders](ThrowingProviders) extension improvements
 
     *   Added a new CheckedProviders interface that allows more than one
         exception to be thrown.
@@ -106,7 +106,7 @@ Released March 24, 2011
     *   Bindings created by ThrowingProviderBinder now return proper
         dependencies instead of Injector.
 
-*   [Struts2](Struts2Integration.md)
+*   [Struts2](Struts2Integration)
 
     *   The Struts2 extension now works again! (It worked in Guice 1.0 and was
         somewhat broken in Guice 2.0)

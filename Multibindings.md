@@ -134,7 +134,7 @@ plugin modules can be loaded from a configuration file.
 
 Note that this mechanism cannot load or unload plugins while the system is
 running. If you need to hot-swap application components, investigate
-[Guice's OSGi](OSGi.md).
+[Guice's OSGi](OSGi).
 
 #### Limitations
 

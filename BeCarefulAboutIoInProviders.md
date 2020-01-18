@@ -12,6 +12,6 @@ The `Provider` interface is convenient for the caller, but it lacks semantics:
 *   **Provider doesn't define a retry-strategy.** When a value is unavailable,
     calling `get()` multiple times may cause multiple failed provisions.
 
-[ThrowingProviders](ThrowingProviders.md) is a Guice extension that implements
-an exception-throwing provider. It allows failures to be scoped, so a failed
-lookup only happens once per request or session.
+[ThrowingProviders](ThrowingProviders) is a Guice extension that implements an
+exception-throwing provider. It allows failures to be scoped, so a failed lookup
+only happens once per request or session.

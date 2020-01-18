@@ -60,7 +60,7 @@ can turn them back into a module.
 
 #### Binding Binoculars
 
-The most common Element is a [Binding](Bindings.md). Bindings have more
+The most common Element is a [Binding](Bindings). Bindings have more
 configuration than other elements and can be inspected in more ways. You can
 visit a binding's scope using
 [Binding.acceptScopingVisitor](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/Binding.html#acceptScopingVisitor)),
@@ -82,4 +82,4 @@ explains the difference between these in more detail.
 #### Extensions
 
 Guice 3.0 adds the ability for extensions to write their own SPI. See
-[ExtensionSPI](ExtensionSPI.md) for details.
+[ExtensionSPI](ExtensionSPI) for details.

@@ -43,5 +43,5 @@ Guice does not allow exceptions to be thrown from Providers. Exceptions thrown
 by `@Provides` methods will be wrapped in a `ProvisionException`. It is bad
 practice to allow any kind of exception to be thrown -- runtime or checked --
 from an `@Provides` method. If you need to throw an exception for some reason,
-you may want to use the [ThrowingProviders extension](ThrowingProviders.md)
+you may want to use the [ThrowingProviders extension](ThrowingProviders)
 `@CheckedProvides` methods.
