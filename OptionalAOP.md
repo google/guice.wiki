@@ -13,22 +13,22 @@ recommend Guice+AOP even in applications that don't use method interceptors.
 
 #### Feature Comparison
 
-                               | *Guice 1.0*                                | *Guice 2.0 no AOP* | *Guice 2.0*                                | *[GIN](http://code.google.com/p/google-gin)*
------------------------------- | ------------------------------------------ | ------------------ | ------------------------------------------ | --------------------------------------------
-Library size                   | 544KB                                      | 430KB              | 652KB                                      | 0KB (code gen)
-High performance               | ✔                                          | ✔                  | ✔                                          | ✔
-Binding EDSL                   | ✔                                          | ✔                  | ✔                                          | ✔
-Scopes                         | ✔                                          | ✔                  | ✔                                          | ✔
-Typesafe                       | ✔                                          | ✔                  | ✔                                          | ✔
-Fast reflection                | ✔ ([cglib](http://cglib.sourceforge.net/)) |                    | ✔ ([cglib](http://cglib.sourceforge.net/)) | ✔ (code gen)
-Line numbers in error messages | ✔                                          |                    | ✔                                          |
-Method interceptors            | ✔                                          |                    | ✔                                          |
-Provider Methods               |                                            | ✔                  | ✔                                          | ✔
-Binding overrides              |                                            | ✔                  | ✔                                          |
-Tool-friendly SPI              |                                            | ✔                  | ✔                                          |
-Child Injectors                |                                            | ✔                  | ✔                                          |
-Servlet Support                | Scopes Only                                | ✔                  | ✔                                          |
-Error Reporting                | Good                                       | Better             | Best                                       | Best
+|                               | *Guice 1.0*                                | *Guice 2.0 no AOP* | *Guice 2.0*                                | *[GIN](http://code.google.com/p/google-gin)*|
+|------------------------------ | ------------------------------------------ | ------------------ | ------------------------------------------ | --------------------------------------------|
+|Library size                   | 544KB                                      | 430KB              | 652KB                                      | 0KB (code gen)|
+|High performance               | ✔                                          | ✔                  | ✔                                          | ✔|
+|Binding EDSL                   | ✔                                          | ✔                  | ✔                                          | ✔|
+|Scopes                         | ✔                                          | ✔                  | ✔                                          | ✔|
+|Typesafe                       | ✔                                          | ✔                  | ✔                                          | ✔|
+|Fast reflection                | ✔ ([cglib](http://cglib.sourceforge.net/)) |                    | ✔ ([cglib](http://cglib.sourceforge.net/)) | ✔ (code gen)|
+|Line numbers in error messages | ✔                                          |                    | ✔                                          ||
+|Method interceptors            | ✔                                          |                    | ✔                                          ||
+|Provider Methods               |                                            | ✔                  | ✔                                          | ✔|
+|Binding overrides              |                                            | ✔                  | ✔                                          ||
+|Tool-friendly SPI              |                                            | ✔                  | ✔                                          ||
+|Child Injectors                |                                            | ✔                  | ✔                                          ||
+|Servlet Support                | Scopes Only                                | ✔                  | ✔                                          ||
+|Error Reporting                | Good                                       | Better             | Best                                       | Best|
 
 #### Building Guice without AOP
 

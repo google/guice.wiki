@@ -89,12 +89,12 @@ a consistent, snappy experience. Lazy singletons enable a faster
 edit-compile-run development cycle. Use the `Stage` enum to specify which
 strategy should be used.
 
-                      | PRODUCTION | DEVELOPMENT
---------------------- | ---------- | -----------
-.asEagerSingleton()   | eager      | eager
-.in(Singleton.class)  | eager      | lazy
-.in(Scopes.SINGLETON) | eager      | lazy
-@Singleton            | eager\*    | lazy
+|                      | PRODUCTION | DEVELOPMENT|
+|--------------------- | ---------- | -----------|
+|.asEagerSingleton()   | eager      | eager|
+|.in(Singleton.class)  | eager      | lazy|
+|.in(Scopes.SINGLETON) | eager      | lazy|
+|@Singleton            | eager\*    | lazy|
 
 \* Guice will only eagerly build singletons for the types it knows about. These
 are the types mentioned in your modules, plus the transitive dependencies of
