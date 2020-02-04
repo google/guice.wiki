@@ -27,6 +27,7 @@
     *   [Keep constructors as hidden as possible](KeepConstructorsHidden)
     *   [Avoid binding Closable resources](Avoid-Injecting-Closable-Resources)
 *   [Frequently Asked Questions](FrequentlyAskedQuestions)
+
 *   Integration
     *   Web and Servlets
         *   [Getting Started](Servlets)
@@ -62,6 +63,7 @@
     *   [Class Loading](ClassLoading)
     *   [Optional AOP](OptionalAOP)
     *   [Spring Comparison](SpringComparison)
+
 *   Releases
     *   [Guice 4.1](Guice41)
     *   [Guice 4.0](Guice40)
