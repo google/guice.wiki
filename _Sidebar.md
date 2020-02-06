@@ -15,7 +15,7 @@
     *   [Injections](Injections)
         *   [Injecting Providers](InjectingProviders)
     *   [AOP](AOP)
-*   Best Practices
+*   [Best Practices](BestPractices)
     *   [Minimize mutability](MinimizeMutability)
     *   [Inject only direct dependencies](InjectOnlyDirectDependencies)
     *   [Avoid cyclic dependencies](CyclicDependencies)
