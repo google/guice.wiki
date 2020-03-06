@@ -12,24 +12,26 @@ Put this in its own `.java` file or inside the type that it annotates.
 ```java
 package example.pizza;
 
-import com.google.inject.BindingAnnotation;
-import java.lang.annotation.Target;
-import java.lang.annotation.Retention;
-import static java.lang.annotation.RetentionPolicy.RUNTIME;
 import static java.lang.annotation.ElementType.PARAMETER;
 import static java.lang.annotation.ElementType.FIELD;
 import static java.lang.annotation.ElementType.METHOD;
+import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
-@BindingAnnotation @Target({ FIELD, PARAMETER, METHOD }) @Retention(RUNTIME)
+import java.lang.annotation.Target;
+import java.lang.annotation.Retention;
+import javax.inject.Qualifier;
+
+@Qualifier @Target({ FIELD, PARAMETER, METHOD }) @Retention(RUNTIME)
 public @interface PayPal {}
 ```
 
 You don't need to understand all of these meta-annotations, but if you're
 curious:
 
-*   `@BindingAnnotation` tells Guice that this is a binding annotation. Guice
-    will produce an error if ever multiple binding annotations apply to the same
-    member.
+*   `@Qualifier` is a [JSR-330](JSR330) meta-annotation that tells Guice that
+    this is a binding annotation. Guice will produce an error if multiple
+    binding annotations are ever applied to the same member. Guice's
+    `@BindingAnnotation` is also used for this purpose in older code.
 *   `@Target({FIELD, PARAMETER, METHOD})` is a courtesy to your users. It
     prevents `@PayPal` from being accidentally being applied where it serves no
     purpose.
