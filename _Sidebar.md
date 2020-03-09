@@ -1,5 +1,6 @@
 
 *   User's Guide
+
     *   [Motivation](Motivation)
     *   [Getting Started](GettingStarted)
     *   [Bindings](Bindings)
@@ -12,13 +13,17 @@
         *   [Constructor Bindings](ToConstructorBindings)
         *   [Built-in Bindings](BuiltInBindings)
         *   [Just-In-Time Bindings](JustInTimeBindings)
+        *   [Multibindings](Multibindings)
     *   [Scopes](Scopes)
     *   [Injections](Injections)
         *   [Injecting Providers](InjectingProviders)
     *   [AOP](AOP)
+
 *   [Best Practices](BestPractices)
+
     *   [Minimize mutability](MinimizeMutability)
     *   [Inject only direct dependencies](InjectOnlyDirectDependencies)
+    *   [Use the Injector as little as possible (preferably only once)](InjectingTheInjector)
     *   [Avoid cyclic dependencies](CyclicDependencies)
     *   [Avoid static state](AvoidStaticState)
     *   [Use @Nullable](UseNullable)
@@ -27,6 +32,7 @@
     *   [Avoid conditional logic in modules](AvoidConditionalLogicInModules)
     *   [Keep constructors as hidden as possible](KeepConstructorsHidden)
     *   [Avoid binding Closable resources](Avoid-Injecting-Closable-Resources)
+
 *   [Frequently Asked Questions](FrequentlyAskedQuestions)
 
 *   Integration
@@ -51,7 +57,6 @@
     *   [Elements SPI](InspectingModules)
     *   [Extensions SPI](ExtensionSPI)
     *   [AssistedInject](AssistedInject)
-    *   [Multibindings](Multibindings)
     *   [Custom Scopes](CustomScopes)
     *   [Throwing Providers](ThrowingProviders)
     *   [Graphing Guice Applications](Grapher)
@@ -66,11 +71,15 @@
     *   [Spring Comparison](SpringComparison)
 
 *   Releases
+    *   [Guice 4.2.2](Guice422)
+    *   [Guice 4.2.1](Guice421)
+    *   [Guice 4.2](Guice42)
     *   [Guice 4.1](Guice41)
     *   [Guice 4.0](Guice40)
     *   [Guice 3.0](Guice30)
     *   [Guice 2.0](Guice20)
     *   [Guice 1.0](Guice10)
+
 *   Community
     *   [External Documentation](ExternalDocumentation)
     *   [Apps that use Guice](AppsThatUseGuice)

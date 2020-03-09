@@ -15,3 +15,14 @@ objects:
 
 Avoid using `.toInstance` with objects that are complicated to create, since it
 can slow down application startup. You can use an `@Provides` method instead.
+
+You can also bind constants using `bindConstant`:
+
+```java
+  bindConstant()
+      .annotatedWith(HttpPort.class)
+      .to(8080);
+```
+
+`bindConstant` is a shortcut to bind primitive types and other constant types
+like `String`, enum and `Class`.

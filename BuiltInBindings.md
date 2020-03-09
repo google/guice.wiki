@@ -2,6 +2,8 @@ _More bindings that you can use_
 
 ### Built-in Bindings
 
+**NOTE**: It's very rare that you'd need to use those built-in bindings.
+
 Alongside explicit and [just-in-time bindings](JustInTimeBindings) additional
 bindings are automatically included in the injector. Only the injector can
 create these bindings and attempting to bind them yourself is an error.
@@ -57,4 +59,6 @@ runs.
 When binding to providers or writing extensions, you may want Guice to inject
 dependencies into an object that you construct yourself. To do this, add a
 dependency on a `MembersInjector<T>` (where T is your object's type), and then
-call `membersInjector.injectMembers(myNewObject)`.
+call `membersInjector.injectMembers(myNewObject)`. When `injectMembers` is
+called, Guice will perform [field and method injection](Injections) on
+`myNewObject`.

@@ -25,3 +25,7 @@ it is the same concrete class. For example:
         .to(AnotherConcreteClass.class)
         .in(Singleton.class);
 ```
+
+Untargeted bindings are often used to register a type in a `Module` to ensure
+that Guice is aware of the type. Registering those types is required to make
+them eligible for injection when [JIT](JustInTimeBindings) is disabled.

@@ -1,4 +1,7 @@
-_Overview of Multibinder and MapBinder extensions_
+_Overview of Multibinder, MapBinder and OptionalBinder_
+
+**NOTE**: Since [Guice 4.2](Guice42), multibindings support has moved to Guice
+core. Before that, you need to depend on the `guice-multibindings` extension.
 
 ### Multibindings
 
@@ -8,7 +11,15 @@ and
 are intended for plugin-type architectures, where you've got several modules
 contributing Servlets, Actions, Filters, Components or even just names.
 
-#### Using Multibindings to host Plugins
+[OptionalBinder](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/multibindings/OptionalBinder.html)
+is intended to be used by frameworks to:
+
+*   define an injection point that may or may not be bound by users.
+*   supply a default value that can be changed by users.
+
+#### Using Multibinder or MapBinder to host Plugins
+
+**Multibinder**
 
 Multibindings make it easy to support plugins in your application. Made popular
 by [IDEs](http://www.eclipseplugincentral.com) and
@@ -135,6 +146,214 @@ plugin modules can be loaded from a configuration file.
 Note that this mechanism cannot load or unload plugins while the system is
 running. If you need to hot-swap application components, investigate
 [Guice's OSGi](OSGi).
+
+**MapBinder**
+
+The previous example shows how to bind a `Set<UrlSummarizer>` with multiple
+modules using `Multibinder`. Guice also supports binding `Map<K, V>` using
+`MapBinder` (e.g a `Map<String, UrlSummarizer`>):
+
+```java
+public class FlickrPluginModule extends AbstractModule {
+  public void configure() {
+    MapBinder<String, UriSummarizer> uriBinder =
+        Mapbinder.newMapBinder(binder(), String.class, UriSummarizer.class);
+    uriBinder.addBinding("Flickr").to(FlickrPhotoSummarizer.class);
+
+    ... // bind plugin dependencies, such as our Flickr API key
+  }
+}
+```
+
+Applications then can inject `Map<String, UriSummarizer>` like:
+
+```java
+public class TweetPrettifier {
+
+  private final Map<String, UriSummarizer> summarizers;
+
+  @Inject TweetPrettifier(Map<String, UriSummarizer> summarizers) {
+    this.summarizers = summarizers;
+    ...
+  }
+}
+```
+
+#### Using OptionalBinder to provide optional bindings
+
+Frameworks often expose configuration APIs for application developers to
+customize the framework's behavior. `OptionalBinder` can make requiring optional
+binding easy when Guice bindings are used to customize this type of
+configurations.
+
+For example, a web framework might have an API for application to supply an
+optional `RequestLogger` to log request and response:
+
+```java
+ public class FrameworkLoggingModule extends AbstractModule {
+   protected void configure() {
+     OptionalBinder.newOptionalBinder(binder(), RequestLogger.class);
+   }
+ }
+```
+
+With this module, an `Optional<RequestLogger>` can be injected by the framework
+code to log the request and response after processing a request:
+
+```java
+public class RequestHandler {
+  private final Optional<RequestLogger> requestLogger;
+
+  @Inject
+  RequestHandler(Optional<RequestLogger> requestLogger) {
+    this.requestLogger = requestLogger;
+  }
+
+  void handleRequest(Request request) {
+    Response response = ...;
+    if (requestLogger.isPresent()) {
+      requestLogger.get().logRequest(request, response);
+    }
+  }
+}
+```
+
+When the application doesn't provide a `RequestLogger`, no logging is done. If
+the application installs a module like:
+
+```java
+public class ConsoleLoggingModule extends AbstractModule {
+  @Provides
+  RequestLogger provideRequestLogger() {
+    return new ConsoleLogger(System.out);
+  }
+}
+```
+
+The framework code will get a present value that contains an instance of
+`ConsoleLogger` to log the request and response.
+
+**Providing a default**
+
+In the above example, a `RequestLogger` is optional to the framework but that is
+not always the case. When a binding is required, the framework can use
+`OptionalBinder` to set a default binding that can be overidden by the
+application:
+
+```java
+public class FrameworkLoggingModule extends AbstractModule {
+ protected void configure() {
+   OptionalBinder.newOptionalBinder(binder(), RequestLogger.class)
+       .setDefault()
+       .to(DefaultRequestLoggerImpl.class);
+ }
+}
+```
+
+With the above module, the framework's default `DefaultRequestLoggerImpl` is
+used when no application binding for `RequestLogger` is supplied.
+
+**Overriding the default**
+
+If one module uses `setDefault` the only way to override the default is to use
+`setBinding`. It is an error for a user to specify the binding without using
+`OptionalBinder` if `setDefault` or `setBinding` are called.
+
+So to override the framework's default logger binding, application can install a
+module like:
+
+```java
+public class ConsoleLoggingModule extends AbstractModule {
+  @Override
+  protected void configure() {
+    OptionalBinder.newOptionalBinder(binder(), RequestLogger.class)
+        .setBinding()
+        .to(ConsoleLogger.class);
+  }
+}
+```
+
+#### Using @Provides-like methods
+
+Besides using the `Multibinder` and `MapBinder` to create multibindings in a
+module's `configure` method, you can also use @Provides-like methods to add
+bindings to a `Multibinder`, `MapBinder` or `OptionalBinder`.
+
+**ProvidesIntoSet**
+
+```java
+public class FlickrPluginModule extends AbstractModule {
+  @ProvidesIntoSet
+  UriSummarizer provideFlickerUriSummarizer() {
+    return new FlickrPhotoSummarizer(...);
+  }
+}
+```
+
+**ProvidesIntoMap**
+
+```java
+public class FlickrPluginModule extends AbstractModule {
+  @StringMapKey("Flickr")
+  @ProvidesIntoMap
+  UriSummarizer provideFlickrUriSummarizer() {
+    return new FlickrPhotoSummarizer(...);
+  }
+}
+```
+
+`@ProvidesIntoMap` requires an extra annotation to specify the key associated
+with the binding. The above example uses `@StringMapKey` annotation, which is
+one of the built-in annotations that can be used with `@ProvidesIntoMap`, to
+associate the binding provided by `provideFlickerUriSummarizer` with the key
+`"Flickr"`.
+
+You can create custom annotation that can be used with `@ProvidesIntoMap` by
+annotating an annotation with `MapKey` annotation like:
+
+```java
+@MapKey(unwrapValue=true)
+@Retention(RUNTIME)
+public @interface MyCustomEnumKey {
+  MyCustomEnum value();
+}
+```
+
+If `unwrapValue = true`, then the value of the custom annotation is used as the
+key of the map, otherwise the whole annotation is used as the key. The above
+example of `MyCustomEnumKey` has `unwrapValue = true`, so the corresponding
+`MapBinder` uses `MyCustomEnum` as the key instead of `MyCustomEnumKey` itself.
+
+**ProvidesIntoOptional**
+
+Framework code can use
+`@ProvidesIntoOptional(ProvidesIntoOptional.Type.DEFAULT)` to provide a default
+binding and application code can use
+`@ProvidesIntoOptional(ProvidesIntoOptional.Type.ACTUAL)` to override the
+default binding.
+
+```java
+public class FrameworkModule extends AbstractModule {
+  @ProvidesIntoOptional(ProvidesIntoOptional.Type.DEFAULT)
+  @Singleton
+  RequestLogger provideConsoleLogger() {
+    return new DefaultRequestLoggerImpl();
+  }
+}
+```
+
+```java
+public class RequestLoggingModule extends AbstractModule {
+  @ProvidesIntoOptional(ProvidesIntoOptional.Type.ACTUAL)
+  @Singleton
+  RequestLogger provideConsoleLogger() {
+    return new ConsoleLogger(System.out);
+  }
+}
+```
+
+**NOTE**: `OptionalBinder.newOptionalBinder` must be used to create an optional
+binding without a default.
 
 #### Limitations
 

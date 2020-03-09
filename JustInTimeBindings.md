@@ -19,7 +19,7 @@ public class PayPalCreditCardProcessor implements CreditCardProcessor {
   private final String apiKey;
 
   @Inject
-  public PayPalCreditCardProcessor(@Named("PayPal API key") String apiKey) {
+  public PayPalCreditCardProcessor(@PaypalApiKey String apiKey) {
     this.apiKey = apiKey;
   }
 ```
@@ -31,8 +31,8 @@ injected.
 ### @ImplementedBy
 
 Annotate types tell the injector what their default implementation type is. The
-`@ImplementedBy` annotation acts like a *linked binding*, specifying the subtype
-to use when building a type.
+`@ImplementedBy` annotation acts like a [linked binding](LinkedBindings),
+specifying the subtype to use when building a type.
 
 ```java
 @ImplementedBy(PayPalCreditCardProcessor.class)
@@ -76,3 +76,21 @@ The annotation is equivalent to a `toProvider()` binding:
 
 Like `@ImplementedBy`, if the type is annotated and used in a `bind()`
 statement, the `bind()` statement will be used.
+
+### Enforce Explicit Bindings
+
+_New in Guice 3.0_
+
+To disable JIT, you can use the `requireExplicitBindings` API:
+
+```java
+final class ExplicitBindingModule extends AbstractModule {
+  @Override
+  protected void configue() {
+    binder().requireExplicitBindings();
+  }
+}
+```
+
+Installing the above module will cause Guice to enforce that all bindings must
+be listed in a Module in order to be injected.

@@ -66,7 +66,7 @@ build the `BillingService`:
 ```java
  public static void main(String[] args) {
     /*
-     * Guice.createInjector() takes your Modules, and returns a new Injector
+     * Guice.createInjector() takes one or more modules, and returns a new Injector
      * instance. Most applications will call this method exactly once, in their
      * main() method.
      */
@@ -80,6 +80,6 @@ build the `BillingService`:
   }
 ```
 
-By building the billingService, we've constructed a small object graph using
+By building the `billingService`, we've constructed a small object graph using
 Guice. The graph contains the billing service and its dependent credit card
 processor and transaction log.

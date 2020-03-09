@@ -2,6 +2,7 @@
 
 *   [Minimize mutability](MinimizeMutability)
 *   [Inject only direct dependencies](InjectOnlyDirectDependencies)
+*   [Use the Injector as little as possible (preferably only once)](InjectingTheInjector)
 *   [Avoid cyclic dependencies](CyclicDependencies)
 *   [Avoid static state](AvoidStaticState)
 *   [Use @Nullable](UseNullable)
