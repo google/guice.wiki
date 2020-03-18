@@ -3,6 +3,8 @@
 
     *   [Motivation](Motivation)
     *   [Getting Started](GettingStarted)
+    *   [Mental Model](MentalModel)
+    *   [Scopes](Scopes)
     *   [Bindings](Bindings)
         *   [Linked Bindings](LinkedBindings)
         *   [Binding Annotations](BindingAnnotations)
@@ -14,7 +16,6 @@
         *   [Built-in Bindings](BuiltInBindings)
         *   [Just-In-Time Bindings](JustInTimeBindings)
         *   [Multibindings](Multibindings)
-    *   [Scopes](Scopes)
     *   [Injections](Injections)
         *   [Injecting Providers](InjectingProviders)
     *   [AOP](AOP)
