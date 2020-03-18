@@ -19,7 +19,7 @@
     *   [Injections](Injections)
         *   [Injecting Providers](InjectingProviders)
     *   [AOP](AOP)
-
+    *   [JSR-330](JSR330)
 *   [Best Practices](BestPractices)
 
     *   [Minimize mutability](MinimizeMutability)
@@ -48,7 +48,6 @@
         *   [Using JPA](JPA)
         *   [Transactions and Units of Work](Transactions)
         *   [Multiple persistence modules](GuicePersistMultiModules)
-    *   [JSR-330](JSR330)
     *   [OSGi](OSGi)
     *   [Struts 2 Integration](Struts2Integration)
     *   [Custom Injections](CustomInjections)

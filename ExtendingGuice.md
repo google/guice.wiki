@@ -7,14 +7,32 @@ and plugins.
 
 ### Core Abstractions
 
-                                                                                                                  |     |
------------------------------------------------------------------------------------------------------------------ | ---
-[InjectionPoint](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/InjectionPoint.html) | A constructor, field or method that can receive injections. Typically this is a member with the `@Inject` annotation. For non-private, no argument
-[Key](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/Key.html)                           | A type, plus an optional binding annotation.
-[Dependency](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/Dependency.html)         | A key, optionally associated to an injection point. These exist for injectable fields, and for the parameters of injectable methods and constructors.
-[Element](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/Element.html)               | A configuration unit, such as a `bind` or `requestInjection` statement. Elements are [visitable](http://google.github.io/guice/api-docs/latest/javadoc/com/
-[Module](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/Module.html)                     | A collection of configuration elements. [Extracting the elements](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/
-[Injector](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/Injector.html)                 | Manages the application's object graph, as specified by modules. SPI access to the injector works like **reflection**. It can be used to retrieve the application's bindings and dependency graph.
+*   [InjectionPoint] : A constructor, field or method that can receive
+    injections. Typically this is a member with the `@Inject` annotation. For
+    non-private, no argument constructors, the member may omit the annotation.
+    Each injection point has a collection of dependencies.
+*   [Key]: A type, plus an optional binding annotation.
+*   [Dependency]: A key, optionally associated to an injection point. These
+    exist for injectable fields, and for the parameters of injectable methods
+    and constructors.
+*   [Element]: A configuration unit, such as a `bind` or `requestInjection`
+    statement. Elements are [visitable]
+*   [Module]: A collection of configuration elements.
+    [Extracting the elements](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/Elements.html#getElements\(java.lang.Iterable\))
+    of a module enables **static analysis** and **code-rewriting**. You can
+    inspect, rewrite, and validate these elements, and use them to build new
+    modules.
+*   [Injector]: Manages the application's object graph, as specified by modules.
+    SPI access to the injector works like **reflection**. It can be used to
+    retrieve the application's bindings and dependency graph.
+
+[InjectionPoint]: http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/InjectionPoint.html
+[Key]: http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/Key.html
+[Dependency]: http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/Dependency.html
+[Element]: http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/Element.html
+[visitable]: http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/ElementVisitor.html
+[Module]: http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/Module.html
+[Injector]: http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/Injector.html
 
 The [Elements SPI](InspectingModules) page has more information about using
 these classes. <p>
@@ -23,10 +41,18 @@ these classes. <p>
 
 _(New in Guice 3.0)_
 
-|                                                                                                                                              |     |
-|--------------------------------------------------------------------------------------------------------------------------------------------- | ---  |
-|[@Toolable](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/Toolable.html)                                        | An annotation used on methods also annotated with `@Inject`. This instructs Guice to inject the method even in `Stage.TOOL`. |Typically used for extensions that need to gather information to implement `HasDependencies` or validate requirements and fail early for easier testing.|
-|[ProviderWithExtensionVisitor](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/ProviderWithExtensionVisitor.html) | An interface that provider instances implement to allow extensions to visit custom subinterfaces of [BindingTargetVisitor](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/BindingTargetVisitor.html). See [Extensions SPI](ExtensionSPI) for more information.|
+*   [@Toolable]: An annotation used on methods also annotated with `@Inject`.
+    This instructs Guice to inject the method even in `Stage.TOOL`. |Typically
+    used for extensions that need to gather information to implement
+    `HasDependencies` or validate requirements and fail early for easier
+    testing.|
+*   [ProviderWithExtensionVisitor]: An interface that provider instances
+    implement to allow extensions to visit custom subinterfaces of
+    [BindingTargetVisitor](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/BindingTargetVisitor.html).
+    See [Extensions SPI](ExtensionSPI) for more information.
+
+[@Toolable]: http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/Toolable.html
+[ProviderWithExtensionVisitor]: http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/spi/ProviderWithExtensionVisitor.html
 
 The [Extensions SPI](ExtensionSPI) page has more information about writing
 extensions that expose an SPI

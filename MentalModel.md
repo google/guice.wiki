@@ -151,17 +151,14 @@ Conceptually, these APIs simply provide ways to manipulate the Guice map. The
 manipulations they do are pretty straightforward. Here are some example
 translations, shown using Java 8 syntax for brevity and clarity:
 
-| Guice DSL syntax                   | Mental model                           |
-| ---------------------------------- | -------------------------------------- |
-| `bind(key).toInstance(value)`      | `map.put(key, () -> value)`            |
-:                                    : <br>(instance binding)                 :
-| `bind(key).toProvider(provider)`   | `map.put(key, provider)` <br>(provider |
-:                                    : binding)                               :
-| `bind(key).to(anotherKey)`         | `map.put(key, map.get(anotherKey))`    |
-:                                    : <br>(linked binding)                   :
-| `@Provides Foo provideFoo() {...}` | `map.put(Key.get(Foo.class),           |
-:                                    : module\:\:provideFoo)` <br> (provider  :
-:                                    : method binding)                        :
+<!-- mdformat off(Multiline table is not supported in Github) -->
+| Guice DSL syntax                   | Mental model                                                                       |
+| ---------------------------------- | ---------------------------------------------------------------------------------- |
+| `bind(key).toInstance(value)`      | `map.put(key, () -> value)`  <br>(instance binding)                                |
+| `bind(key).toProvider(provider)`   | `map.put(key, provider)` <br>(provider  binding)                                   |
+| `bind(key).to(anotherKey)`         | `map.put(key, map.get(anotherKey))` <br>(linked binding)                           |
+| `@Provides Foo provideFoo() {...}` | `map.put(Key.get(Foo.class), module::provideFoo)` <br> (provider method binding) |
+<!-- mdformat on -->
 
 `DemoModule` adds two entries into the Guice map:
 
