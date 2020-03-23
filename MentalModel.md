@@ -71,7 +71,7 @@ final class MultilingualGreeter {
 
 ```java
 Key<String> englishGreetingKey = Key.get(String.class, English.class);
-Key<String> spannishGreetingKey = Key.get(Database.class, Spanish.class);
+Key<String> spannishGreetingKey = Key.get(String.class, Spanish.class);
 ```
 
 When an application calls `injector.getInstance(MultilingualGreeter.class)` to
