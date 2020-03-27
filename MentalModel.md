@@ -92,7 +92,7 @@ annotation used to identify dependencies.**
 
 Guice uses
 [`Provider`](https://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/Provider.html)
-to represents factories that are capable of creating objects to satisfy
+to represent factories that are capable of creating objects to satisfy
 dependency requirements.
 
 `Provider` is an interface with a single method:
