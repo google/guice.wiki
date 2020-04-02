@@ -2,7 +2,14 @@
 
 Guice is a lightweight
 [dependency injection (DI)](https://en.wikipedia.org/wiki/Dependency_injection)
-frameworks for Java.
+framework for Java.
+
+There are many advantages to using dependency injection, but doing so manually
+often leads to a large amount of boilerplate code to be written.
+[Guice](http://go/guice) is a framework to make writing code that uses
+dependency injection without the hassle of writing much of this boilerplate
+code, as further detailed in this page on
+[Motivation](https://github.com/google/guice/wiki/Motivation).
 
 Put simply, Guice alleviates the need for factories and the use of `new` in your
 Java code. Think of Guice's `@Inject` as the new `new`. You will still need to
