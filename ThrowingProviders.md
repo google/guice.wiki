@@ -2,16 +2,21 @@ _throwing providers extension tutorial_
 
 ### Throwing Providers
 
-Guice isn't very good at handling exceptions that occur during provision. *
-Implementers of Provider can only throw RuntimeExceptions. * Callers of Provider
-can't catch the exception they threw, because it may be wrapped in a
-ProvisionException. * Injecting an instance directly rather than a Provider can
-cause creation of the injected object to fail. * Exceptions cannot be advertised
-in the API.
+Guice isn't very good at handling exceptions that occur during provision.
+
+*   Implementers of Provider can only throw RuntimeExceptions.
+*   Callers of Provider can't catch the exception they threw, because it may be
+    wrapped in a ProvisionException.
+*   Injecting an instance directly rather than a Provider can cause creation of
+    the injected object to fail.
+*   Exceptions cannot be advertised in the API.
 
 The ThrowingProviders extension offers an alternative to Providers that allow a
-checked exception to be thrown. * API consistent with Provider. * Scopable *
-Standard binding DSL
+checked exception to be thrown.
+
+*   API consistent with Provider
+*   Scopable
+*   Standard binding DSL
 
 #### ThrowingProvider _(new in Guice 2.0)_
 
