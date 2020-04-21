@@ -154,7 +154,7 @@ public final class MyWebServer {
   }
 
   public static void main(String[] args) {
-    // Creates an injector that has all the necessary dependcies needed to
+    // Creates an injector that has all the necessary dependencies needed to
     // build a functional server.
     Injector injector = Guice.createInjector(
         new RequestLoggingModule(),
