@@ -23,7 +23,7 @@ knowledge of modern agile Java.
 
 #### Videos
 
-##### [Big Modular Java with Guice](http://code.google.com/events/io/sessions/BigModularJavaGuice.html)
+##### [Big Modular Java with Guice](https://www.youtube.com/watch?v=hBVJbzAagfs)
 
 An introduction to Guice by Dhanji R. Prasanna and Jesse Wilson, at Google I/O
 2009. Learn how Google uses the fast, lightweight Guice framework to power some
@@ -32,8 +32,9 @@ developers, and steep testing and scaling requirements for the web, Guice proves
 that there is still ample room for a simple, type-safe and dynamic programming
 model in Java. This session will serve as a simple introduction to Guice, its
 ecosystem and how we use it at Google.
+[PDF slides](https://courses.cs.tau.ac.il/0368-3056/spring2010/05_dependancyInjection.pdf)
 
-##### [Introduction to Google Guice: Programming is fun again!](http://developers.sun.com/learning/javaoneonline/sessions/2009/pdf/TS-5434.pdf)
+##### [Introduction to Google Guice: Programming is fun again!](https://www.oracle.com/technetwork/server-storage/ts-5434-158874.pdf)
 
 PDF slides from the sold-out technical session at !JavaOne 2009.
 
