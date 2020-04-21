@@ -1,6 +1,6 @@
 ### Binding Annotations
 
-Occasionally you'll want multiple bindings for a same type. For example, you
+Occasionally you'll want multiple bindings for the same type. For example, you
 might want both a PayPal credit card processor and a Google Checkout processor.
 To enable this, bindings support an optional *binding annotation*. The
 annotation and type together uniquely identify a binding. This pair is called a
@@ -33,7 +33,7 @@ curious:
     binding annotations are ever applied to the same member. Guice's
     `@BindingAnnotation` is also used for this purpose in older code.
 *   `@Target({FIELD, PARAMETER, METHOD})` is a courtesy to your users. It
-    prevents `@PayPal` from being accidentally being applied where it serves no
+    prevents `@PayPal` from accidentally being applied where it serves no
     purpose.
 *   `@Retention(RUNTIME)` makes the annotation available at runtime.
 
