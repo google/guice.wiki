@@ -6,9 +6,9 @@ framework for Java.
 
 There are many advantages to using dependency injection, but doing so manually
 often leads to a large amount of boilerplate code to be written.
-[Guice](http://go/guice) is a framework to make writing code that uses
-dependency injection without the hassle of writing much of this boilerplate
-code, as further detailed in this page on
+[Guice](http://go/guice) is a framework that makes it possible to write code
+that uses dependency injection without the hassle of writing much of that
+boilerplate code, as further detailed in this page on
 [Motivation](https://github.com/google/guice/wiki/Motivation).
 
 Put simply, Guice alleviates the need for factories and the use of `new` in your
