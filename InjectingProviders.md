@@ -95,11 +95,14 @@ public class DatabaseTransactionLog implements TransactionLog {
 
 ### Providers for Mixing Scopes
 
-It is an error to depend on an object in a _narrower_ scope. Suppose you have a
-singleton transaction log that depends on the request-scoped current user.
-Should you inject the user directly, things break because the user changes from
-request to request. Since providers can produce values on-demand, they enable
-you to mix scopes safely:
+Directly injecting an object with a _narrower_ scope usually causes unintended
+behavior in your application. In the example below, suppose you have a singleton
+`ConsoleTransactionLog` that depends on the request-scoped current user. If you
+were to inject the user directly into the `ConsoleTransactionLog` constructor,
+the user would only be evaluated once for the lifetime of the application. This
+behavior isn't correct because the user changes from request to request.
+Instead, you should use a Provider. Since Providers produce values on-demand,
+they enable you to mix scopes safely:
 
 ```java
 @Singleton
