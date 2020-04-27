@@ -6,7 +6,7 @@ When the injector needs an instance of a type, it needs a binding. The bindings
 in a modules are called *explicit bindings*, and the injector uses them whenever
 they're available. If a type is needed but there isn't an explicit binding, the
 injector will attempt to create a *Just-In-Time binding*. These are also known
-as JIT bindings and implicit bindings.
+as *JIT bindings* or *implicit bindings*.
 
 ### Eligible Constructors
 
@@ -81,7 +81,7 @@ statement, the `bind()` statement will be used.
 
 _New in Guice 3.0_
 
-To disable JIT, you can use the `requireExplicitBindings` API:
+To disable implicit bindings, you can use the `requireExplicitBindings` API:
 
 ```java
 final class ExplicitBindingModule extends AbstractModule {
