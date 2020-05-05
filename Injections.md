@@ -77,6 +77,9 @@ Avoid using field injection with `final` fields, which has
 
 #### Optional Injections
 
+**TIP**: Prefer [`OptionalBinder`](Multibindings) over `@Inject(optional =
+true)`.
+
 Occasionally it's convenient to use a dependency when it exists and to fall back
 to a default when it doesn't. Method and field injections may be optional, which
 causes Guice to silently ignore them when the dependencies aren't available. To
@@ -156,10 +159,10 @@ relies on global state.
 
 ### Automatic Injection
 
-Guice automatically injects all of the following:
+Guice automatically performs field and method injections on the following
+type of objects:
 
 *   instances passed to `toInstance()` in a bind statement
-*   provider instances passed to `toProvider()` in a bind statement The objects
-    will be injected while the injector itself is being created. If they're
-    needed to satisfy other startup injections, Guice will inject them before
-    they're used.
+*   provider instances passed to `toProvider()` in a bind statement
+
+Those injections are performed as part of injector creation.
