@@ -157,7 +157,7 @@ modules using `Multibinder`. Guice also supports binding `Map<K, V>` using
 public class FlickrPluginModule extends AbstractModule {
   public void configure() {
     MapBinder<String, UriSummarizer> uriBinder =
-        Mapbinder.newMapBinder(binder(), String.class, UriSummarizer.class);
+        MapBinder.newMapBinder(binder(), String.class, UriSummarizer.class);
     uriBinder.addBinding("Flickr").to(FlickrPhotoSummarizer.class);
 
     ... // bind plugin dependencies, such as our Flickr API key
