@@ -40,6 +40,7 @@ public class BillingModule extends AbstractModule {
     bind(TransactionLog.class)
         .toProvider(DatabaseTransactionLogProvider.class);
   }
+}
 ```
 
 If your providers are complex, be sure to test them!

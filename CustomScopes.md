@@ -168,17 +168,19 @@ implementation. Just like bindings, you can configure this in your module's
 or filters can use it.
 
 ```java
-public class BatchScopeModule extends AbstractModule {
-  public void configure() {
-    SimpleScope batchScope = new SimpleScope();
 
+public class BatchScopeModule extends AbstractModule {
+  SimpleScope batchScope;
+  public void configure() {
+    batchScope = new SimpleScope();
     // tell Guice about the scope
     bindScope(BatchScoped.class, batchScope);
+  }
 
-    // make our scope instance injectable
-    bind(SimpleScope.class)
-        .annotatedWith(Names.named("batchScope"))
-        .toInstance(batchScope);
+  @Provides
+  @Names.named("batchScope")
+  SimpleScope provideSimpleScope() {
+    return batchScope;
   }
 }
 ```

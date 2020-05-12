@@ -115,15 +115,19 @@ dependencies for `Greeter` class:
  * Guice module that provides bindings for message and count used in
  * {@link Greeter}.
  */
-class DemoModule extends AbstractModule {
-  protected void configure() {
-    bind(Key.get(String.class, Message.class)).toInstance("hello world");
-  }
+import com.google.inject.Provides;
 
+class DemoModule extends AbstractModule {
   @Provides
   @Count
   static Integer provideCount() {
     return 3;
+  }
+
+  @Provides
+  @Message
+  static String provideMessage() {
+    return "hello world";
   }
 }
 ```
@@ -211,14 +215,16 @@ public class GuiceDemo {
    * {@link Greeter}.
    */
   static class DemoModule extends AbstractModule {
-    protected void configure() {
-      bind(Key.get(String.class, Message.class)).toInstance("hello world");
-    }
-
     @Provides
     @Count
     static Integer provideCount() {
       return 3;
+    }
+
+    @Provides
+    @Message
+    static String provideCount() {
+      return "hello world";
     }
   }
 

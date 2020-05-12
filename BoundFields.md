@@ -27,8 +27,9 @@ public class TestFoo {
 
   private Module getTestModule() {
     return new AbstractModule() {
-      @Override protected void configure() {
-        bind(Bar.class).toInstance(barMock);
+      @Provides
+      Bar provideBar() {
+        return barMock;
       }
     };
   }

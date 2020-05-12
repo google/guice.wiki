@@ -5,9 +5,9 @@ interface `TransactionLog` to the implementation `DatabaseTransactionLog`:
 
 ```java
 public class BillingModule extends AbstractModule {
-  @Override
-  protected void configure() {
-    bind(TransactionLog.class).to(DatabaseTransactionLog.class);
+  @Provides
+  TranscationLog provideTransactionLog(DatabaseTransactionLog impl) {
+   return impl;
   }
 }
 ```
@@ -26,10 +26,14 @@ Linked bindings can also be chained:
 
 ```java
 public class BillingModule extends AbstractModule {
-  @Override
-  protected void configure() {
-    bind(TransactionLog.class).to(DatabaseTransactionLog.class);
-    bind(DatabaseTransactionLog.class).to(MySqlDatabaseTransactionLog.class);
+  @Provides
+  TranscationLog provideTransactionLog(DatabaseTransactionLog databaseTransactionLog) {
+   return databaseTransactionLog;
+  }
+
+  @Provides
+  DatabaseTransactionLog provideDatabaseTransactionLog(MySqlDatabaseTransactionLog impl) {
+   return impl;
   }
 }
 ```

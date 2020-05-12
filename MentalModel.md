@@ -116,14 +116,16 @@ For example, the following Guice module creates two `Provider`s:
 
 ```java
 class DemoModule extends AbstractModule {
-  protected void configure() {
-    bind(Key.get(String.class, Message.class)).toInstance("hello world");
-  }
-
   @Provides
   @Count
   static Integer provideCount() {
     return 3;
+  }
+
+  @Provides
+  @Message
+  static String provideMessage() {
+    return "hello world";
   }
 }
 ```
