@@ -223,7 +223,7 @@ public class GuiceDemo {
 
     @Provides
     @Message
-    static String provideCount() {
+    static String provideMessage() {
       return "hello world";
     }
   }
