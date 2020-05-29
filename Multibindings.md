@@ -352,8 +352,9 @@ public class RequestLoggingModule extends AbstractModule {
 }
 ```
 
-**NOTE**: `OptionalBinder.newOptionalBinder` must be used to create an optional
-binding without a default.
+**NOTE**: Currently `@ProvidesIntoOptional` can't be used to create an
+absent/empty optional binding and `OptionalBinder.newOptionalBinder` must be
+used instead.
 
 #### Limitations
 
