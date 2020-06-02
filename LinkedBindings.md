@@ -6,7 +6,7 @@ interface `TransactionLog` to the implementation `DatabaseTransactionLog`:
 ```java
 public class BillingModule extends AbstractModule {
   @Provides
-  TranscationLog provideTransactionLog(DatabaseTransactionLog impl) {
+  TransactionLog provideTransactionLog(DatabaseTransactionLog impl) {
    return impl;
   }
 }
@@ -27,7 +27,7 @@ Linked bindings can also be chained:
 ```java
 public class BillingModule extends AbstractModule {
   @Provides
-  TranscationLog provideTransactionLog(DatabaseTransactionLog databaseTransactionLog) {
+  TransactionLog provideTransactionLog(DatabaseTransactionLog databaseTransactionLog) {
    return databaseTransactionLog;
   }
 
