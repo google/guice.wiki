@@ -412,7 +412,7 @@ you can learn more.
   List<Element> getMapElements(MapBinderBinding<?> binding, Module... modules) {
     List<Element> elements = Lists.newArrayList();
     for(Element element : Elements.getElements(modules)) {
-      if(binding.containsElement(elements)) {
+      if(binding.containsElement(element)) {
         elements.add(element);
       }
     }
