@@ -16,10 +16,12 @@
         *   [Built-in Bindings](BuiltInBindings)
         *   [Just-In-Time Bindings](JustInTimeBindings)
         *   [Multibindings](Multibindings)
+        *   [Restricting the Binding Source](RestrictedBindingSource)
     *   [Injections](Injections)
         *   [Injecting Providers](InjectingProviders)
     *   [AOP](AOP)
     *   [JSR-330](JSR330)
+
 *   [Best Practices](BestPractices)
 
     *   [Minimize mutability](MinimizeMutability)
