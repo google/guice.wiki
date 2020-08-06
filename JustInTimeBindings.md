@@ -1,6 +1,6 @@
-_Bindings that are created automatically by Guice_
+# Just-in-time Bindings
 
-### Just-in-time Bindings
+_Bindings that are created automatically by Guice_
 
 When the injector needs an instance of a type, it needs a binding. The bindings
 in a modules are called *explicit bindings*, and the injector uses them whenever
@@ -8,7 +8,7 @@ they're available. If a type is needed but there isn't an explicit binding, the
 injector will attempt to create a *Just-In-Time binding*. These are also known
 as *JIT bindings* or *implicit bindings*.
 
-### @Inject Constructors
+## @Inject Constructors
 
 Guice can create bindings for concrete types by using the type's *injectable
 constructor*. This is either a non-private, no-arguments constructor, or a
@@ -28,7 +28,7 @@ Guice will not construct nested classes unless they have the `static` modifier.
 Inner classes have an implicit reference to their enclosing class that cannot be
 injected.
 
-### @ImplementedBy
+## @ImplementedBy
 
 Annotate types tell the injector what their default implementation type is. The
 `@ImplementedBy` annotation acts like a [linked binding](LinkedBindings),
@@ -54,7 +54,7 @@ suggests a _default implementation_ that can be overridden with a binding. Use
 `@ImplementedBy` carefully; it adds a compile-time dependency from the interface
 to its implementation.
 
-### @ProvidedBy
+## @ProvidedBy
 
 `@ProvidedBy` tells the injector about a `Provider` class that produces
 instances:
@@ -77,7 +77,7 @@ The annotation is equivalent to a `toProvider()` binding:
 Like `@ImplementedBy`, if the type is annotated and used in a `bind()`
 statement, the `bind()` statement will be used.
 
-### Enforce Explicit Bindings
+## Enforce Explicit Bindings
 
 _New in Guice 3.0_
 

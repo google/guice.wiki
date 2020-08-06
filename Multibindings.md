@@ -1,9 +1,10 @@
+# Multibindings
+
 _Overview of Multibinder, MapBinder and OptionalBinder_
 
 **NOTE**: Since [Guice 4.2](Guice42), multibindings support has moved to Guice
 core. Before that, you need to depend on the `guice-multibindings` extension.
 
-### Multibindings
 
 [Multibinder](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/multibindings/Multibinder.html)
 and
@@ -17,9 +18,11 @@ is intended to be used by frameworks to:
 *   define an injection point that may or may not be bound by users.
 *   supply a default value that can be changed by users.
 
-#### Using Multibinder or MapBinder to host Plugins
+## Multibinding
 
-**Multibinder**
+Using `Multibinder` or `MapBinder` to host plugins.
+
+### Multibinder
 
 Multibindings make it easy to support plugins in your application. Made popular
 by [IDEs](http://www.eclipseplugincentral.com) and
@@ -147,7 +150,7 @@ Note that this mechanism cannot load or unload plugins while the system is
 running. If you need to hot-swap application components, investigate
 [Guice's OSGi](OSGi).
 
-**MapBinder**
+### MapBinder
 
 The previous example shows how to bind a `Set<UrlSummarizer>` with multiple
 modules using `Multibinder`. Guice also supports binding `Map<K, V>` using
@@ -179,7 +182,9 @@ public class TweetPrettifier {
 }
 ```
 
-#### Using OptionalBinder to provide optional bindings
+## OptionalBinder
+
+`OptionalBinder` can be used to provide optional bindings.
 
 Frameworks often expose configuration APIs for application developers to
 customize the framework's behavior. `OptionalBinder` can make requiring optional
@@ -233,7 +238,7 @@ public class ConsoleLoggingModule extends AbstractModule {
 The framework code will get a present value that contains an instance of
 `ConsoleLogger` to log the request and response.
 
-**Providing a default**
+### OptionalBinder with a default
 
 In the above example, a `RequestLogger` is optional to the framework but that is
 not always the case. When a binding is required, the framework can use
@@ -253,7 +258,7 @@ public class FrameworkLoggingModule extends AbstractModule {
 With the above module, the framework's default `DefaultRequestLoggerImpl` is
 used when no application binding for `RequestLogger` is supplied.
 
-**Overriding the default**
+### Overriding the default
 
 If one module uses `setDefault` the only way to override the default is to use
 `setBinding`. It is an error for a user to specify the binding without using
@@ -273,13 +278,13 @@ public class ConsoleLoggingModule extends AbstractModule {
 }
 ```
 
-#### Using @Provides-like methods
+## Using @Provides-like methods
 
 Besides using the `Multibinder` and `MapBinder` to create multibindings in a
 module's `configure` method, you can also use @Provides-like methods to add
 bindings to a `Multibinder`, `MapBinder` or `OptionalBinder`.
 
-**ProvidesIntoSet**
+### ProvidesIntoSet
 
 ```java
 public class FlickrPluginModule extends AbstractModule {
@@ -290,7 +295,7 @@ public class FlickrPluginModule extends AbstractModule {
 }
 ```
 
-**ProvidesIntoMap**
+### ProvidesIntoMap
 
 ```java
 public class FlickrPluginModule extends AbstractModule {
@@ -324,7 +329,7 @@ key of the map, otherwise the whole annotation is used as the key. The above
 example of `MyCustomEnumKey` has `unwrapValue = true`, so the corresponding
 `MapBinder` uses `MyCustomEnum` as the key instead of `MyCustomEnumKey` itself.
 
-**ProvidesIntoOptional**
+### ProvidesIntoOptional
 
 Framework code can use
 `@ProvidesIntoOptional(ProvidesIntoOptional.Type.DEFAULT)` to provide a default
@@ -356,13 +361,15 @@ public class RequestLoggingModule extends AbstractModule {
 absent/empty optional binding and `OptionalBinder.newOptionalBinder` must be
 used instead.
 
-#### Limitations
+## Limitations
 
-When you use PrivateModules with multibindings, all of the elements must be
+When you use `PrivateModule`s with multibindings, all of the elements must be
 bound in the same environment. You cannot create collections whose elements span
 private modules. Otherwise injector creation will fail.
 
-#### Inspecting Multibindings or MapBindings _(new in Guice 3.0)_
+## Inspecting Multibindings
+
+_(new in Guice 3.0)_
 
 Sometimes you need to inspect the elements that make up a Multibinder or
 MapBinder. For example, you may need a test that strips all elements of a

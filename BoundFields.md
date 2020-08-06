@@ -1,13 +1,13 @@
-_Automatically bind field's values to their types._
+# Bound Fields (New in Guice 4.0)
 
-### Bound Fields (New in Guice 4.0)
+_Automatically bind field's values to their types._
 
 Test code which uses Guice frequently follows the pattern whereby you create
 several fields in your test class and bind those fields to their types using a
 custom Module. `BoundFieldModule` can help simplify this pattern by
 automatically binding fields annotated with `@Bind`.
 
-#### Binding Fields Manually
+## Binding Fields Manually
 
 Frequently in order to test classes which are injected, you need to inject mocks
 or dummy values for the tested class's dependencies. In order to do this, a
@@ -43,7 +43,7 @@ public class TestFoo {
 This class creates a field for the tested class's dependencies, places in that
 field a mock and binds the field into Guice with a custom Module.
 
-#### Binding Fields Using `BoundFieldModule`
+## Binding Fields Using `BoundFieldModule`
 
 `BoundFieldModule` scans a given object for fields annotated with `@Bind` and
 binds those fields automatically. Using this, we can simplify our `TestFoo`

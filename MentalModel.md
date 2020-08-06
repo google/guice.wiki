@@ -1,4 +1,4 @@
-## Guice Mental Model
+# Guice Mental Model
 
 _Learn about `Key`, `Provider` and how Guice is just a map_
 
@@ -15,7 +15,7 @@ including modern Java syntax with annotations, method references, and lambdas,
 as well as knowledge of common object-oriented programming principles and
 patterns.
 
-### Guice keys
+## Guice keys
 
 Guice uses [`Key`] to identify a dependency that can be resolved.
 
@@ -88,7 +88,7 @@ MultilingualGreeter greeter = new MultilingualGreeter(english, spanish);
 To summarize: **Guice `Key` is a type combined with an optional binding
 annotation used to identify dependencies.**
 
-### Guice `Provider`
+## Guice `Provider`
 
 Guice uses
 [`Provider`](https://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/Provider.html)
@@ -133,7 +133,7 @@ class DemoModule extends AbstractModule {
 *   `Provider<String>` that returns the message "hello world"
 *   `Provider<Integer>` that calls the `provideCount` method and returns `3`
 
-### Guice mental model
+## Guice mental model
 
 A good way to think about Guice is to **imagine it as a big map of `Map<Key<?>,
 Provider<?>>`** (Of course, that's not type safe because the two wildcard
@@ -143,7 +143,7 @@ implementation.)
 Like `Provider`s, most applications do not create `Key` directly but rather use
 `Module`s to configure the mapping from `Key` to `Provider`.
 
-#### Modules add things into the map
+### Modules add things into the map
 
 Modules exist as bundles of configuration logic that just add things into the
 Guice map. There are two ways to do this: either using method annotations like
@@ -167,7 +167,7 @@ translations, shown using Java 8 syntax for brevity and clarity:
 *   `@Message String` --> `() -> "hello world"`
 *   `@Count Integer` --> `() -> DemoModule.provideCount()`
 
-#### You don't *pull* things out of a map, you *declare* that you need them
+### You don't *pull* things out of a map, you *declare* that you need them
 
 This is the essence of dependency injection. If you need something, you don't go
 out and get it from somewhere, or even ask a class to return you something.
@@ -209,7 +209,7 @@ This example is intentionally the same as the example `Foo` class from
 only the `@Inject` annotation on the constructor, which marks the constructor as
 being available for Guice to use.
 
-#### Dependencies form a graph
+### Dependencies form a graph
 
 When injecting a thing that has dependencies, Guice recursively injects the
 dependencies. You can imagine that in order to inject an instance of `Foo` as
@@ -255,7 +255,7 @@ Other times, it can mean that you mistyped something.
     like any dead code, it's best to delete providers if nobody uses them
     anymore.
 
-### What's next?
+## What's next?
 
 Learn how to use [`Scopes`](Scopes) to manage the lifecycle of objects created
 by Guice and the many different ways to

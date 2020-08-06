@@ -1,6 +1,6 @@
-_Creating bindings that don't have targets_
+# Untargeted Bindings
 
-### Untargeted Bindings
+_Creating bindings that don't have targets_
 
 You may create bindings without specifying a target. This is most useful for
 concrete classes and types annotated by either `@ImplementedBy` or

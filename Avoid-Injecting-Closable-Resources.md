@@ -1,3 +1,5 @@
+# Avoid Injecting Closable Resources
+
 If you provide
 [`Closable`](https://docs.oracle.com/javase/7/docs/api/java/io/Closeable.html)
 resources through dependency injection, it can be difficult to effectively

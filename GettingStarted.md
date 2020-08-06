@@ -57,9 +57,9 @@ make the test hermetic and fast.
 The [Motivation](Motivation) page explains why applications should use the
 dependency injection pattern in more detail.
 
-### Core Guice concepts
+## Core Guice concepts
 
-#### @Inject constructor
+### @Inject constructor
 
 Java class constructors that are annotated with `@Inject` can be called by Guice
 through a process called
@@ -97,7 +97,7 @@ two arguments required, then invoke the constructor. The `Greeter` class's
 constructor arguments are its dependencies and applications use `Module` to tell
 Guice how to satisfy those dependencies.
 
-#### Guice modules
+### Guice modules
 
 Applications contain objects that declare dependencies on other objects, and
 those dependencies form graphs. For example, the above `Greeter` class has two
@@ -145,7 +145,7 @@ In a real application, the dependency graph for objects will be much more
 complicated and Guice makes creating complex object easy by creating all the
 transitive dependencies automatically.
 
-#### Guice injectors
+### Guice injectors
 
 To bootstrap your application, you'll need to create a Guice [`Injector`] with
 one or more modules in it. For example, a web server application might have a
@@ -182,7 +182,7 @@ together. To specify how dependencies are resolved, configure your injector with
 
 [`Injector`]: https://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/Injector.html
 
-### A simple Guice application
+## A simple Guice application
 
 The following is a simple Guice application with all the necessary pieces put
 together:

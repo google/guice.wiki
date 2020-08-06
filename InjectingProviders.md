@@ -1,4 +1,4 @@
-### Injecting Providers
+# Injecting Providers
 
 With normal dependency injection, each type gets exactly *one instance* of each
 of its dependent types. The `RealBillingService` gets one `CreditCardProcessor`
@@ -40,7 +40,7 @@ public class RealBillingService implements BillingService {
 For every binding, annotated or not, the injector has a built-in binding for its
 provider.
 
-### Providers for multiple instances
+## Providers for multiple instances
 
 Use providers when you need multiple instances of the same type. Suppose your
 application saves a summary entry and a details when a pizza charge fails. With
@@ -69,7 +69,7 @@ public class LogFileTransactionLog implements TransactionLog {
   }
 ```
 
-### Providers for lazy loading
+## Providers for lazy loading
 
 If you've got a dependency on a type that is particularly *expensive to
 produce*, you can use providers to defer that work. This is especially useful
@@ -93,7 +93,7 @@ public class DatabaseTransactionLog implements TransactionLog {
   }
 ```
 
-### Providers for Mixing Scopes
+## Providers for Mixing Scopes
 
 Directly injecting an object with a _narrower_ scope usually causes unintended
 behavior in your application. In the example below, suppose you have a singleton

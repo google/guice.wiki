@@ -1,4 +1,4 @@
-### Motivation
+# Motivation
 
 Wiring everything together is a tedious part of application development. There
 are several approaches to connect data, service, and presentation classes to one
@@ -23,7 +23,7 @@ public interface BillingService {
 Along with the implementation, we'll write unit tests for our code. In the tests
 we need a `FakeCreditCardProcessor` to avoid charging a real credit card!
 
-### Direct constructor calls
+## Direct constructor calls
 
 Here's what the code looks like when we just `new` up the credit card processor
 and transaction logger:
@@ -54,7 +54,7 @@ compile-time dependency on the real credit card processor means that testing the
 code will charge a credit card! It's also awkward to test what happens when the
 charge is declined or when the service is unavailable.
 
-### Factories
+## Factories
 
 A factory class decouples the client and implementing class. A simple factory
 uses static methods to get and set mock implementations for interfaces. A
@@ -152,7 +152,7 @@ productivity.
 Quality problems will be caught by QA or acceptance tests. That may be
 sufficient, but we can certainly do better.
 
-### Dependency Injection
+## Dependency Injection
 
 Like the factory, dependency injection is just a design pattern. The core
 principle is to *separate behaviour from dependency resolution*. In our example,
@@ -231,7 +231,7 @@ construct dependencies recursively when you need to use a service:
   }
 ```
 
-### Dependency Injection with Guice
+## Dependency Injection with Guice
 
 The dependency injection pattern leads to code that's modular and testable, and
 Guice makes it easy to write. To use Guice in our billing example, we first need

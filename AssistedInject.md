@@ -1,6 +1,6 @@
-_an easier way to get Guice to build auto-wired factories._
-
 # AssistedInject
+
+_an easier way to get Guice to build auto-wired factories._
 
 Factories are a well established pattern for creating value objects,
 model/domain objects (entities), or objects that combine parameterization and

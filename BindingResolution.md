@@ -1,6 +1,6 @@
-_How the Injector resolves injection requests_
+# Binding Resolution
 
-### Binding Resolution
+_How the Injector resolves injection requests_
 
 The injector's process of resolving an injection request depends on the bindings
 and the annotations of the types involved. Here's how an injection request is

@@ -1,6 +1,6 @@
-_Intercepting methods with Guice_
+# Aspect Oriented Programming
 
-### Aspect Oriented Programming
+_Intercepting methods with Guice_
 
 To compliment dependency injection, Guice supports *method interception*. This
 feature enables you to write code that is executed each time a _matching_ method
@@ -30,7 +30,7 @@ method. Finally, they may inspect the return value or exception and return.
 Since interceptors may be applied to many methods and will receive many calls,
 their implementation should be efficient and unintrusive.
 
-### Example: Forbidding method calls on weekends
+## Example: Forbidding method calls on weekends
 
 To illustrate how method interceptors work with Guice, we'll forbid calls to our
 pizza billing system on weekends. The delivery guys only work Monday thru Friday
@@ -97,7 +97,7 @@ Exception in thread "main" java.lang.IllegalStateException: chargeOrder not allo
   at com.publicobject.pizza.WeekendExample.main(WeekendExample.java:47)
 ```
 
-### Limitations
+## Limitations
 
 Behind the scenes, method interception is implemented by generating bytecode at
 runtime. Guice dynamically creates a subclass that applies interceptors by
@@ -115,7 +115,7 @@ This approach imposes limits on what classes and methods can be intercepted:
     constructor. It is not possible to use method interception on instances that
     aren't constructed by Guice.
 
-### Injecting Interceptors
+## Injecting Interceptors
 
 If you need to inject dependencies into an interceptor, use the
 `requestInjection` API.
@@ -148,7 +148,7 @@ Use caution when injecting interceptors. If your interceptor calls a method that
 it itself is intercepting, you may receive a `StackOverflowException` due to
 unending recursion.
 
-### AOP Alliance
+## AOP Alliance
 
 The method interceptor API implemented by Guice is a part of a public
 specification called [AOP Alliance](http://aopalliance.sourceforge.net/). This

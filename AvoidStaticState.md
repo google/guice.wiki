@@ -1,4 +1,4 @@
-### Avoid static state
+# Avoid static state
 
 Static state and testability are enemies. Your tests should be fast and free of
 side-effects. But non-constant values held by static fields are a pain to

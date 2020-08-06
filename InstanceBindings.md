@@ -1,4 +1,4 @@
-### Instance Bindings
+# Instance Bindings
 
 You can bind a type to a specific instance of that type. This is usually only
 useful for objects that don't have dependencies of their own, such as value

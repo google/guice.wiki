@@ -1,4 +1,6 @@
-### Restricting the Binding Source
+# Restricting the Binding Source
+
+## Motivation
 
 If you own a Guice library that provides a set of bindings, you may want to
 prevent code outside your library from providing them. Reasons include:
@@ -66,7 +68,7 @@ private final RoutingModule extends AbstractModule {
 
 ```
 
-#### ModuleAnnotatedMethodScanner as a Source of Bindings
+## ModuleAnnotatedMethodScanner as a Source of Bindings
 
 In addition to modules, `ModuleAnnotatedMethodScanner`s are also a _source_ of
 bindings and can be annotated with permits to grant them permission to provide

@@ -1,8 +1,8 @@
+# Injection Points
+
 _How Guice decides what gets injected_
 
-### Injection Points
-
-#### Constructor Selection
+## Constructor Selection
 
 When Guice instantiates a type using its constructor, it decides which
 constructor to invoke by following these rules:
@@ -24,13 +24,13 @@ constructor to invoke by following these rules:
         are okay, but not on the constructor itself.
 3.  No suitable constructor was found. Record an error.
 
-#### Injecting Fields and Methods
+## Injecting Fields and Methods
 
 Injections are performed in a specific order. All fields are injected and then
 all methods. Within the fields, supertype fields are injected before subtype
 fields. Similarly, supertype methods are injected before subtype methods.
 
-#### What Gets Injected
+## What Gets Injected
 
 Guice injects **instance methods** and fields of:
 
@@ -50,7 +50,7 @@ Guice injects **static methods** and fields of:
 *   All classes that are registered for static injection using
     `requestStaticInjection`.
 
-#### How Guice Injects
+## How Guice Injects
 
 **To inject a field**, Guice will:
 

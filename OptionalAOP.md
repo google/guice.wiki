@@ -1,6 +1,7 @@
-_Building Guice without AOP support_
 
 ### Optional AOP
+
+_Building Guice without AOP support_
 
 Guice 1.0 was available in a single version that included AOP.
 
@@ -11,7 +12,7 @@ AOP support. This is most useful for mobile platforms like
 reflection** and **line numbers in error messages**. For this reason, we
 recommend Guice+AOP even in applications that don't use method interceptors.
 
-#### Building Guice without AOP
+## Building Guice without AOP
 
 Guice has an ant task that creates a modified copy of the Guice source-tree. The
 copy uses the

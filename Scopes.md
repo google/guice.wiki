@@ -1,4 +1,4 @@
-### Scopes
+# Scopes
 
 By default, Guice returns a new instance each time it supplies a value. This
 behaviour is configurable via *scopes*. Scopes allow you to reuse instances: for
@@ -9,7 +9,7 @@ lifetime of an application. The servlet extension includes additional scopes for
 web apps such as `@RequestScoped`. [Custom scopes](CustomScopes) can be written
 for other types of applications.
 
-### Applying Scopes
+## Applying Scopes
 
 Guice uses annotations to identify scopes. Specify the scope for a type by
 applying the scope annotation to the implementation class. As well as being
@@ -78,7 +78,7 @@ different types of applications. For example, an `@RequestScoped` object could
 be scoped to the HTTP request in a web app and to the RPC when it's in an API
 server.
 
-### Eager Singletons
+## Eager Singletons
 
 Guice has special syntax to define singletons that can be constructed eagerly:
 
@@ -104,7 +104,7 @@ strategy should be used.
 are the types mentioned in your modules, plus the transitive dependencies of
 those types.
 
-### Choosing a scope
+## Choosing a scope
 
 If the object is *stateful*, the scoping should be obvious. Per-application is
 `@Singleton`, per-request is `@RequestScoped`, etc. If the object is *stateless*
@@ -121,7 +121,7 @@ only requires reading a volatile. Singletons are most useful for:
 *   objects that are expensive to construct or lookup
 *   objects that tie up resources, such as a database connection pool.
 
-### Scopes and Concurrency
+## Scopes and Concurrency
 
 Classes annotated `@Singleton` and `@SessionScoped` *must be threadsafe*.
 Everything that's injected into these classes must also be threadsafe.

@@ -1,4 +1,4 @@
-### Constructor Bindings
+# Constructor Bindings
 
 _New in Guice 3.0_
 

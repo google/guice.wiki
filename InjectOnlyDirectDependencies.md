@@ -1,4 +1,4 @@
-### Inject only direct dependencies
+# Inject only direct dependencies
 
 Avoid injecting an object only as a means to get at another object. For example,
 don't inject a `Customer` as a means to get at an `Account`:

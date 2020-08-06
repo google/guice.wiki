@@ -1,13 +1,13 @@
-_How Guice initializes your objects_
+# Injections
 
-### Injections
+_How Guice initializes your objects_
 
 The dependency injection pattern separates behaviour from dependency resolution.
 Rather than looking up dependencies directly or from factories, the pattern
 recommends that dependencies are passed in. The process of setting dependencies
 into an object is called *injection*.
 
-#### Constructor Injection
+## Constructor Injection
 
 Constructor injection combines instantiation with injection. To use it, annotate
 the constructor with the `@Inject` annotation. This constructor should accept
@@ -37,7 +37,7 @@ set a dependency. When a new dependency is introduced, all of the calling code
 conveniently breaks! Fix the compile errors and you can be confident that
 everything is properly wired up.
 
-#### Method Injection
+## Method Injection
 
 Guice can inject methods that have the `@Inject` annotation. Dependencies take
 the form of parameters, which the injector resolves before invoking the method.
@@ -57,7 +57,7 @@ public class PayPalCreditCardProcessor implements CreditCardProcessor {
   }
 ```
 
-#### Field Injection
+## Field Injection
 
 Guice injects fields with the `@Inject` annotation. This is the most concise
 injection, but the least testable.
@@ -75,7 +75,7 @@ public class DatabaseTransactionLogProvider implements Provider<TransactionLog> 
 Avoid using field injection with `final` fields, which has
 [weak semantics](http://java.sun.com/javase/6/docs/api/java/lang/reflect/Field.html#set\(java.lang.Object,%20java.lang.Object\)).
 
-#### Optional Injections
+## Optional Injections
 
 **TIP**: Prefer [`OptionalBinder`](Multibindings) over `@Inject(optional =
 true)`.
@@ -106,7 +106,7 @@ constructor that is eligible for just-in-time bindings.
   @Inject(optional=true) Date launchDate;
 ```
 
-### On-demand Injection
+## On-demand Injection
 
 Method and field injection can be used to initialize an existing instance. You
 can use the `Injector.injectMembers` API:
@@ -119,7 +119,7 @@ can use the `Injector.injectMembers` API:
     injector.injectMembers(creditCardProcessor);
 ```
 
-### Static Injections
+## Static Injections
 
 When
 [migrating an application](http://publicobject.com/2007/07/guice-patterns-1-horrible-static-code.html)
@@ -157,7 +157,7 @@ recommended for general use because it suffers many of the same problems as
 static factories: it's clumsy to test, it makes dependencies opaque, and it
 relies on global state.
 
-### Automatic Injection
+## Automatic Injection
 
 Guice automatically performs field and method injections on the following
 type of objects:

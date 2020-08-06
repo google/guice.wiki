@@ -1,4 +1,4 @@
-### Linked Bindings
+# Linked Bindings
 
 Linked bindings map a type to its implementation. This example maps the
 interface `TransactionLog` to the implementation `DatabaseTransactionLog`:

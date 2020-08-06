@@ -1,6 +1,6 @@
-_throwing providers extension tutorial_
+# Throwing Providers
 
-### Throwing Providers
+_throwing providers extension tutorial_
 
 Guice isn't very good at handling exceptions that occur during provision.
 
@@ -18,7 +18,7 @@ checked exception to be thrown.
 *   Scopable
 *   Standard binding DSL
 
-#### ThrowingProvider _(new in Guice 2.0)_
+## ThrowingProvider _(new in Guice 2.0)_
 
 Guice 2.0 offers the ThrowingProvider interface. It is similar to Provider, but
 with a generic Exception type:
@@ -37,7 +37,7 @@ interface that throws a FeedUnavailableException:
 public interface FeedProvider<T> extends ThrowingProvider<T, FeedUnavailableException> { }
 ```
 
-#### CheckedProvider _(new in Guice 3.0)_
+## CheckedProvider _(new in Guice 3.0)_
 
 Guice 3.0 offers the CheckedProvider interface. It improves upon
 ThrowingProvider by allowing more than one exception type to be thrown:
@@ -60,7 +60,7 @@ public interface FeedProvider<T> extends CheckedProvider<T> {
 
 ```
 
-#### Binding the provider
+## Binding the provider
 
 After implementing our WorldNewsFeedProvider and SportsFeedProvider, we bind
 them in our module using ThrowingProviderBinder:
@@ -83,7 +83,7 @@ public static class FeedModule extends AbstractModule {
 }
 ```
 
-#### Using @CheckedProvides _(new in Guice 3.0)_
+## Using @CheckedProvides _(new in Guice 3.0)_
 
 You can also bind checked providers use an @Provides-like syntax:
 @CheckedProvides. This has all the benefits of [ProvidesMethods @Provides
@@ -113,7 +113,7 @@ public static class FeedModule extends AbstractModule {
   }
 ```
 
-#### Injecting the provider
+## Injecting the provider
 
 Finally, we can inject the FeedProviders throughout our application code.
 Whenever we call get(), the compiler reminds us to handle the
@@ -144,7 +144,7 @@ public class BbcNewsWidget {
 }
 ```
 
-#### Notes on Scoping
+## Notes on Scoping
 
 Scopes work the same way they do with Providers. Each time get() is called, the
 returned object will be scoped appropriately. Exceptions are also scoped. For

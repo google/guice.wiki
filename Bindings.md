@@ -1,13 +1,13 @@
-_Overview of bindings in Guice_
+# Bindings
 
-### Bindings
+_Overview of bindings in Guice_
 
 The injector's job is to assemble graphs of objects. You request an instance of
 a given type, and it figures out what to build, resolves dependencies, and wires
 everything together. To specify how dependencies are resolved, configure your
 injector with bindings.
 
-#### Creating Bindings
+## Creating Bindings
 
 To create bindings, extend `AbstractModule` and override its `configure` method.
 In the method body, call `bind()` to specify each binding. These methods are
@@ -21,7 +21,7 @@ Use modules to create [linked bindings](LinkedBindings),
 [constructor bindings](ToConstructorBindings) and
 [untargetted bindings](UntargettedBindings).
 
-#### More Bindings
+## More Bindings
 
 In addition to the bindings you specify the injector includes
 [built-in bindings](BuiltInBindings). When a dependency is requested but not

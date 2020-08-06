@@ -1,4 +1,4 @@
-### Binding Annotations
+# Binding Annotations
 
 Occasionally you'll want multiple bindings for the same type. For example, you
 might want both a PayPal credit card processor and a Google Checkout processor.
@@ -59,7 +59,7 @@ Lastly we create a binding that uses the annotation. This uses the optional
         .to(PayPalCreditCardProcessor.class);
 ```
 
-### @Named
+## @Named
 
 Guice comes with a built-in binding annotation `@Named` that takes a string:
 
@@ -86,7 +86,7 @@ Since the compiler can't check the string, we recommend using `@Named`
 sparingly. Defining your own purpose-built annotations provides better
 type-safety.
 
-### Binding Annotations with Attributes
+## Binding Annotations with Attributes
 
 Guice supports binding annotations that have attribute values (like `@Named`).
 In the rare case that you need such an annotation (and can't use an `@Provides`

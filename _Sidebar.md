@@ -52,14 +52,15 @@
         *   [Multiple persistence modules](GuicePersistMultiModules)
     *   [OSGi](OSGi)
     *   [Struts 2 Integration](Struts2Integration)
-    *   [Custom Injections](CustomInjections)
     *   [Third Party Modules](3rdPartyModules)
+
 *   Extensions
     *   [Extending Guice](ExtendingGuice)
     *   [Elements SPI](InspectingModules)
     *   [Extensions SPI](ExtensionSPI)
     *   [AssistedInject](AssistedInject)
     *   [Custom Scopes](CustomScopes)
+    *   [Custom Injections](CustomInjections)
     *   [Throwing Providers](ThrowingProviders)
     *   [Graphing Guice Applications](Grapher)
     *   Testing Support

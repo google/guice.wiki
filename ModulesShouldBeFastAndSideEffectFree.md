@@ -1,4 +1,4 @@
-### Modules should be fast and side-effect free
+# Modules should be fast and side-effect free
 
 Rather than using an external XML file for configuration, Guice modules are
 written using regular Java code. Java is familiar, works with your IDE, and

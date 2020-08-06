@@ -1,4 +1,4 @@
-### Minimize mutability
+# Minimize mutability
 
 Wherever possible, use constructor injection to create immutable objects.
 Immutable objects are simple, shareable, and can be composed. Follow this
@@ -26,7 +26,7 @@ All fields of this class are final and initialized by a single
 [Effective Java](http://www.amazon.com/Effective-Java-Edition-Joshua-Bloch/dp/0321356683)
 discusses other benefits of immutability.
 
-#### Injecting methods and fields
+## Injecting methods and fields
 
 *Constructor injection* has some limitations:
 

@@ -1,4 +1,4 @@
-### Custom Scopes
+# Custom Scopes
 
 It is generally recommended that users **do not** write their own custom scopes
 — the built-in scopes should be sufficient for most applications. If you're
@@ -12,7 +12,7 @@ Creating custom scopes is a multistep process:
 3.  Attaching the scope annotation to the implementation
 4.  Triggering scope entry and exit
 
-#### Defining a scoping annotation
+## Defining a scoping annotation
 
 The scoping annotation identifies your scope. You'll use it to annotate
 Guice-constructed types, `@Provides` methods, and in the `in()` clause of a bind
@@ -34,7 +34,7 @@ requests), consider using the `RequestScoped` and `SessionScoped` annotations
 from Guice's servlet extension. Otherwise, you may import the wrong annotation
 by mistake. That problem can be quite frustrating to debug.
 
-#### Implementing Scope
+## Implementing Scope
 
 The scope interface ensures there's at most one type instance for each scope
 instance. `SimpleScope` is a decent starting point for a per-thread
@@ -160,7 +160,7 @@ public class SimpleScope implements Scope {
 }
 ```
 
-#### Binding the annotation to the implementation
+## Binding the annotation to the implementation
 
 You must attach your scoping annotation to the corresponding scope
 implementation. Just like bindings, you can configure this in your module's
@@ -185,7 +185,7 @@ public class BatchScopeModule extends AbstractModule {
 }
 ```
 
-#### Triggering the Scope
+## Triggering the Scope
 
 `SimpleScope` requires that you manually enter and exit the scope. Usually this
 lives in some low-level infrastructure code, like a filter or interceptor. Be

@@ -1,6 +1,6 @@
-_Performing custom injections with type and injection listeners_
+# Custom Injections
 
-### Custom Injections
+_Performing custom injections with type and injection listeners_
 
 In addition to the standard `@Inject`-driven injections, Guice includes hooks
 for custom injections. This enables Guice to host other frameworks that have
@@ -24,7 +24,7 @@ instance is first injected by Guice, then by the custom members injectors, and
 finally the injection listeners are notified. Since they're notified
 once-per-instance, these should execute as quickly as possible.
 
-#### Example: Injecting a Log4J Logger
+## Example: Injecting a Log4J Logger
 
 Guice includes built-in support for injecting `java.util.Logger` instances that
 are named using the type of the injected instance. With the type listener API,

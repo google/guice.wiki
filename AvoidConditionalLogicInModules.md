@@ -1,4 +1,4 @@
-### Avoid conditional logic in modules
+# Avoid conditional logic in modules
 
 It’s tempting to create modules that have moving parts and can be configured to
 operate differently for different environments:

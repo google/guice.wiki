@@ -1,4 +1,6 @@
-### @Provides Methods
+# @Provides Methods
+
+## `@Provides` methods
 
 When you need code to create an object, use an `@Provides` method. The method
 must be defined within a module, and it must have an `@Provides` annotation. The
@@ -22,6 +24,8 @@ public class BillingModule extends AbstractModule {
 }
 ```
 
+### With Binding Annotation
+
 If the `@Provides` method has a binding annotation like `@PayPal` or
 `@Named("Checkout")`, Guice binds the annotated type. Dependencies can be passed
 in as parameters to the method. The injector will exercise the bindings for each
@@ -37,7 +41,7 @@ of these before invoking the method.
   }
 ```
 
-### Throwing Exceptions
+## Throwing Exceptions
 
 Guice does not allow exceptions to be thrown from Providers. Exceptions thrown
 by `@Provides` methods will be wrapped in a `ProvisionException`. It is bad

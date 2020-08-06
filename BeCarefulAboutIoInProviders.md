@@ -1,4 +1,4 @@
-### Be careful about I/O in Providers
+# Be careful about I/O in Providers
 
 The `Provider` interface is convenient for the caller, but it lacks semantics:
 

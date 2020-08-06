@@ -1,4 +1,6 @@
-### Provider Bindings
+# Provider Bindings
+
+## Provider Bindings
 
 When your `@Provides` methods start to grow complex, you may consider moving
 them to a class of their own. The provider class implements Guice's `Provider`
@@ -45,7 +47,7 @@ public class BillingModule extends AbstractModule {
 
 If your providers are complex, be sure to test them!
 
-### Throwing Exceptions
+## Throwing Exceptions
 
 Guice does not allow exceptions to be thrown from Providers. The Provider
 interface does not allow for checked exception to be thrown. RuntimeExceptions
