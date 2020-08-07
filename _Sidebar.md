@@ -55,6 +55,7 @@
     *   [Third Party Modules](3rdPartyModules)
 
 *   Extensions
+
     *   [Extending Guice](ExtendingGuice)
     *   [Elements SPI](InspectingModules)
     *   [Extensions SPI](ExtensionSPI)
@@ -65,7 +66,9 @@
     *   [Graphing Guice Applications](Grapher)
     *   Testing Support
         *   [Bound Fields](BoundFields)
+
 *   Internals
+
     *   [Bootstrap](Bootstrap)
     *   [Binding Resolution](BindingResolution)
     *   [Injection Points](InjectionPoints)

@@ -38,9 +38,10 @@ final class Foo {
 
 ### Missing module installation
 
-If there is a module that provides the missing Guice key, make sure it is
-installed in the injector. If your application has multiple injectors, also
-check that the module is installed in the **correct** injector.
+If there is a module that provides the missing
+[Guice key](MentalModel#guice-keys), make
+sure it is installed in the injector. If your application has multiple
+injectors, also check that the module is installed in the **correct** injector.
 
 **Example:**
 
@@ -80,8 +81,8 @@ bindings supplied by modules that are only installed in the production injector.
 Guice makes it easy to swap out dependencies for fake implementations or mocks,
 so make sure all the necessary bindings are installed in the test injector.
 
-TIP: [BoundFields](../BoundFields) make it easy to bind fake implementations and
-mocks in tests.
+TIP: [BoundFields](BoundFields) make it
+easy to bind fake implementations and mocks in tests.
 
 **Example:**
 
