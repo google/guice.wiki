@@ -86,7 +86,7 @@ To disable implicit bindings, you can use the `requireExplicitBindings` API:
 ```java
 final class ExplicitBindingModule extends AbstractModule {
   @Override
-  protected void configue() {
+  protected void configure() {
     binder().requireExplicitBindings();
   }
 }
