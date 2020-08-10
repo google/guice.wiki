@@ -11,22 +11,83 @@ as *JIT bindings* or *implicit bindings*.
 ## @Inject Constructors
 
 Guice can create bindings for concrete types by using the type's *injectable
-constructor*. This is either a non-private, no-arguments constructor, or a
-constructor with the `@Inject` annotation:
+constructor*. Guice considers a constructor injectable if:
 
-```java
-public class PayPalCreditCardProcessor implements CreditCardProcessor {
-  private final String apiKey;
+*   (**recommended**) The constructor is explicitly annotated with `@Inject`
+    (both `com.google.inject.Inject` and `javax.inject.Inject` are supported).
+*   or, the constructor takes zero arguments, **and**
+    *   the constructor is non-private and defined in a non-private class (Guice
+        supports private constructor only when it is defined in a private class,
+        however, private constructors are not recommended because they can be
+        slow in Guice due to the cost of reflection).
+    *   the injector has not opted in to require explicit @Inject constructor,
+        see
+        [explicit @Inject constructors](#explicit-inject-constructors-feature)
+        section below.
 
+**Injectable constructor examples:**
+
+```java {.good}
+public final class Foo {
+  // An @Inject annotated constructor.
   @Inject
-  public PayPalCreditCardProcessor(@PaypalApiKey String apiKey) {
-    this.apiKey = apiKey;
+  Foo(Bar bar) {
+    ...
   }
+}
+
+public final class Bar {
+  // A no-arg non private constructor.
+  Bar() {}
+
+  private static class Baz {
+    // A private constructor to a private class is also usable by Guice, but
+    // this is not recommended since it can be slow.
+    private Baz() {}
+  }
+}
 ```
 
-Guice will not construct nested classes unless they have the `static` modifier.
-Inner classes have an implicit reference to their enclosing class that cannot be
-injected.
+A constructor is **not injectable** if:
+
+*   The constructor takes one or more arguments and is not annotated with
+    `@Inject`.
+*   There are more than one `@Inject` annotated constructors.
+*   The constructor is defined in a non-static nested class. Inner classes have
+    an implicit reference to their enclosing class that cannot be injected.
+
+**Non-injectable constructor examples:**
+
+```java {.bad}
+public final class Foo {
+  // Not injectable because the construct takes an argument and there is no
+  // @Inject annotation.
+  Foo(Bar bar) {
+    ...
+  }
+}
+
+public final class Bar {
+  // Not injectable because the constructor is private
+  private Bar() {}
+
+  class Baz {
+    // Not injectable because Baz is not a static inner class
+    Baz() {}
+  }
+}
+```
+
+#### Explicit @Inject constructors feature
+
+An application can opt-in to enforce that Guice only use `@Inject` annotated
+constructors by calling `binder().requireAtInjectRequired()` in a module that is
+installed in the injector. When opted-in, Guice will only consider `@Inject`
+annotated constructors and if there is none then a `MISSING_CONSTRUCTOR` is
+reported.
+
+**TIP:** Install `Modules.requireAtInjectOnConstructorsModule()` to opt-in for
+`@Inject` on constructor requirement.
 
 ## @ImplementedBy
 
