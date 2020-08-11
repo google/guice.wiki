@@ -166,3 +166,21 @@ type of objects:
 *   provider instances passed to `toProvider()` in a bind statement
 
 Those injections are performed as part of injector creation.
+
+## Injection Points
+
+<!-- TODO(xiaomingjia): Create a Guice terminology page and add link to
+  injection points here.
+-->
+
+An _injection point_ is a place in the code where Guice has been asked to inject
+a dependency.
+
+Example injection points:
+
+*   parameters of an
+    [injectable constructor](JustInTimeBindings#inject-constructors)
+*   parameters of a
+    [@Provides method](ProvidesMethods)
+*   parameters of an [`@Inject` annotated method](#method-injection)
+*   [fields annotated with `@Inject`](#field-injection)
