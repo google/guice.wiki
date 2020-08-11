@@ -2,12 +2,22 @@
 
 By default, Guice returns a new instance each time it supplies a value. This
 behaviour is configurable via *scopes*. Scopes allow you to reuse instances: for
-the lifetime of an application, a session, or a request. Guice comes with a
-built-in `@Singleton` (prefer `javax.inject.Singleton` over
-`com.google.inject.Singleton`) scope that reuses the same instance during the
-lifetime of an application. The servlet extension includes additional scopes for
-web apps such as `@RequestScoped`. [Custom scopes](CustomScopes) can be written
-for other types of applications.
+the lifetime of an application, a session, or a request.
+
+## Built-in scopes
+
+### Singleton
+
+Guice comes with a built-in `@Singleton` scope that reuses the same instance
+during the lifetime of an application within a single injector. Both
+`javax.inject.Singleton` and `com.google.inject.Singleton` are supported by
+Guice, but prefer the standard `javax.inject.Singleton` since it is also
+supported by other injection frameworks like Dagger.
+
+### RequestScoped
+
+The [servlet extension](Servlet) includes
+additional scopes for web apps such as `@RequestScoped`.
 
 ## Applying Scopes
 

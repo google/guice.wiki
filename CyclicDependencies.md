@@ -1,9 +1,9 @@
-_Resolving cyclic dependencies_
+# Avoid Circular Dependencies
 
-### Resolving Cyclic Dependencies
+## What are circular dependencies?
 
-Say that your application has a few classes including a Store, a Boss, and a
-Clerk.
+Say that your application has a few classes including a `Store`, a `Boss`, and a
+`Clerk`.
 
 ```java
 public class Store {
@@ -31,10 +31,10 @@ public class Clerk {
 }
 ```
 
-Right now, the dependency chain is all good: constructing a Store results in
-constructing a Boss, which results in constructing a Clerk. However, to get the
-Clerk to get a Customer to do his selling, he'll need a reference to the Store
-to get those customer
+Right now, the dependency chain is all good: constructing a `Store` results in
+constructing a `Boss`, which results in constructing a `Clerk`. However, to get
+the `Clerk` to get a `Customer` to do the selling, it will need a reference to
+the `Store` to get those customer:
 
 ```java
 public class Store {
@@ -69,20 +69,20 @@ public class Clerk {
 }
 ```
 
-which leads to a cycle: Clerk -> Store -> Boss -> Clerk. In trying to construct
-a Clerk, an Store will be constructed, which needs a Boss, which needs a Clerk
-again!
+which leads to a cycle: `Clerk` -> `Store` -> `Boss` -> `Clerk`. In trying to
+construct a `Clerk`, an `Store` will be constructed, which needs a `Boss`, which
+needs a `Clerk` again!
 
-There are a few ways to resolve this cycle:
+## Ways to avoid circular dependencies
 
 ### Eliminate the cycle (Recommended)
 
 Cycles often reflect insufficiently granular decomposition. To eliminate such
 cycles, extract the Dependency Case into a separate class.
 
-In this example, the work of managing the incoming customers can be extracted
-into another class, say `CustomerLine`, and that can be injected into the Clerk
-and Store.
+Take the above `Store` example, the work of managing the incoming customers can
+be extracted into another class, say `CustomerLine`, and that can be injected
+into the `Clerk` and `Store`.
 
 ```java
 public class Store {
@@ -113,17 +113,18 @@ public class Clerk {
 }
 ```
 
-While both Store and Clerk dependend on the CustomerLine, there's no cycle in
-the dependency graph (although you may want to make sure that the Store and
-Clerk both use the same CustomerLine instance). This also means that your Clerk
-will be able to sell cars when your shop has a big tent sale: just inject a
-different CustomerLine.
+While both `Store` and `Clerk` depend on the `CustomerLine`, there's no cycle in
+the dependency graph (although you may want to make sure that the `Store` and
+`Clerk` both use the same `CustomerLine` instance). This also means that your
+`Clerk` will be able to sell cars when your shop has a big tent sale: just
+inject a different `CustomerLine`.
 
 ### Break the cycle with a Provider
 
-[Injecting a Guice provider](InjectingProviders) will allow you to add a _seam_
-in the dependency graph. The Clerk will still depend on the Store, but the Clerk
-doesn't look at the Store until he needs one.
+[Injecting a Guice provider](InjectingProviders)
+will allow you to add a _seam_ in the dependency graph. The `Clerk` will still
+depend on the `Store`, but the `Clerk` doesn't look at the `Store` until it
+needs a `Store`.
 
 ```java
 public class Clerk {
@@ -139,15 +140,17 @@ public class Clerk {
 }
 ```
 
-Note here, that unless Store is bound as a Singleton or in some other scope to
-be reused, the `shopProvider.get()` call will end up constructing a new Store,
-which will construct a new Boss, which will construct a new Clerk again!
+Note here, that unless `Store` is bound as a
+[`Singleton`](Scopes#singleton) or in some
+other scope to be reused, the `shopProvider.get()` call will end up constructing
+a new `Store`, which will construct a new `Boss`, which will construct a new
+`Clerk` again!
 
-#### Factory Methods to tie two objects together
+### Use factory methods to tie two objects together
 
 When your dependencies are tied together a bit closer, untangling them with the
 above methods don't work. Situations like this come up when using something like
-a View/Presenter paradigm:
+a [View/Presenter](https://en.wikipedia.org/wiki/Model-view-presenter) paradigm:
 
 ```java
 public class FooPresenter {
@@ -173,7 +176,8 @@ public class FooView {
 ```
 
 Each of those objects needs the other object. Here, you can use
-[AssistedInject](AssistedInject) to get around it:
+[AssistedInject](AssistedInject) to get
+around it:
 
 ```java
 public class FooPresenter {
@@ -203,5 +207,31 @@ public class FooView {
 
 Such situations also come up when attempting to use Guice to manifest business
 object models, which may have cycles that reflect different types of
-relationships. [AssistedInject](AssistedInject) is also quite good for such
-cases.
+relationships.
+[AssistedInject](AssistedInject) is also
+quite good for such cases.
+
+## Circular proxy feature
+
+In cases where one of the dependencies in the circular chain is an interface
+type, Guice can work around the circular dependency chain by generating a proxy
+at runtime to break the cycle. However, this support is really limited and can
+break unexpectedly if the type is changed to a non-interface type.
+
+To prevent unexpected circular dependency chains in your code, we recommend that
+you disable Guice's circular proxy feature. To do so, install a module that
+calls `binder().disableCircularProxies()`:
+
+```java {.good}
+final class ApplicationModule extends AbstractModule {
+  @Override
+  protected void configure() {
+    ...
+
+    binder().disableCircularProxies();
+  }
+}
+```
+
+TIP: You can also install `Modules.disableCircularProxiesModule()` to disable
+circular proxy in Guice.
