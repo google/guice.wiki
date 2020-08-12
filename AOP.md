@@ -2,7 +2,7 @@
 
 _Intercepting methods with Guice_
 
-To compliment dependency injection, Guice supports *method interception*. This
+To complement dependency injection, Guice supports *method interception*. This
 feature enables you to write code that is executed each time a _matching_ method
 is invoked. It's suited for cross cutting concerns ("aspects"), such as
 transactions, security and logging. Because interceptors divide a problem into
@@ -18,7 +18,7 @@ in a module.
 [Matcher](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/matcher/Matcher.html)
 is a simple interface that either accepts or rejects a value. For Guice AOP, you
 need two matchers: one that defines which classes participate, and another for
-the methods of those classes. To make this easy, there's
+the methods of those classes. To make this easy, there's a
 [factory class](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/matcher/Matchers.html)
 to satisfy the common scenarios.
 
