@@ -38,6 +38,8 @@ final class BarProvider implements Provider<Bar> {
 
 ## Causes
 
+### Unexpected exception thrown from provider
+
 `ERROR_IN_CUSTOM_PROVIDER` error occurs when Guice calls application code (e.g a
 `@Provides` method) to create an object and that code throws an exception. To
 fix the error, examine and address the associated underlying cause of the error
