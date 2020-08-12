@@ -25,14 +25,20 @@ import java.lang.annotation.Retention;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 import java.lang.annotation.Target;
 
-@Target({ TYPE, METHOD }) @Retention(RUNTIME) @ScopeAnnotation
+@Target({ TYPE, METHOD })
+@Retention(RUNTIME)
+@ScopeAnnotation
 public @interface BatchScoped {}
 ```
 
 **Tip:** If your scope represents a request or session (such as for SOAP
 requests), consider using the `RequestScoped` and `SessionScoped` annotations
-from Guice's servlet extension. Otherwise, you may import the wrong annotation
-by mistake. That problem can be quite frustrating to debug.
+from Guice's [servlet extension](Servlets).
+
+When using a custom scope, make sure you have imported the correct scope
+annotation. Otherwise you may get a
+[`SCOPE_NOT_FOUND`](SCOPE_NOT_FOUND#using-the-wrong-annotation)
+error.
 
 ## Implementing Scope
 
@@ -160,37 +166,54 @@ public class SimpleScope implements Scope {
 }
 ```
 
-## Binding the annotation to the implementation
+## Registering the Scope
 
 You must attach your scoping annotation to the corresponding scope
 implementation. Just like bindings, you can configure this in your module's
-`configure()` method. Usually you'll also bind the scope itself, so interceptors
-or filters can use it.
+`configure()` method.
 
 ```java
+public final class BatchScopeModule extends AbstractModule {
+  private final SimpleScope batchScope = new SimpleScope();
 
-public class BatchScopeModule extends AbstractModule {
-  SimpleScope batchScope;
-  public void configure() {
-    batchScope = new SimpleScope();
+  @Override
+  protected void configure() {
     // tell Guice about the scope
     bindScope(BatchScoped.class, batchScope);
   }
 
   @Provides
-  @Names.named("batchScope")
-  SimpleScope provideSimpleScope() {
+  @Named("batchScope")
+  SimpleScope provideBatchScope() {
     return batchScope;
+  }
+}
+
+public final class ApplicationModule extends AbstractModule {
+  @Override
+  protected void configure() {
+    install(new BatchScopeModule());
+  }
+
+  // Foo is bound in BatchScoped
+  @Provides
+  @BatchScoped
+  Foo provideFoo() {
+    return FooFactory.createFoo();
   }
 }
 ```
 
+We also binds the scope implementation as `@Named("batchScope") SimpleScope`.
+This is necessary since we will need to use `batchScope` to trigger the scope in
+the next step.
+
 ## Triggering the Scope
 
-`SimpleScope` requires that you manually enter and exit the scope. Usually this
-lives in some low-level infrastructure code, like a filter or interceptor. Be
-sure to call `exit()` in a `finally` clause, otherwise the scope will be left
-open when an exception is thrown.
+Custom Scope implementation requires that you manually enter and exit the scope.
+Usually this lives in some low-level infrastructure code, such as the entry
+point of a web server. For example, to run a piece of code with `SimpleScope`
+enabled:
 
 ```java
   @Inject @Named("batchScope") SimpleScope scope;
@@ -212,3 +235,6 @@ open when an exception is thrown.
     }
   }
 ```
+
+Be sure to call `exit()` in a `finally` clause, otherwise the scope will be left
+open when an exception is thrown.

@@ -142,3 +142,30 @@ requires concurrency protection.
 for a `@Singleton` or `@SessionScoped` object to depend on an `@RequestScoped`
 one. Should you require an object in a narrower scope, inject a `Provider` of
 that object.
+
+## Using `NO_SCOPE` in tests
+
+If you are testing a Guice module that uses scopes (especially
+[custom scopes](CustomScopes)) but don't
+actually care about the scoping of the binding in the tests, you can use Guice's
+`Scopes.NO_SCOPE` to override a specific scope. `NO_SCOPE` is an implementation
+of `Scope` that returns a new instance every time an object is requested.
+
+Example test that binds `BatchScoped` to `NO_SCOPE`:
+
+```java
+import com.google.inject.Scopes;
+
+@RunWith(Junit4.class)
+final class FooTest {
+  static class TestModule extends AbstractModule {
+    @Override
+    protected void configure() {
+      bind(BatchScoped.class).to(Scopes.NO_SCOPE);
+    }
+  }
+}
+```
+
+`BatchScoped` in the above example is a custom
+[scope annotation](CustomScopes#defining-a-scoping-annotation).
