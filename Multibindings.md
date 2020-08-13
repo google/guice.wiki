@@ -150,6 +150,23 @@ Note that this mechanism cannot load or unload plugins while the system is
 running. If you need to hot-swap application components, investigate
 [Guice's OSGi](OSGi).
 
+#### Duplicate elements in `Multibinder`
+
+By default `Multibinder` does not allow duplicates and a `DUPLICATE_ELEMENT`
+error will be thrown when duplicate elements are added to the `Multibinder`. To
+allow duplicates, you can use `permitDuplicates` API on `Multibinder`:
+
+```java
+public class FlickrPluginModule extends AbstractModule {
+  @Override
+  protected void configure() {
+    Multibinder<UriSummarizer> uriBinder =
+        Multibinder.newSetBinder(binder(), UriSummarizer.class);
+    uriBinder.permitDuplicates();
+  }
+}
+```
+
 ### MapBinder
 
 The previous example shows how to bind a `Set<UrlSummarizer>` with multiple
@@ -181,6 +198,46 @@ public class TweetPrettifier {
   }
 }
 ```
+
+#### Duplicate keys in `MapBinder`
+
+Like `Multibinder`, `MapBinder` by default does not allow duplicates and a
+`DUPLICATE_ELEMENT` error will be thrown when duplicate elements are added to
+the `MapBinder`. However, unlike `Multibinder`, the uniqueness requirement is on
+the **key** of the entry and not the value.
+
+To allow duplicates, you can use `permitDuplicates` API on `MapBinder`. When
+there are duplicate keys, the actual value that ends up in the final `Map` is
+unspecified:
+
+```java
+public final class FooModule extends AbstractModule {
+  @Override
+  protected void configure() {
+    MapBinder.newMapBinder(binder(), String.class, String.class)
+        .permitDuplicates();
+  }
+}
+
+public final class BarModule extends AbstractModule {
+  @ProvidesIntoMap
+  @StringKey("letter")
+  String provideKeyValue() {
+    return "a";
+  }
+}
+
+public final class BazModule extends AbstractModule {
+  @ProvidesIntoMap
+  @StringKey("letter")
+  String provideKeyValue() {
+    return "b";
+  }
+}
+```
+
+In the above example, the key `letter` in the final `Map<String, String>` may
+have value `a` or `b`.
 
 ## OptionalBinder
 
