@@ -39,6 +39,10 @@ everything is properly wired up.
 
 ## Method Injection
 
+**WARNING**: Method injection implies that the class being injected into is
+mutable, which should be avoided in general. So prefer
+[constructor injection](#constructor-injection) over method injection.
+
 Guice can inject methods that have the `@Inject` annotation. Dependencies take
 the form of parameters, which the injector resolves before invoking the method.
 Injected methods may have any number of parameters, and the method name does not
@@ -58,6 +62,11 @@ public class PayPalCreditCardProcessor implements CreditCardProcessor {
 ```
 
 ## Field Injection
+
+**WARNING**: Same as [method injection](#method-injection), field injection
+implies that the class being injected into is mutable, which should be avoided
+in general. So prefer [constructor injection](#constructor-injection) over field
+injection.
 
 Guice injects fields with the `@Inject` annotation. This is the most concise
 injection, but the least testable.
