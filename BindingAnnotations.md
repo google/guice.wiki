@@ -6,6 +6,11 @@ To enable this, bindings support an optional *binding annotation*. The
 annotation and type together uniquely identify a binding. This pair is called a
 *key*.
 
+## Defining binding annotations
+
+Binding annotations are Java annotations that are annotated with meta annotation
+`@Qualifier` or `@BindingAnnotation`.
+
 Defining a binding annotation requires two lines of code plus several imports.
 Put this in its own `.java` file or inside the type that it annotates.
 
@@ -21,8 +26,17 @@ import java.lang.annotation.Target;
 import java.lang.annotation.Retention;
 import javax.inject.Qualifier;
 
-@Qualifier @Target({ FIELD, PARAMETER, METHOD }) @Retention(RUNTIME)
+@Qualifier
+@Target({ FIELD, PARAMETER, METHOD })
+@Retention(RUNTIME)
 public @interface PayPal {}
+
+// Older code may still use Guice `BindingAnnotation` in place of the standard
+// `@Qualifier` annotation. New code should use `@Qualifier` instead.
+@BindingAnnotation
+@Target({ FIELD, PARAMETER, METHOD })
+@Retention(RUNTIME)
+public @interface GoogleCheckout {}
 ```
 
 You don't need to understand all of these meta-annotations, but if you're
@@ -35,7 +49,8 @@ curious:
 *   `@Target({FIELD, PARAMETER, METHOD})` is a courtesy to your users. It
     prevents `@PayPal` from accidentally being applied where it serves no
     purpose.
-*   `@Retention(RUNTIME)` makes the annotation available at runtime.
+*   `@Retention(RUNTIME)` makes the annotation available at runtime, which is
+    required in Guice.
 
 To depend on the annotated binding, apply the annotation to the injected
 parameter:
@@ -50,13 +65,26 @@ public class RealBillingService implements BillingService {
   }
 ```
 
-Lastly we create a binding that uses the annotation. This uses the optional
-`annotatedWith` clause in the `bind()` statement:
+Lastly we create a binding that uses the annotation:
 
 ```java
+final class CreditCardProcessorModule extends AbstractModule {
+  @Override
+  protected void configure() {
+    // This uses the optional `annotatedWith` clause in the `bind()` statement
     bind(CreditCardProcessor.class)
         .annotatedWith(PayPal.class)
         .to(PayPalCreditCardProcessor.class);
+  }
+
+  // This uses binding annotation with a @Provides method
+  @Provides
+  @Checkout
+  CreditCardProcessor provideCheckoutProcessor(
+      CheckoutCreditCardProcessor processor) {
+    return processor;
+  }
+}
 ```
 
 ## @Named
@@ -77,9 +105,14 @@ To bind a specific name, use `Names.named()` to create an instance to pass to
 `annotatedWith`:
 
 ```java
-    bind(CreditCardProcessor.class)
-        .annotatedWith(Names.named("Checkout"))
-        .to(CheckoutCreditCardProcessor.class);
+final class CreditCardProcessorModule extends AbstractModule {
+  @Provides
+  @Named("Checkout")
+  CreditCardProcessor provideCheckoutProcessor(
+      CheckoutCreditCardProcessor processor) {
+    return processor;
+  }
+}
 ```
 
 Since the compiler can't check the string, we recommend using `@Named`
