@@ -11,3 +11,6 @@
 *   [Avoid conditional logic in modules](AvoidConditionalLogicInModules)
 *   [Keep constructors as hidden as possible](KeepConstructorsHidden)
 *   [Avoid binding Closable resources](Avoid-Injecting-Closable-Resources)
+
+<!-- TODO(xiaomingjia): Add best practices on avoid using anti-patterns in
+     Guice, such as Modules.override, PrivateModule etc. -->
