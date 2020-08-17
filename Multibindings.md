@@ -221,7 +221,7 @@ public final class FooModule extends AbstractModule {
 
 public final class BarModule extends AbstractModule {
   @ProvidesIntoMap
-  @StringKey("letter")
+  @StringMapKey("letter")
   String provideKeyValue() {
     return "a";
   }
@@ -229,7 +229,7 @@ public final class BarModule extends AbstractModule {
 
 public final class BazModule extends AbstractModule {
   @ProvidesIntoMap
-  @StringKey("letter")
+  @StringMapKey("letter")
   String provideKeyValue() {
     return "b";
   }
