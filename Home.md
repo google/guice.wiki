@@ -1,4 +1,4 @@
-## Overview
+# Overview
 
 Guice is a lightweight
 [dependency injection (DI)](https://en.wikipedia.org/wiki/Dependency_injection)
