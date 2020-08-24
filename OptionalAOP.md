@@ -1,5 +1,4 @@
-
-### Optional AOP
+# Optional AOP
 
 _Building Guice without AOP support_
 

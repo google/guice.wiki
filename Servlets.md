@@ -1,6 +1,6 @@
-_Guice Servlet Extensions_
+# Guice Servlet Extensions
 
-### Introduction
+## Introduction
 
 Guice Servlet provides a complete story for use in web applications and servlet
 containers. Guice's servlet extensions allow you to completely eliminate
@@ -18,7 +18,7 @@ components. Meaning that your servlets and filters benefit from:
 
 While keeping the benefits of the standard servlet lifecycle.
 
-### Getting Started
+## Getting Started
 
 Before you begin, you will require the latest version of the *guice-servlet* jar
 file, which is available along with the full Guice distribution from the

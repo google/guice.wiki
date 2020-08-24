@@ -37,7 +37,7 @@ field or parameter with `@Nullable`.
 ### Note on `null` injected into `@Provides` method
 
 Due to an oversight, Guice allowed `null` to be injected into
-[@Provides methods](ProvidesMethod) in the
+[@Provides methods](ProvidesMethods) in the
 past. When this oversight was fixed, an option to control the enforcement level
 was added to avoid breaking existing code:
 

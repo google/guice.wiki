@@ -16,7 +16,7 @@ supported by other injection frameworks like Dagger.
 
 ### RequestScoped
 
-The [servlet extension](Servlet) includes
+The [servlet extension](Servlets) includes
 additional scopes for web apps such as `@RequestScoped`.
 
 ## Applying Scopes
