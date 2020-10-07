@@ -80,8 +80,6 @@ final class Foo {
 See [Use `@Nullable`](UseNullable) for more
 information.
 
-Note: In Kotlin, you can instead change `Bar` to `Bar?`.
-
 ### Using the wrong `@Nullable` annotation
 
 If you've annotated the parameter as `@Nullable` but are still getting the
