@@ -21,6 +21,7 @@
         *   [Injecting Providers](InjectingProviders)
     *   [AOP](AOP)
     *   [JSR-330](JSR330)
+    *   [Guice in Kotlin](GuiceInKotlin)
 
 *   [Best Practices](BestPractices)
 
