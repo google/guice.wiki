@@ -161,7 +161,7 @@ final class FooTest {
   static class TestModule extends AbstractModule {
     @Override
     protected void configure() {
-      bind(BatchScoped.class).to(Scopes.NO_SCOPE);
+      bindScope(BatchScoped.class, Scopes.NO_SCOPE);
     }
   }
 }
