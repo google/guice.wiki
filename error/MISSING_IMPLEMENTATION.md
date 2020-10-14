@@ -109,7 +109,7 @@ final class FooTest {
 
   @Before
   public void setUp() {
-    // TestDbModule binds Database to a in memory test database.
+    // TestDbModule binds Database to an in-memory test database.
     Guice.createInjector(new TestDbModule()).injectMembers(this);
   }
 
