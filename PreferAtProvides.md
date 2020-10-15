@@ -1,5 +1,4 @@
-### Prefer `@Provides` methods over the binding DSL
-
+# Prefer `@Provides` methods over the binding DSL
 
 Many usages of the DSL are unclear to readers who are not Guice experts. Things
 like scoped bindings behave in ways that are easy to misunderstand where the

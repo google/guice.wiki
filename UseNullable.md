@@ -1,4 +1,4 @@
-# Use @Nullable
+# Use `@Nullable`
 
 To eliminate `NullPointerExceptions` in your codebase, you must be disciplined
 about null references. We've been successful at this by following and enforcing
