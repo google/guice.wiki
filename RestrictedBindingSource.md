@@ -24,7 +24,7 @@ providing them need to be annotated with. For example, this is how you would
 ensure that `@IpAddress Integer` and `RoutingTable` bindings can only be
 provided by `NetworkModule`:
 
-```
+```java
 // Modules annotated with this Permit can provide Network bindings.
 @RestrictedBindingSource.Permit
 @Retention(RetentionPolicy.RUNTIME)
