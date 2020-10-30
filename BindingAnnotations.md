@@ -79,7 +79,7 @@ final class CreditCardProcessorModule extends AbstractModule {
 
   // This uses binding annotation with a @Provides method
   @Provides
-  @Checkout
+  @GoogleCheckout
   CreditCardProcessor provideCheckoutProcessor(
       CheckoutCreditCardProcessor processor) {
     return processor;
