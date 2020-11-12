@@ -66,7 +66,14 @@ private final RoutingModule extends AbstractModule {
   @Provides RoutingTable provideRoutingTable( ... ) { ... }
 }
 
+
 ```
+
+If the restriction is violated, the `explanation` will be included in the error
+message, pointing the user to the correct module to install for providing the
+restricted binding. The explanation will also be included in the error message
+if the restricted binding is [missing](https://github.com/google/guice/wiki/MISSING_IMPLEMENTATION) -
+again pointing the developer to the right module to install.
 
 ## ModuleAnnotatedMethodScanner as a Source of Bindings
 
