@@ -23,6 +23,8 @@
     *   [JSR-330](JSR330)
     *   [Guice in Kotlin](GuiceInKotlin)
 
+*   [Common Guice Errors](Errors)
+
 *   [Best Practices](BestPractices)
 
     *   [Minimize mutability](MinimizeMutability)
