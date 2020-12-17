@@ -15,7 +15,7 @@ public class BillingModule extends AbstractModule {
   }
 
   @Provides
-  TransactionLog provideTransactionLog() {
+  static TransactionLog provideTransactionLog() {
     DatabaseTransactionLog transactionLog = new DatabaseTransactionLog();
     transactionLog.setJdbcUrl("jdbc:mysql://localhost/pizza");
     transactionLog.setThreadPoolSize(30);
@@ -23,6 +23,8 @@ public class BillingModule extends AbstractModule {
   }
 }
 ```
+
+TIP: `@Provides` methods can be static methods or instance methods.
 
 ### With Binding Annotation
 
