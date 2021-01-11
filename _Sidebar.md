@@ -27,18 +27,6 @@
 
 *   [Best Practices](BestPractices)
 
-    *   [Minimize mutability](MinimizeMutability)
-    *   [Inject only direct dependencies](InjectOnlyDirectDependencies)
-    *   [Use the Injector as little as possible (preferably only once)](InjectingTheInjector)
-    *   [Avoid cyclic dependencies](CyclicDependencies)
-    *   [Avoid static state](AvoidStaticState)
-    *   [Use @Nullable](UseNullable)
-    *   [Modules should be fast and side-effect free](ModulesShouldBeFastAndSideEffectFree)
-    *   [Be careful about I/O in Providers](BeCarefulAboutIoInProviders)
-    *   [Avoid conditional logic in modules](AvoidConditionalLogicInModules)
-    *   [Keep constructors as hidden as possible](KeepConstructorsHidden)
-    *   [Avoid binding Closable resources](Avoid-Injecting-Closable-Resources)
-
 *   [Frequently Asked Questions](FrequentlyAskedQuestions)
 
 *   Integration
