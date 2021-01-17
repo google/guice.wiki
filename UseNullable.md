@@ -42,7 +42,8 @@ past. When this oversight was fixed, an option to control the enforcement level
 was added to avoid breaking existing code:
 
 *   `IGNORE`: `null` is allowed to be injected into `@Provides` methods
-*   `WARN`: a warning is logged when `null` is injected into a `@Provies` method
+*   `WARN`: a warning is logged when `null` is injected into a `@Provides`
+    method
 *   `ERROR`: an error is thrown when when `null` is injected into a `@Provides`
     method
 
