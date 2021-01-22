@@ -14,7 +14,7 @@ resolved:
 2.  **Ask a parent injector.** If this injector has a parent injector, ask that
     to resolve the binding. If it succeeds, use that. Otherwise proceed.
 3.  **Ask child injectors.** If any child injector already has this binding,
-    give up. A blacklist of bindings from child injectors is kept so injectors
+    give up. A banned list of bindings from child injectors is kept so injectors
     don't need to maintain references to their child injectors.
 4.  **Handle Provider injections.** If the type is `Provider<T>`, resolve `T`
     instead, using the same binding annotation, if it exists.
