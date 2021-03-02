@@ -52,7 +52,7 @@ Extensions:
 -   Added a mechanism to restrict who can bind types or annotations, to allow
     library authors to control their bindings.
 -   Removed no-aop build variant.
--   Fixed 'illegal reflective access' warnings for AssistedInject.
+-   Fixed 'illegal reflective access' warnings.
 
 ##### Details, per core + extensions
 
