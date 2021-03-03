@@ -55,9 +55,9 @@ public final class NetworkModule extends AbstractModule {
   @Override
   protected void configure() {
     // RoutingModule is permitted to provide the RoutingTable binding because
-    // its parent NetworkModule is annotated with NetworkPermit - ie. it's
-    // enough for any module providing a binding (directly or indirectly) to
-    // have the right permit.
+    // it is installed by NetworkModule, which is annotated with NetworkPermit
+    // - ie. it's enough for any module providing a binding (directly or
+    // indirectly) to have the right permit.
     install(new RoutingModule());
   }
 }
