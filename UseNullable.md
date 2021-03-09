@@ -60,11 +60,11 @@ you can do so by setting the JVM property
 ## Supported `@Nullable` annotations
 
 Guice recognizes any `@Nullable` annotation that targets `ElementType.PARAMETER`
-(for parameters) or `ElementType.FIELD` (for fields), like
-`edu.umd.cs.findbugs.annotations.Nullable` or `javax.annotation.Nullable`.
+(for parameters), `ElementType.FIELD` (for fields), or `TYPE_USE` like
+`edu.umd.cs.findbugs.annotations.Nullable`, `javax.annotation.Nullable` or
+`org.checkerframework.checker.nullness.qual.Nullable`.
 
-Annotations like `org.checkerframework.checker.nullness.qual.Nullable` that
-target `TYPE_USE` and/or `TYPE_PARAMETER` will not work because those are not
-returned by the methods that Guice uses to get the annotations at runtime for
-the nullability checks. So make sure that you are importing the correct
-`@Nullable` when marking a parameter or a field as `@Nullable` in Guice.
+If you've already annotated the injection site with `@Nullable` and still
+getting error then it's likely that you are using a type of `@Nullable`
+annotation that is not supported by Guice. Consider switching to one of the
+supported types.
