@@ -95,7 +95,7 @@ final class RequestHandler {
   }
 
   public FooResponse handleRequest(FooRequest request) {
-    // Validate the request and throw BadRequestExcepiton if request has invalid
+    // Validate the request and throw BadRequestException if request has invalid
     // input, so the call to fooProvider.get() is guaranteed to succeed.
     if (!isValid(request)) {
       throw new BadRequestException("invalid request");
