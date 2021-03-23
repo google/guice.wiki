@@ -1,6 +1,6 @@
 ### Guice 5.0.1
 
-Released February, 26th, 2020.
+Released February, 26th, 2021.
 
 This release contains a [bug fix](https://github.com/google/guice/issues/1496)
 for Guice 5.0.0.
