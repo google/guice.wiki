@@ -46,9 +46,10 @@ curious:
     this is a binding annotation. Guice will produce an error if multiple
     binding annotations are ever applied to the same member. Guice's
     `@BindingAnnotation` is also used for this purpose in older code.
-*   `@Target({FIELD, PARAMETER, METHOD})` is a courtesy to your users. It
-    prevents `@PayPal` from accidentally being applied where it serves no
-    purpose.
+*   The `@Target({FIELD, PARAMETER, METHOD})`
+    [annotation](https://docs.oracle.com/javase/8/docs/api/java/lang/annotation/Target.html)
+    prevents the `@PayPal` annotation from accidentally being applied in places
+    where it serves no purpose.
 *   `@Retention(RUNTIME)` makes the annotation available at runtime, which is
     required in Guice.
 
