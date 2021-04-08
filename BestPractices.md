@@ -13,7 +13,6 @@
 *   [Avoid binding Closable resources](Avoid-Injecting-Closable-Resources)
 *   [Prefer `@Provides` methods over the binding DSL](PreferAtProvides)
 *   [Avoid calling `@Provides` methods and `@Inject` constructors directly](AvoidCallingProvideMethodsAndInjectConstructors)
-*   [A binding annotation's Javadoc should describe the corresponding binding](BindingAnnotationsJavadoc)
 *   [Don't reuse binding annotations (aka `@Qualifiers`)](DontReuseAnnotations)
 *   [Organize modules by feature, not by class type](OrganizeModulesByFeature)
 *   [Document the public bindings provided by modules](DocumentPublicBindings)
