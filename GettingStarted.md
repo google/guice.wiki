@@ -132,14 +132,8 @@ class DemoModule extends AbstractModule {
 }
 ```
 
-`DemoModule` uses two of the supported methods in Guice:
-
-*   [`@Provides` methods](ProvidesMethods)
-
-*   Guice's Domain Specific Language (DSL) using the various [`bind`] methods
-    exposed by `AbstractModule`
-
-[`bind`]: https://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/Binder.html
+`DemoModule` uses the [`@Provides` methods](ProvidesMethods) to specify the
+dependencies.
 
 In a real application, the dependency graph for objects will be much more
 complicated and Guice makes creating complex object easy by creating all the

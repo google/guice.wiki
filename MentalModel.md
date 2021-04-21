@@ -130,7 +130,8 @@ class DemoModule extends AbstractModule {
 }
 ```
 
-*   `Provider<String>` that returns the message "hello world"
+*   `Provider<String>` that calls the `provideMessage` method and returns "hello
+    world"
 *   `Provider<Integer>` that calls the `provideCount` method and returns `3`
 
 ## Guice mental model
@@ -164,7 +165,7 @@ translations, shown using Java 8 syntax for brevity and clarity:
 
 `DemoModule` adds two entries into the Guice map:
 
-*   `@Message String` --> `() -> "hello world"`
+*   `@Message String` --> `() -> DemoModule.provideMessage()`
 *   `@Count Integer` --> `() -> DemoModule.provideCount()`
 
 ### You don't *pull* things out of a map, you *declare* that you need them
