@@ -1,6 +1,7 @@
 
 *   User's Guide
 
+    *   [Overview](index)
     *   [Motivation](Motivation)
     *   [Getting Started](GettingStarted)
     *   [Mental Model](MentalModel)
