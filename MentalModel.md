@@ -15,9 +15,29 @@ including modern Java syntax with annotations, method references, and lambdas,
 as well as knowledge of common object-oriented programming principles and
 patterns.
 
-## Guice keys
+## Guice is a map
 
-Guice uses [`Key`] to identify a dependency that can be resolved.
+Fundamentally, Guice helps you create and retrieve objects for your application
+to use. These objects that your application needs are called **dependencies**.
+
+You can think of Guice as being a map[^guice-map]. Your application code
+declares the dependencies it needs, and Guice fetches them for you from its map.
+Each entry in the "Guice map" has two parts:
+
+*   **Guice key**: a key in the map which is used to fetch a particular value
+    from the map.
+*   **Provider**: a value in the map which is used to create objects for your
+    application.
+
+Guice keys and Providers are explained below.
+
+[^guice-map]: The actual implementation of Guice is far more complicated, but a
+    map is a reasonable approximation for how Guice behaves.
+
+### Guice keys
+
+Guice uses [`Key`] to identify a dependency that can be resolved using the
+"Guice map".
 
 [`Key`]: https://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/Key.html
 
@@ -88,12 +108,12 @@ MultilingualGreeter greeter = new MultilingualGreeter(english, spanish);
 To summarize: **Guice `Key` is a type combined with an optional binding
 annotation used to identify dependencies.**
 
-## Guice `Provider`
+### Guice `Provider`s
 
 Guice uses
 [`Provider`](https://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/Provider.html)
-to represent factories that are capable of creating objects to satisfy
-dependency requirements.
+to represent factories in the "Guice map" that are capable of creating objects
+to satisfy dependencies.
 
 `Provider` is an interface with a single method:
 
@@ -134,21 +154,25 @@ class DemoModule extends AbstractModule {
     world"
 *   `Provider<Integer>` that calls the `provideCount` method and returns `3`
 
-## Guice mental model
+## Using Guice
 
-A good way to think about Guice is to **imagine it as a big map of `Map<Key<?>,
-Provider<?>>`** (Of course, that's not type safe because the two wildcard
-generics won't match. This is a simplified mental model, not a rigorous
-implementation.)
+There are two parts to using Guice:
 
-Like `Provider`s, most applications do not create `Key` directly but rather use
-`Module`s to configure the mapping from `Key` to `Provider`.
+1.  **Configuration**: your application adds things into the "Guice map".
+1.  **Injection**: your application asks Guice to create and retrieve objects
+    from the map.
 
-### Modules add things into the map
+Configuration and injection are explained below.
 
-Modules exist as bundles of configuration logic that just add things into the
-Guice map. There are two ways to do this: either using method annotations like
-`@Provides`, or by using the Guice Domain Specific Language (DSL).
+### Configuration
+
+Guice maps are configured using Guice modules (and
+[Just-In-Time bindings](JustInTimeBindings.md)). A **Guice module** is a unit of
+configuration logic that adds things into the Guice map. There are two ways to
+do this:
+
+*   Adding method annotations like `@Provides`
+*   Using the Guice Domain Specific Language (DSL).
 
 Conceptually, these APIs simply provide ways to manipulate the Guice map. The
 manipulations they do are pretty straightforward. Here are some example
@@ -168,12 +192,13 @@ translations, shown using Java 8 syntax for brevity and clarity:
 *   `@Message String` --> `() -> DemoModule.provideMessage()`
 *   `@Count Integer` --> `() -> DemoModule.provideCount()`
 
-### You don't *pull* things out of a map, you *declare* that you need them
+### Injection
 
-This is the essence of dependency injection. If you need something, you don't go
-out and get it from somewhere, or even ask a class to return you something.
-Instead, you simply declare that you can't do your work without it, and rely on
-someone else to give you what you need.
+You don't *pull* things out of a map, you *declare* that you need them. This is
+the essence of dependency injection. If you need something, you don't go out and
+get it from somewhere, or even ask a class to return you something. Instead, you
+simply declare that you can't do your work without it, and rely on Guice to give
+you what you need.
 
 This model is backwards from how most people think about code: it's a more
 *declarative* model rather than an *imperative* one. This is why dependency
@@ -210,11 +235,12 @@ This example is intentionally the same as the example `Foo` class from
 only the `@Inject` annotation on the constructor, which marks the constructor as
 being available for Guice to use.
 
-### Dependencies form a graph
+## Dependencies form a graph
 
-When injecting a thing that has dependencies, Guice recursively injects the
-dependencies. You can imagine that in order to inject an instance of `Foo` as
-shown above, Guice creates `Provider` implementations that look like these:
+When injecting a thing that has dependencies of its own, Guice recursively
+injects the dependencies. You can imagine that in order to inject an instance of
+`Foo` as shown above, Guice creates `Provider` implementations that look like
+these:
 
 ```java
 class FooProvider implements Provider<Foo> {
@@ -246,10 +272,6 @@ A Guice `Injector` object represents the entire dependency graph. To create an
 any "dangling" nodes where a dependency is needed but not provided.[^3] If the
 graph is invalid for any reason, Guice throws a `CreationException` that
 describes what went wrong.
-
-Usually, a `CreationException` just means that you're trying to use something
-(like a `Database`), but you forgot to include the module that provides it.
-Other times, it can mean that you mistyped something.
 
 [^3]: The reverse case is not an error: it's fine to provide something even if
     nothing ever uses it—it's just dead code in that case. That said, just
