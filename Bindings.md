@@ -2,10 +2,9 @@
 
 _Overview of bindings in Guice_
 
-The injector's job is to assemble graphs of objects. You request an instance of
-a given type, and it figures out what to build, resolves dependencies, and wires
-everything together. To specify how dependencies are resolved, configure your
-injector with bindings.
+A **binding** is an object that corresponds to an entry in the
+[Guice map](MentalModel.md). You add new entries into the Guice map by creating
+bindings.
 
 ## Creating Bindings
 
