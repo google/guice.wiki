@@ -50,7 +50,7 @@ Custom scope implementations must be
 in the injector, so make sure that you've done so if you get a `SCOPE_NOT_FOUND`
 error.
 
-**Exmaple:**
+**Example:**
 
 ```java {.bad}
 final class ApplicationModule extends AbstractModule {
