@@ -153,8 +153,11 @@ running. If you need to hot-swap application components, investigate
 #### Duplicate elements in `Multibinder`
 
 By default `Multibinder` does not allow duplicates and a `DUPLICATE_ELEMENT`
-error will be thrown when duplicate elements are added to the `Multibinder`. To
-allow duplicates, you can use `permitDuplicates` API on `Multibinder`:
+error will be thrown when duplicate elements are added to the `Multibinder`.
+Note that Guice itself deduplicates if you bind the same constant value twice,
+this error is only thrown if a duplicate is encountered during provisioning,
+e.g. when two providers return the same value. To allow duplicates, you can use
+`permitDuplicates` API on `Multibinder`:
 
 ```java
 public class FlickrPluginModule extends AbstractModule {
