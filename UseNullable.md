@@ -4,7 +4,7 @@ To eliminate `NullPointerExceptions` in your codebase, you must be disciplined
 about null references. We've been successful at this by following and enforcing
 a simple rule:
 
-**Every parameter is non-null unless explicitly specified.**
+**Every injected parameter is non-null unless explicitly specified.**
 
 The
 [Guava: Google Core Libraries for Java](http://code.google.com/p/guava-libraries/)
@@ -29,10 +29,12 @@ public class Person {
 
 ## Guice forbids `null` by default
 
-Guice will refuse to inject `null` and throw a `ProvisionException` with
+Guice checks for nulls during injection - not during the creation of the
+injector. So if something tries to supply `null` for an object, Guice will
+refuse to inject it and throw a
 [`NULL_INJECTED_INTO_NON_NULLABLE`](NULL_INJECTED_INTO_NON_NULLABLE)
-error instead. If `null` is permissible by your class, you can annotate the
-field or parameter with `@Nullable`.
+`ProvisionException` error instead. If `null` is permissible by your class, you
+can annotate the field or parameter with `@Nullable`.
 
 ### Note on `null` injected into `@Provides` method
 
