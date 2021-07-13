@@ -78,8 +78,9 @@ Tests often create a different and smaller injector that only contains a subset
 of all the bindings that exist in a production injector. So you may run into
 `MISSING_IMPLEMENTATION` errors in your test if the test injector is missing
 bindings supplied by modules that are only installed in the production injector.
-Guice makes it easy to swap out dependencies for fake implementations or mocks,
-so make sure all the necessary bindings are installed in the test injector.
+You can fix this issue by installing the missing binding, using either the
+production implementation or a fake. Guice makes it easy to swap out
+dependencies for fake implementations or mocks.
 
 TIP: [BoundFields](BoundFields) make it
 easy to bind fake implementations and mocks in tests.
