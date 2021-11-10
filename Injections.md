@@ -20,7 +20,7 @@ public class RealBillingService implements BillingService {
   private final TransactionLog transactionLogProvider;
 
   @Inject
-  public RealBillingService(CreditCardProcessor processorProvider,
+  RealBillingService(CreditCardProcessor processorProvider,
       TransactionLog transactionLogProvider) {
     this.processorProvider = processorProvider;
     this.transactionLogProvider = transactionLogProvider;
