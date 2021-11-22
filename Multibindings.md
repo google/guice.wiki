@@ -56,7 +56,7 @@ implementation that shortens Flickr photo URLs:
 ```java
 class FlickrPhotoSummarizer implements UriSummarizer {
   private static final Pattern PHOTO_PATTERN
-      = Pattern.compile("http://www\.flickr\.com/photos/[^/]+/(\d+)/");
+      = Pattern.compile("http://www\\.flickr\\.com/photos/[^/]+/(\\d+)/");
 
   public String summarize(URI uri) {
     Matcher matcher = PHOTO_PATTERN.matcher(uri.toString());
