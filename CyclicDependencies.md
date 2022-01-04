@@ -20,9 +20,9 @@ public class Store {
 }
 
 public class Boss {
-  private final Clerk Clerk;
-  @Inject public Boss(Clerk Clerk) {
-    this.Clerk = Clerk;
+  private final Clerk clerk;
+  @Inject public Boss(Clerk clerk) {
+    this.clerk = clerk;
   }
 }
 
