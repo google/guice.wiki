@@ -149,7 +149,7 @@ a new `Store`, which will construct a new `Boss`, which will construct a new
 ### Use factory methods to tie two objects together
 
 When your dependencies are tied together a bit closer, untangling them with the
-above methods don't work. Situations like this come up when using something like
+above methods won't work. Situations like this come up when using something like
 a [View/Presenter](https://en.wikipedia.org/wiki/Model-view-presenter) paradigm:
 
 ```java
