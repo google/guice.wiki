@@ -1,6 +1,6 @@
 ### Guice 5.1.0
 
-Released Jan, 24th, 2021.
+Released Jan, 24th, 2022.
 
 #### Maven
 
