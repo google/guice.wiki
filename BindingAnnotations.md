@@ -107,11 +107,11 @@ To bind a specific name, use `Names.named()` to create an instance to pass to
 
 ```java
 final class CreditCardProcessorModule extends AbstractModule {
-  @Provides
-  @Named("Checkout")
-  CreditCardProcessor provideCheckoutProcessor(
-      CheckoutCreditCardProcessor processor) {
-    return processor;
+  @Override
+  protected void configure() {
+    bind(CreditCardProcessor.class)
+      .annotatedWith(Names.named("Checkout"))
+      .to(CheckoutCreditCardProcessor.class);
   }
 }
 ```
