@@ -97,8 +97,8 @@ TIP: [BoundFields](BoundFields) make it
 easy to bind fake implementations and mocks in tests.
 
 **Example:**
-```java
 
+```java
 // Given a class Foo that requires the @Production Database...
 class Foo {
   @Inject
