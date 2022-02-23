@@ -18,6 +18,17 @@ To fix this, update your code to inject the correct object.
 
 **Example:**
 
+```java
+// Given a module that binds `@Production Database`:
+class DatabaseModule extends AbstractModule {
+  @Provides
+  @Production
+  Database provideDatabase() {
+    return new RealDatabase();
+  }
+}
+```
+
 ```java {.bad}
 // Incorrect
 final class Foo {
@@ -86,10 +97,28 @@ TIP: [BoundFields](BoundFields) make it
 easy to bind fake implementations and mocks in tests.
 
 **Example:**
+```java
+
+// Given a class Foo that requires the @Production Database...
+class Foo {
+  @Inject
+  Foo(@Production Database db) { ... }
+}
+
+// And a test helper module that binds the database to an in-memory instance
+class TestDbModule {
+  @Provides
+  @Production
+  Database provideDatabase() {
+    return new InMemoryDatabase();
+
+  }
+}
+```
 
 ```java {.bad}
 final class FooTest {
-  @Inject private Foo foo; // Foo requires Database binding
+  @Inject private Foo foo; // Foo requires the Database binding
 
   @Before
   public void setUp() {
@@ -106,11 +135,12 @@ final class FooTest {
 
 ```java {.good}
 final class FooTest {
-  @Inject private Foo foo;
+  @Inject private Foo foo; // Foo requires the Database binding
 
   @Before
   public void setUp() {
-    // TestDbModule binds Database to an in-memory test database.
+    // TestDbModule binds Database to an in-memory test database,
+    // which Foo will use.
     Guice.createInjector(new TestDbModule()).injectMembers(this);
   }
 
