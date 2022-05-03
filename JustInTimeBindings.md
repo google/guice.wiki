@@ -3,7 +3,7 @@
 _Bindings that are created automatically by Guice_
 
 When the injector needs an instance of a type, it needs a binding. The bindings
-in a modules are called *explicit bindings*, and the injector uses them whenever
+in modules are called *explicit bindings*, and the injector uses them whenever
 they're available. If a type is needed but there isn't an explicit binding, the
 injector will attempt to create a *Just-In-Time binding*. These are also known
 as *JIT bindings* or *implicit bindings*.
