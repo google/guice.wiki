@@ -12,7 +12,8 @@ To create bindings, extend `AbstractModule` and override its `configure` method.
 In the method body, call `bind()` to specify each binding. These methods are
 type checked so the compiler can report errors if you use the wrong types. Once
 you've created your modules, pass them as arguments to `Guice.createInjector()`
-to build an injector.
+to build an injector, which can then be used to
+[bootstrap your application](GettingStarted.md#guice-injectors).
 
 Use modules to create [linked bindings](LinkedBindings),
 [instance bindings](InstanceBindings), [@Provides methods](ProvidesMethods),
