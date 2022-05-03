@@ -2,7 +2,8 @@
 
 _More bindings that you can use_
 
-**NOTE**: It's very rare that you'd need to use those built-in bindings.
+**WARNING**: You should avoid using these built-in bindings except `Provider`
+bindings.
 
 Alongside explicit and [just-in-time bindings](JustInTimeBindings) additional
 bindings are automatically included in the injector. Only the injector can
