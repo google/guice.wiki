@@ -20,7 +20,11 @@ import javax.annotation.Nullable;
 public class Person {
   ...
 
-  public Person(String firstName, String lastName, @Nullable Phone phone) {
+  @Inject
+  public Person(
+    @FirstName String firstName,
+    @LastName String lastName,
+    @Nullable Phone phone) {
     this.firstName = checkNotNull(firstName, "firstName");
     this.lastName = checkNotNull(lastName, "lastName");
     this.phone = phone;
