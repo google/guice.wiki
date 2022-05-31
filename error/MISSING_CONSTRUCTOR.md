@@ -17,7 +17,7 @@ See [`@Inject` constructor][injectable-constructor] documentation.
 ### Missing no-arg constructor {.missing-no-arg}
 
 This usually happens when a class is not designed to work with Guice and has
-constructors that takes one or more arguments but not annotated with `@Inject`.
+constructors that take one or more arguments but not annotated with `@Inject`.
 
 **Example:**
 
