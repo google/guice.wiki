@@ -6,7 +6,7 @@ the same annotations. E.g. `@ServerName String` and `@ServerName CharSequence`.
 That said, most binding annotations should only qualify one binding. And you
 should definitely not reuse a binding annotation for *unrelated* bindings.
 
-When in doubt, don't reuse annotations: creating one is straightfoward!
+When in doubt, don't reuse annotations: creating one is straightforward!
 
 To avoid some boilerplate, sometimes it makes sense to use annotation parameters
 to create distinct annotation instances from a single declaration. For example:
