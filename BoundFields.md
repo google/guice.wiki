@@ -78,7 +78,7 @@ This binding occurrs under the following rules:
 *   If a
     [BindingAnnotation](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/BindingAnnotation.html)
     or
-    [Qualifier](http://atinject.googlecode.com/svn/trunk/javadoc/javax/inject/Qualifier.html)
+    [Qualifier](http://javax-inject.github.io/javax-inject/api/javax/inject/Qualifier.html)
     is present on the field, that field will be bound using that annotation via
     [annotatedWith](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/binder/AnnotatedBindingBuilder.html).
     For example,
@@ -86,7 +86,7 @@ This binding occurrs under the following rules:
     It is an error to supply more than one
     [BindingAnnotation](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/BindingAnnotation.html)
     or
-    [Qualifier](http://atinject.googlecode.com/svn/trunk/javadoc/javax/inject/Qualifier.html).
+    [Qualifier](http://javax-inject.github.io/javax-inject/api/javax/inject/Qualifier.html).
 *   If the field is of type
     [Provider](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/Provider.html),
     the field's value will be bound as a provider using
