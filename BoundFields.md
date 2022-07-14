@@ -82,7 +82,7 @@ This binding occurrs under the following rules:
     is present on the field, that field will be bound using that annotation via
     [annotatedWith](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/binder/AnnotatedBindingBuilder.html).
     For example,
-    `bind(Foo.class).annotatedWith(BarAnnotation.class).toInstance(theValue)`.
+    `bind(Bar.class).annotatedWith(BarAnnotation.class).toInstance(theValue)`.
     It is an error to supply more than one
     [BindingAnnotation](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/BindingAnnotation.html)
     or
