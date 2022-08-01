@@ -68,7 +68,7 @@ public class TestFoo {
 }
 ```
 
-This binding occurrs under the following rules:
+This binding occurs under the following rules:
 
 *   For each `@Bind` annotated field of an object and its superclasses, this
     module will bind that field's type to that field's value at injector
