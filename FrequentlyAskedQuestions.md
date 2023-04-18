@@ -93,11 +93,10 @@ This is commonly called the "robot legs" problem: How to create a robot with a
 two `Leg` objects, the left one injected with a `LeftFoot`, and the right one
 with a `RightFoot`. But only one `Leg` class that's reused in both contexts.
 
-There's a
-[PrivateModules solution](http://docs.google.com/Doc?id=dhfm3hw2_51d2tmv6pc). It
-uses two separate private modules, a `@Left` one and an `@Right` one. Each has a
-binding for the unannotated `Foot.class` and `Leg.class`, and exposes a binding
-for the annotated `Leg.class`:
+There's a PrivateModules solution that uses two separate private modules, a
+`@Left` one and an `@Right` one. Each has a binding for the unannotated
+`Foot.class` and `Leg.class`, and exposes a binding for the annotated
+`Leg.class`:
 
 ```java
 class LegModule extends PrivateModule {
