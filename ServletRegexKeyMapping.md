@@ -45,9 +45,10 @@ annotation:
       filter("/*").through(Key.get(Filter.class, Fave.class));
 ```
 
-Where `Filter.class` refers to the Servlet API interface `javax.servlet.Filter`
-and `Fave.class` is a custom binding annotation. Elsewhere (in one of your own
-modules) you can bind this filter's implementation:
+Where `Filter.class` refers to the Servlet API interface
+`jakarta.servlet.Filter` and `Fave.class` is a custom binding annotation.
+Elsewhere (in one of your own modules) you can bind this filter's
+implementation:
 
 ```java
    bind(Filter.class).annotatedWith(Fave.class).to(MyFilterImpl.class);

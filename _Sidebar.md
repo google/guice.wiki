@@ -69,6 +69,8 @@
     *   [Spring Comparison](SpringComparison)
 
 *   Releases
+    *   [Guice 7.0.0](Guice700)
+    *   [Guice 6.0.0](Guice600)
     *   [Guice 5.1.0](Guice510)
     *   [Guice 5.0.1](Guice501)
     *   [Guice 5.0.0](Guice500)

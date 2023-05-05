@@ -1,4 +1,4 @@
-_Using Guice Servlet and Binding Language_
+*Using Guice Servlet and Binding Language*
 
 ### Installing a Servlet Module
 
@@ -80,12 +80,12 @@ This will route every incoming request through `MyFilter`, and then continue to
 any other matching filters before finally being dispatched to a servlet for
 processing.
 
-_Note: Every servlet (or filter) is required to be a `@Singleton`. If you cannot
+*Note: Every servlet (or filter) is required to be a `@Singleton`. If you cannot
 annotate the class directly, you must bind it using
 `bind(..).in(Singleton.class)`, separate to the `filter()` or `servlet()` rules.
 Mapping under any other scope is an error. This is to maintain consistency with
 the Servlet specification. Guice Servlet does not support the deprecated
-`SingleThreadModel`._
+`SingleThreadModel`.*
 
 ### Available Injections
 
@@ -192,7 +192,7 @@ call `Provider.get()` on any `RequestScoped` dependency only after the request
 is received (typically it its `service()` method.
 
 The most common way to seed a value within `RequestScope` is to add a
-<a href="http://download.oracle.com/docs/cd/E17802_01/products/products/servlet/2.3/javadoc/javax/servlet/Filter.html">Filter</a>
+<a href="https://jakarta.ee/specifications/platform/10/apidocs/jakarta/servlet/filter">Filter</a>
 in front of your servlet. This filter should seed the scope by adding the value
 as a request attribute.
 

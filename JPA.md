@@ -31,7 +31,7 @@ databases). Here is an example of a simple JPA configuration:
 
   <!-- A JPA Persistence Unit -->
   <persistence-unit name="myFirstJpaUnit" transaction-type="RESOURCE_LOCAL">
-    <provider>org.hibernate.ejb.HibernatePersistence</provider>
+    <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
     <!-- JPA entities must be registered here -->
     <class>com.wideplay.warp.jpa.JpaTestEntity</class>
@@ -89,7 +89,7 @@ Once you have the injector created, you can freely inject and use an
 
 ```java
 import com.google.inject.persist.Transactional;
-import javax.persistence.EntityManager;
+import jakarta.persistence.EntityManager;
 
 public class MyService {
   @Inject EntityManager em;

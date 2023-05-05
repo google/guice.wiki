@@ -1,4 +1,4 @@
-_Using Guice in an OSGi container_
+*Using Guice in an OSGi container*
 
 ### OSGi
 
@@ -24,7 +24,7 @@ needing the peaberry extension.
 
 ##### What are the benefits of peaberry?
 
-peaberry exposes a fluent API to publish and consume _dynamic services_. It
+peaberry exposes a fluent API to publish and consume *dynamic services*. It
 provides integration with the OSGi service registry out of the box and has
 plug-in support for other registry-based service frameworks. Think of peaberry
 as the equivalent of [Spring Dynamic-Modules](http://www.springsource.org/osgi),
@@ -35,7 +35,7 @@ With peaberry you can inject OSGi services just like any other Guice binding.
 The bindings remain valid and transparently continue to work as services are
 updated. You can inject `Export` handles that let you publish and unpublish
 instances (or bound types) as OSGi services. You can even use a form of
-_outjection_ to watch for changes in injected services.
+*outjection* to watch for changes in injected services.
 
 Last, but definitely not least, peaberry brings OSGi service support to your
 existing Guice application without introducing any OSGi specific types. You can
@@ -52,7 +52,7 @@ will be isolated from one another. The client classloader will only see its own
 types and imports, while Guice will only see its own types and imports.
 
 To support AOP in OSGi without requiring clients to know about AOP internals, or
-vice-versa, Guice automatically creates and manages _bridge_ classloaders that
+vice-versa, Guice automatically creates and manages *bridge* classloaders that
 bridge between client and Guice classloaders. The bridge classloaders also
 support eager unloading of proxy classes, which reduces the potential for memory
 leaks when reloading bundles.
@@ -60,16 +60,11 @@ leaks when reloading bundles.
 This is only possible when the types involved are *not package-private* (because
 by definition package-private types are not visible from other classloaders). If
 you attempt to use AOP on package-private types while running inside an OSGi
-container you will see the following exception:
-
-```java
- ClassNotFoundException: com.google.inject.internal.cglib.core.ReflectUtils
-```
-
-because bridging wasn't possible. If you need to use AOP with package-private
-types or methods in OSGi then you can always put Guice and the AOP Alliance JAR
-on the main classpath and use the `org.osgi.framework.bootdelegation` property
-to expose the Guice packages, like so:
+container you may see an exception because bridging wasn't possible. If you need
+to use AOP with package-private types or methods in OSGi then you can always put
+Guice and the AOP Alliance JAR on the main classpath and use the
+`org.osgi.framework.bootdelegation` property to expose the Guice packages, like
+so:
 
 ```txt
  "-Dorg.osgi.framework.bootdelegation=org.aopalliance.*,com.google.inject.*"
