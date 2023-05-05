@@ -185,5 +185,5 @@ to true.
 
 ###### Struts2
 
-    Guice 7.0+ does not include the struts2 extension, because struts2 does not
-    support the `jakarta.servlet` namespace.
+Guice 7.0+ does not include the struts2 extension, because struts2 does not
+support the `jakarta.servlet` namespace.
