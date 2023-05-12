@@ -10,7 +10,7 @@ Guice:
 <dependency>
   <groupId>com.google.inject</groupId>
   <artifactId>guice</artifactId>
-  <version>6.0.0-rc2</version>
+  <version>6.0.0</version>
 </dependency>
 ```
 
@@ -20,22 +20,22 @@ Extensions:
 <dependency>
   <groupId>com.google.inject.extensions</groupId>
   <artifactId>guice-${extension}</artifactId>
-  <version>6.0.0-rc2</version>
+  <version>6.0.0</version>
 </dependency>
 ```
 
 #### Downloads
 
 *   Guice:
-    [guice-6.0.0-rc2.jar](http://search.maven.org/remotecontent?filepath=com/google/inject/guice/6.0.0-rc2/guice-6.0.0-rc2.jar)
+    [guice-6.0.0.jar](http://search.maven.org/remotecontent?filepath=com/google/inject/guice/6.0.0/guice-6.0.0.jar)
 *   Guice extensions are all directly downloadable
-    [from this search page](https://search.maven.org/search?q=g:com.google.inject.extensions%20AND%20v:6.0.0-rc2).
+    [from this search page](https://search.maven.org/search?q=g:com.google.inject.extensions%20AND%20v:6.0.0).
     Just click on the "jar" link for the appropriate extension.
 
 #### Docs
 
-*   [API documentation](https://google.github.io/guice/api-docs/6.0.0-rc2/javadoc/index.html)
-*   [API Changes from 5.1.0 to 6.0.0-rc2, by JDiff](http://google.github.io/guice/api-docs/6.0.0-rc2/api-diffs/index.html)
+*   [API documentation](https://google.github.io/guice/api-docs/6.0.0/javadoc/index.html)
+*   [API Changes from 5.1.0 to 6.0.0, by JDiff](http://google.github.io/guice/api-docs/6.0.0/api-diffs/index.html)
 
 #### Changes since Guice 5.1.0
 
@@ -78,21 +78,21 @@ can be used to workaround the `toProvider` issue.
 3.  Change the provider implementations to instead be `@Provides` methods, or
     add a wrapper `@Provides` method that delegates to the actual provider.
 4.  Call `bind(..).toProvider(Providers.guicify(myJakartaProvider))`. The
-    [guicify](https://google.github.io/guice/api-docs/6.0.0-rc2/javadoc/com/google/inject/util/Providers.html#guicify\(jakarta.inject.Provider\))
+    [guicify](https://google.github.io/guice/api-docs/6.0.0/javadoc/com/google/inject/util/Providers.html#guicify\(jakarta.inject.Provider\))
     method will adapt a jakarta provider instance to a
     `com.google.inject.Provider`. This only works if binding a Provider
     *instance*. It will not work for binding provider classes, type literals, or
     keys. If using this approach, it's best to revert the `guicify` calls when
     later updating to Guice 7.0, because they otherwise mask the actual provider
     implementation (which can be accessed through the Guice SPI's
-    [`ProviderInstanceBinding.getUserSuppliedProvider`](https://google.github.io/guice/api-docs/6.0.0-rc2/javadoc/com/google/inject/spi/ProviderInstanceBinding.html#getUserSuppliedProvider\(\))).
+    [`ProviderInstanceBinding.getUserSuppliedProvider`](https://google.github.io/guice/api-docs/6.0.0/javadoc/com/google/inject/spi/ProviderInstanceBinding.html#getUserSuppliedProvider\(\))).
 
 Note that even though Guice 6.0's `toProvider` methods don't support jakarta
 providers, Guice 6.0 *can inject* `jakarta.inject.Provider`.
 
 ##### Details
 
-See https://github.com/google/guice/compare/5.1.0...6.0.0-rc2 for a complete
+See https://github.com/google/guice/compare/5.1.0...6.0.0 for a complete
 list of changes.
 
 ###### Guice Core
@@ -160,6 +160,9 @@ list of changes.
     ([#1716](https://github.com/google/guice/issues/1716),
     [#1177](https://github.com/google/guice/issues/1177), by
     [@kashike](https://github.com/kashike))
+*   Mark the error_prone_annotations dependency as optional.
+    ([#1739](https://github.com/google/guice/issues/1739), by
+    [@HannesWell](https://github.com/HannesWell))
 
 ###### Servlet
 
@@ -174,11 +177,11 @@ Persist had a number of changes, some of which are backwards incompatible.
 Notably: injection of `EntityManager` no longer implicitly starts a unit of work
 (because this led to leaks). Users can opt-in to the legacy behavior by
 constructing the
-[`JpaPersistModule`](https://google.github.io/guice/api-docs/6.0.0-rc2/javadoc/com/google/inject/persist/jpa/JpaPersistModule.html#%3Cinit%3E\(java.lang.String,com.google.inject.persist.jpa.JpaPersistOptions\))
+[`JpaPersistModule`](https://google.github.io/guice/api-docs/6.0.0/javadoc/com/google/inject/persist/jpa/JpaPersistModule.html#%3Cinit%3E\(java.lang.String,com.google.inject.persist.jpa.JpaPersistOptions\))
 with a
-[`JpaPersistOptions`](https://google.github.io/guice/api-docs/6.0.0-rc2/javadoc/com/google/inject/persist/jpa/JpaPersistOptions.html)
+[`JpaPersistOptions`](https://google.github.io/guice/api-docs/6.0.0/javadoc/com/google/inject/persist/jpa/JpaPersistOptions.html)
 that sets
-[`setAutoBeginWorkOnEntityManagerCreation`](https://google.github.io/guice/api-docs/6.0.0-rc2/javadoc/com/google/inject/persist/jpa/JpaPersistOptions.Builder.html#setAutoBeginWorkOnEntityManagerCreation\(boolean\))
+[`setAutoBeginWorkOnEntityManagerCreation`](https://google.github.io/guice/api-docs/6.0.0/javadoc/com/google/inject/persist/jpa/JpaPersistOptions.Builder.html#setAutoBeginWorkOnEntityManagerCreation\(boolean\))
 to true.
 
 *   EntityManager provisioning no longer automatically starts a unit of work.

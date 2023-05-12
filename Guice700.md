@@ -10,7 +10,7 @@ Guice:
 <dependency>
   <groupId>com.google.inject</groupId>
   <artifactId>guice</artifactId>
-  <version>7.0.0-rc1</version>
+  <version>7.0.0</version>
 </dependency>
 ```
 
@@ -20,22 +20,22 @@ Extensions:
 <dependency>
   <groupId>com.google.inject.extensions</groupId>
   <artifactId>guice-${extension}</artifactId>
-  <version>7.0.0-rc1</version>
+  <version>7.0.0</version>
 </dependency>
 ```
 
 #### Downloads
 
 *   Guice:
-    [guice-7.0.0-rc1.jar](http://search.maven.org/remotecontent?filepath=com/google/inject/guice/7.0.0-rc1/guice-7.0.0-rc1.jar)
+    [guice-7.0.0.jar](http://search.maven.org/remotecontent?filepath=com/google/inject/guice/7.0.0/guice-7.0.0.jar)
 *   Guice extensions are all directly downloadable
-    [from this search page](https://search.maven.org/search?q=g:com.google.inject.extensions%20AND%20v:7.0.0-rc1).
+    [from this search page](https://search.maven.org/search?q=g:com.google.inject.extensions%20AND%20v:7.0.0).
     Just click on the "jar" link for the appropriate extension.
 
 #### Docs
 
-*   [API documentation](https://google.github.io/guice/api-docs/7.0.0-rc1/javadoc/index.html)
-*   [API Changes from 5.1.0 to 7.0.0-rc1, by JDiff](http://google.github.io/guice/api-docs/7.0.0-rc1/api-diffs/index.html)
+*   [API documentation](https://google.github.io/guice/api-docs/7.0.0/javadoc/index.html)
+*   [API Changes from 5.1.0 to 7.0.0, by JDiff](http://google.github.io/guice/api-docs/7.0.0/api-diffs/index.html)
 
 #### Changes since Guice 5.1.0
 
@@ -72,8 +72,8 @@ Guice 6.0 & Guice 7.0 are identical except for the namespaces they support
 changelog from 5.1.0 (not from 6.0.0) to see the meaningful differences since
 the last release.
 
-See https://github.com/google/guice/compare/5.1.0...7.0.0-rc1 for a complete
-list of changes.
+See https://github.com/google/guice/compare/5.1.0...7.0.0 for a complete list of
+changes.
 
 ###### Guice Core
 
@@ -140,6 +140,9 @@ list of changes.
     ([#1716](https://github.com/google/guice/issues/1716),
     [#1177](https://github.com/google/guice/issues/1177), by
     [@kashike](https://github.com/kashike))
+*   Mark the error_prone_annotations dependency as optional.
+    ([#1739](https://github.com/google/guice/issues/1739), by
+    [@HannesWell](https://github.com/HannesWell))
 
 ###### Servlet
 
@@ -154,11 +157,11 @@ Persist had a number of changes, some of which are backwards incompatible.
 Notably: injection of `EntityManager` no longer implicitly starts a unit of work
 (because this led to leaks). Users can opt-in to the legacy behavior by
 constructing the
-[`JpaPersistModule`](https://google.github.io/guice/api-docs/6.0.0-rc2/javadoc/com/google/inject/persist/jpa/JpaPersistModule.html#%3Cinit%3E\(java.lang.String,com.google.inject.persist.jpa.JpaPersistOptions\))
+[`JpaPersistModule`](https://google.github.io/guice/api-docs/7.0.0/javadoc/com/google/inject/persist/jpa/JpaPersistModule.html#%3Cinit%3E\(java.lang.String,com.google.inject.persist.jpa.JpaPersistOptions\))
 with a
-[`JpaPersistOptions`](https://google.github.io/guice/api-docs/6.0.0-rc2/javadoc/com/google/inject/persist/jpa/JpaPersistOptions.html)
+[`JpaPersistOptions`](https://google.github.io/guice/api-docs/7.0.0/javadoc/com/google/inject/persist/jpa/JpaPersistOptions.html)
 that sets
-[`setAutoBeginWorkOnEntityManagerCreation`](https://google.github.io/guice/api-docs/6.0.0-rc2/javadoc/com/google/inject/persist/jpa/JpaPersistOptions.Builder.html#setAutoBeginWorkOnEntityManagerCreation\(boolean\))
+[`setAutoBeginWorkOnEntityManagerCreation`](https://google.github.io/guice/api-docs/7.0.0/javadoc/com/google/inject/persist/jpa/JpaPersistOptions.Builder.html#setAutoBeginWorkOnEntityManagerCreation\(boolean\))
 to true.
 
 *   EntityManager provisioning no longer automatically starts a unit of work.
