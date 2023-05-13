@@ -1,6 +1,6 @@
 ### Guice 7.0.0
 
-Pre-release rc1 released May 4th, 2023.
+Released May 12th, 2023.
 
 #### Maven
 
