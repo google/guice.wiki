@@ -6,16 +6,14 @@ a simple rule:
 
 **Every injected parameter is non-null unless explicitly specified.**
 
-The
 [Guava: Google Core Libraries for Java](http://code.google.com/p/guava-libraries/)
-and [JSR-305](https://github.com/amaembo/jsr-305) have simple APIs to get a
-nulls under control. `Preconditions.checkNotNull` can be used to fast-fail if a
-null reference is found, and `@Nullable` can be used to annotate a parameter
-that permits the `null` value:
+has simple APIs to get a nulls under control. `Preconditions.checkNotNull` can
+be used to fast-fail if a null reference is found. Guice takes this a step
+further by requiring all injected values to be non-null unless annotated as
+`@Nullable`.
 
 ```java
 import static com.google.common.base.Preconditions.checkNotNull;
-import javax.annotation.Nullable;
 
 public class Person {
   ...
@@ -25,6 +23,8 @@ public class Person {
     @FirstName String firstName,
     @LastName String lastName,
     @Nullable Phone phone) {
+    // The checkNotNull calls are not required if Person is always
+    // instantiated via Guice. Guice guarantees they'll be non-null.
     this.firstName = checkNotNull(firstName, "firstName");
     this.lastName = checkNotNull(lastName, "lastName");
     this.phone = phone;
@@ -67,8 +67,10 @@ you can do so by setting the JVM property
 
 Guice recognizes any `@Nullable` annotation that targets `ElementType.PARAMETER`
 (for parameters), `ElementType.FIELD` (for fields), or `TYPE_USE` like
-`edu.umd.cs.findbugs.annotations.Nullable`, `javax.annotation.Nullable` or
-`org.checkerframework.checker.nullness.qual.Nullable`.
+`edu.umd.cs.findbugs.annotations.Nullable`, `jakarta.annotation.Nullable`,
+`javax.annotation.Nullable` or
+`org.checkerframework.checker.nullness.qual.Nullable`. (Note: If an annotation
+does not explicitly list a target, it implicitly supports all relevant targets.)
 
 If you've already annotated the injection site with `@Nullable` and still
 getting error then it's likely that you are using a type of `@Nullable`
