@@ -130,7 +130,7 @@ other way, or it could return you a precomputed instance from a cache.
 
 Most applications do not implement `Provider` interface directly, they use
 `Module` to configure Guice injector and Guice injector internally creates
-`Provider`s for all the object it knows how to create.
+`Provider`s for all the objects it knows how to create.
 
 For example, the following Guice module creates two `Provider`s:
 
