@@ -204,7 +204,7 @@ public final class ApplicationModule extends AbstractModule {
 }
 ```
 
-We also binds the scope implementation as `@Named("batchScope") SimpleScope`.
+We also bind the scope implementation as `@Named("batchScope") SimpleScope`.
 This is necessary since we will need to use `batchScope` to trigger the scope in
 the next step.
 
