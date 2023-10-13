@@ -81,10 +81,10 @@ public final class Bar {
 #### Explicit @Inject constructors feature
 
 An application can opt-in to enforce that Guice only use `@Inject` annotated
-constructors by calling `binder().requireAtInjectRequired()` in a module that is
-installed in the injector. When opted-in, Guice will only consider `@Inject`
-annotated constructors and if there is none then a `MISSING_CONSTRUCTOR` is
-reported.
+constructors by calling `binder().requireAtInjectOnConstructors()` in a module
+that is installed in the injector. When opted-in, Guice will only consider
+`@Inject` annotated constructors and if there is none then a
+`MISSING_CONSTRUCTOR` is reported.
 
 **TIP:** Install `Modules.requireAtInjectOnConstructorsModule()` to opt-in for
 `@Inject` on constructor requirement.
