@@ -1,6 +1,6 @@
 # Guice Mental Model
 
-_Learn about `Key`, `Provider` and how Guice is just a map_
+*Learn about `Key`, `Provider` and how Guice is just a map*
 
 When you are reading about Guice, you often see many buzzwords ("Inversion of
 control", "Hollywood principle", "injection") that make it sound confusing. But
@@ -128,9 +128,9 @@ Each class that implements `Provider` is a bit of code that knows how to give
 you an instance of `T`. It could call `new T()`, it could construct `T` in some
 other way, or it could return you a precomputed instance from a cache.
 
-Most applications do not implement `Provider` interface directly, they use
-`Module` to configure Guice injector and Guice injector internally creates
-`Provider`s for all the objects it knows how to create.
+Most applications do not implement the `Provider` interface directly, they
+implement a `Module` to tell Guice how to configure the injector. Internally,
+Guice will create `Provider`s for all the objects it knows how to create.
 
 For example, the following Guice module creates two `Provider`s:
 
