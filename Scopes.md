@@ -14,6 +14,12 @@ during the lifetime of an application within a single injector. Both
 Guice, but prefer the standard `javax.inject.Singleton` since it is also
 supported by other injection frameworks like Dagger.
 
+If using
+[`Stage.PRODUCTION`](https://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/Stage.html#PRODUCTION)
+, Guice will provision all singleton scoped bindings during injector
+creation. Exceptions thrown while provisioning singleton scoped bindings may prevent
+the injector from being created.
+
 ### RequestScoped
 
 The [servlet extension](Servlets) includes
