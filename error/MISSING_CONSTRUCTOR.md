@@ -14,6 +14,13 @@ See [`@Inject` constructor][injectable-constructor] documentation.
 
 ## Common Causes
 
+If the class you are trying to inject is already commonly used and the below
+causes are therefore unlikely, it could be that the `MISSING_CONSTRUCTOR` error
+is a red herring for a failure to correctly install a module that provides the
+Guice key in the production code or in tests. See
+[MISSING_IMPLEMENTATION](MISSING_IMPLEMENTATION#missing-module-installation)
+for more information.
+
 ### Missing no-arg constructor {.missing-no-arg}
 
 This usually happens when a class is not designed to work with Guice and has
