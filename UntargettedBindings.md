@@ -14,7 +14,7 @@ so:
 ```
 
 When specifying binding annotations, you must still add the target binding, even
-it is the same concrete class. For example:
+if it is the same concrete class. For example:
 
 ```java
     bind(MyConcreteClass.class)
