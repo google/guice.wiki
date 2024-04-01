@@ -72,7 +72,7 @@ aren't known by the injector:
 
 ```java
 public class RealPayment implements Payment {
-  @Inject
+  @AssistedInject
   public RealPayment(
         CreditService creditService,
         AuthService authService,
