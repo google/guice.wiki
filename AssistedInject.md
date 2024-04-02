@@ -67,8 +67,9 @@ class' dependencies change.
 ## Factories by AssistedInject
 
 AssistedInject generates an implementation of the factory class automatically.
-To use it, annotate the implementation class' constructor and the fields that
-aren't known by the injector:
+To use it, annotate the implementation class' constructor with `@Inject` (or
+`@AssistedInject` in some situations, see [@AssistedInject docs](https://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/assistedinject/AssistedInject.html))
+and the fields that aren't known by the injector with `@Assisted`:
 
 ```java
 public class RealPayment implements Payment {
