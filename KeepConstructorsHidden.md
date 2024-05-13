@@ -36,9 +36,9 @@ and the inevitability of an unguarded code base to become more tightly coupled
 within itself over time.
 
 Similar to the old axiom,
-[Nothing good happens after midnight](http://www.google.com/webhp#hl=en&q=nothing+good+happens+after+midnight),
+[Nothing good happens after midnight](https://www.google.com/search?q=nothing+good+happens+after+midnight),
 we also know that Nothing good happens after making a constructor public: A
-public constructor _will_ have illicit uses introduced within a code base. These
+public constructor *will* have illicit uses introduced within a code base. These
 uses necessarily will:
 
 *   make refactoring more difficult.
@@ -57,4 +57,4 @@ both, as this facilitates:
 
 As a simple, mnemonic remember that `public` and `@Inject` are like
 [Elves and Dwarfs](http://en.wikipedia.org/wiki/Dwarf_\(Middle-earth\)): they
-_can_ work together, but in an ideal world, they would coexist independently.
+*can* work together, but in an ideal world, they would coexist independently.
