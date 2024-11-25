@@ -276,9 +276,8 @@ public class RequestHandler {
 
   void handleRequest(Request request) {
     Response response = ...;
-    if (requestLogger.isPresent()) {
-      requestLogger.get().logRequest(request, response);
-    }
+    requestLogger.ifPresent(
+      logger -> logger.logRequest(request, response));
   }
 }
 ```
