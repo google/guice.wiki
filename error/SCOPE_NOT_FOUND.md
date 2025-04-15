@@ -32,7 +32,7 @@ final class FooRequestModule extends AbstractModule {
 ```
 
 ```java {.good}
-import com.google.inject.servlet.RequestScoped // Correct RequestScoped annotation.
+import com.google.inject.servlet.RequestScoped; // Correct RequestScoped annotation.
 
 final class FooRequestModule extends AbstractModule {
   @Provides
