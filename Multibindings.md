@@ -1,10 +1,9 @@
 # Multibindings
 
-_Overview of Multibinder, MapBinder and OptionalBinder_
+*Overview of Multibinder, MapBinder and OptionalBinder*
 
 **NOTE**: Since [Guice 4.2](Guice42), multibindings support has moved to Guice
 core. Before that, you need to depend on the `guice-multibindings` extension.
-
 
 [Multibinder](http://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/multibindings/Multibinder.html)
 and
@@ -30,11 +29,11 @@ by [IDEs](http://www.eclipseplugincentral.com) and
 for extending the behaviour of an application.
 
 Neither the plugin consumer nor the plugin author need write much setup code for
-extensible applications with Guice. Simply define an interface, bind
-implementations, and inject sets of implementations! Any module can create a new
-Multibinder to contribute bindings to a set of implementations. To illustrate,
-we'll use plugins to summarize ugly URIs like `http://bit.ly/1mzgW1` into
-something readable on Twitter.
+extensible applications with Guice. Simply define an interface or abstract
+class, bind implementations, and inject sets of implementations! Any module can
+create a new Multibinder to contribute bindings to a set of implementations. To
+illustrate, we'll use plugins to summarize ugly URIs like `http://bit.ly/1mzgW1`
+into something readable on Twitter.
 
 First, we define an interface that plugin authors can implement. This is usually
 an interface that lends itself to several implementations. For this example, we
@@ -120,10 +119,10 @@ public class TweetPrettifier {
 }
 ```
 
-_**Note:** The method `Multibinder.newSetBinder(binder, type)` can be confusing.
+***Note:** The method `Multibinder.newSetBinder(binder, type)` can be confusing.
 This operation creates a new binder, but doesn't override any existing bindings.
 A binder created this way contributes to the existing Set of implementations for
-that type. It would create a new set only if one is not already bound._
+that type. It would create a new set only if one is not already bound.*
 
 Finally we must register the plugins themselves. The simplest mechanism to do so
 is to list them programatically:
@@ -428,7 +427,7 @@ private modules. Otherwise injector creation will fail.
 
 ## Inspecting Multibindings
 
-_(new in Guice 3.0)_
+*(new in Guice 3.0)*
 
 Sometimes you need to inspect the elements that make up a Multibinder or
 MapBinder. For example, you may need a test that strips all elements of a
