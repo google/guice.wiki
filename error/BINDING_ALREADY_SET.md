@@ -181,7 +181,6 @@ real database that is not available in tests) then to write a test for `Bar`,
 one might use a fake implementation of `Foo` in test like:
 
 ```java {.bad}
-@RunWith(JUnit4.class)
 public final class BarTest {
   private Bar bar;
 
@@ -217,7 +216,6 @@ There are several ways to fix the error in those cases:
     injection) in tests:
 
     ```java {.good}
-    @RunWith(JUnit4.class)
     public final class BarTest {
       private Bar bar;
 
